@@ -66,6 +66,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:44px;background:var(--atra
 .nota{position:absolute;translate:-50% -50%;pointer-events:none}
 .nota svg{display:block;overflow:visible;fill:none;stroke:var(--dlugopis);stroke-width:3;stroke-linecap:round}
 .nota .pismo{position:absolute;left:50%;top:calc(100% + 8px);translate:-50% 0;rotate:-3deg;font-size:clamp(1.15rem,1.8vw,1.6rem);white-space:nowrap}
+.puszka{position:absolute;translate:-50% -50%;pointer-events:none}.puszka svg{display:block;width:100%}
 .licznik{position:absolute;right:var(--m);bottom:clamp(28px,6vh,70px);text-align:right;font-size:clamp(1.2rem,1.8vw,1.6rem);max-width:15em}
 .licznik button{display:block;margin:6px 0 0 auto;background:none;border:0;padding:6px 0;font:500 1rem Commissioner,sans-serif;text-decoration:underline;text-underline-offset:4px}
 section{padding:clamp(80px,11vw,170px) var(--m)}section.hero{padding:0}
@@ -132,7 +133,7 @@ section{padding:clamp(80px,11vw,170px) var(--m)}section.hero{padding:0}
 .osoba svg{width:230px;height:100px;fill:none;stroke:var(--dlugopis);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible;margin-left:-8px}
 .osoba q{display:block;font-size:clamp(1.3rem,1.8vw,1.65rem);line-height:1.3;margin-bottom:.6em;quotes:"„" "”"}
 @media(max-width:820px){
-.hero .tekst{bottom:24px;max-width:calc(100% - 2*var(--m))}.licznik{top:14px;bottom:auto;left:var(--m);text-align:left}.licznik button{margin-left:0}
+.nota .pismo{white-space:normal;width:max-content;max-width:10.5em;text-align:center}.hero .tekst{bottom:24px;max-width:calc(100% - 2*var(--m))}.licznik{top:14px;bottom:auto;left:var(--m);text-align:left}.licznik button{margin-left:0}
 .sprawa h2,.sprawa .wstep,.szkic,.lista,.glos{grid-column:1/-1}.szkic{position:relative;top:0}.szkic svg{max-height:300px}.sprawa .wstep{margin-bottom:1.4em}
 .daty{height:auto;padding-left:0}.daty>div{position:relative;left:0!important;width:auto;padding:34px 0 0 16px;text-align:left!important;margin-top:22px}.daty>div::before{left:0!important;right:auto!important;height:100%}.daty>div{padding-top:0}
 .zapro,.drzwi{grid-column:1/-1}.zapro{padding-bottom:30px}.drzwi{width:min(250px,62vw)}.ceny h2,.suwak,.ceny .dopisek{grid-column:1/-1}.ceny li{grid-template-columns:1fr auto;gap:14px}.ceny li p{grid-column:1/-1}.ceny li h3{grid-column:1/-1}.ceny .kwota .pismo{left:auto;right:-60px}
@@ -247,7 +248,8 @@ if(spokoj){($('.stopka .dol')||document.body).insertAdjacentHTML('beforeend',`<b
 /* ---------- ściana pod latarką ---------- */
 (()=>{
 const hero=$('#hero'),cv=$('#sciana'),gl=cv.getContext('webgl');
-const USTERKI=[{t:'wybrzuszenie, 18 mm',w:.25,h:.22,d:[.76,.28],k:[.70,.20]},{t:'rysa na pół metra',w:.36,h:.10,d:[.45,.15],k:[.36,.33]},{t:'ślady po pacy',w:.24,h:.22,d:[.89,.60],k:[.80,.45]},{t:'krzywa puszka',w:.15,h:.14,d:[.65,.66],k:[.28,.14]}];
+const USTERKI=[{t:'wybrzuszenie, 18 mm',w:.25,h:.22,d:[.76,.28],k:[.70,.18]},{t:'rysa na pół metra',w:.36,h:.10,d:[.45,.15],k:[.36,.38]},{t:'ślady po pacy',w:.24,h:.22,d:[.89,.60],k:[.80,.45]},{t:'krzywa puszka na\u00a0gniazdko',w:.15,h:.14,d:[.65,.66],k:[.28,.14]}];
+const puszka=document.createElement('div');puszka.className='puszka';puszka.innerHTML=`<svg viewBox="-50 -50 100 100" aria-hidden="true">${gl?'':'<circle r="46" fill="#1d1c30"/>'}<g fill="none" stroke-linecap="round" stroke-width="5.5"><path d="M-3 20C-16 10-10-4-19-13" stroke="#9A6238"/><path d="M2 20C6 8-3-2 1-17" stroke="#5B8DEF"/><path d="M6 20C18 12 10-2 20-11" stroke="#A9C93A"/><path d="M-19-13l-4-4M1-17l1-6M20-11l5-3" stroke="#E0A25C" stroke-width="3.5"/></g><g transform="rotate(-15)"><g fill="#B9BCC6"><circle cx="-34" r="7.5"/><circle cx="34" r="7.5"/></g><path d="M-38-3l8 6M30-3l8 6" stroke="#3a3a52" stroke-width="2.4" stroke-linecap="round"/></g></svg>`;hero.insertBefore(puszka,$('.tekst',hero));
 const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const FS=`precision highp float;uniform vec2 T;uniform vec2 W[4];uniform float M,D;
 float r(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -270,7 +272,7 @@ function notuj(i){if(stan[i]>=1)return;stan[i]=1;const u=USTERKI[i],W=u.w*M,H=u.
 el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${kolko(W,H,i)}"/></svg><span class="pismo"></span>`;hero.insertBefore(el,$('.tekst',hero));rysuj($('path',el),800);pisz($('span',el),u.t,600);
 const ile=stan.filter(s=>s>=1).length;$('#ile').textContent=ile<4?`znalezione ${ile} z 4`:'komplet! w prawdziwym mieszkaniu bywa ich kilkanaście';if(ile===4)$('#pokaz').hidden=true;u.el=el}
 function rozmiar(){w=hero.clientWidth;hh=hero.clientHeight;M=w<700?560:Math.max(820,Math.min(1080,w*.66));const dpr=Math.min(devicePixelRatio||1,1.5);cv.width=w*dpr;cv.height=hh*dpr;cv.dpr=dpr;
-poz=USTERKI.map(u=>{const f=w<700?u.k:u.d;return[f[0]*w,f[1]*hh]});USTERKI.forEach((u,i)=>{if(u.el){u.el.style.left=poz[i][0]+'px';u.el.style.top=poz[i][1]+'px'}});
+poz=USTERKI.map(u=>{const f=w<700?u.k:u.d;return[f[0]*w,f[1]*hh]});puszka.style.left=poz[3][0]+'px';puszka.style.top=poz[3][1]+'px';puszka.style.width=.094*M+'px';USTERKI.forEach((u,i)=>{if(u.el){u.el.style.left=poz[i][0]+'px';u.el.style.top=poz[i][1]+'px'}});
 if(gl){gl.viewport(0,0,cv.width,cv.height);gl.uniform1f(U.M,M*dpr);gl.uniform2fv(U.W,poz.flatMap(p=>[p[0]/M,(hh-p[1])/M]))}brudny=true}
 $('#pokaz').onclick=()=>USTERKI.forEach((_,i)=>setTimeout(()=>notuj(i),i*350));
 if(!gl){rozmiar();USTERKI.forEach((_,i)=>notuj(i));return}
