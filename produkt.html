@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odbiór PRO z termowizją. Bezpieczny Odbiór</title>
+<meta name="description" content="Dwie godziny w mieszkaniu, kamera termowizyjna i raport następnego dnia.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23FFD21E'/%3E%3Cpath d='M7 17l6 7L26 7' fill='none' stroke='%232430C8' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght,FLAR,VOLM@300..900,0..100,0..100&family=Mynerve&display=swap" rel="stylesheet">
+<style>
+:root{--sciana:#D6D8DC;--kartka:#fff;--rozowy:#F4B6C3;--dlugopis:#2430C8;--atrament:#15143A;--zolty:#FFD21E;--zolty2:#DDAF00;--m:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;margin:0}
+@view-transition{navigation:auto}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{font:400 clamp(1.06rem,1rem + .3vw,1.25rem)/1.5 Commissioner,system-ui,sans-serif;color:var(--atrament);background:var(--kartka);overflow-x:clip}
+h1,h2,.duze{font-variation-settings:"FLAR" 100,"VOLM" 100;font-weight:800;letter-spacing:-.028em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(2.1rem,5vw,4.4rem)}
+p{text-wrap:pretty}
+a{color:var(--dlugopis)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--dlugopis);outline-offset:4px}
+.ruch{position:fixed;left:12px;bottom:12px;z-index:30;background:var(--atrament);color:#fff;border:0;border-radius:3px;padding:.5em .8em;font-size:.95rem}body>.ruch.cichy{margin:0 0 30px var(--m)}.ruch.cichy{position:static;background:none;color:inherit;padding:0;text-decoration:underline;font-size:1rem}[hidden]{display:none!important}
+.pismo{font-family:Mynerve,cursive;color:var(--dlugopis);line-height:1.15}
+.ukryte{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.poziomica{position:sticky;top:0;z-index:20;height:68px;padding:0 var(--m);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;background:linear-gradient(var(--zolty) 0 54px,var(--zolty2) 54px);}
+.poziomica>*{margin-bottom:14px}
+.logo{font-weight:800;font-variation-settings:"FLAR" 100;letter-spacing:-.03em;font-size:1.25rem;line-height:1;color:var(--atrament);text-decoration:none;justify-self:start}
+.logo span{position:relative}
+.logo svg{position:absolute;left:.2em;bottom:.6em;width:.95em;height:.75em;overflow:visible;fill:none;stroke:var(--dlugopis);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.libella{position:relative;width:170px;height:32px;border-radius:16px;background:linear-gradient(#eef59a,#c3d93a 45%,#a9c41d);border:2px solid var(--atrament);overflow:hidden}
+.libella::before,.libella::after{content:"";position:absolute;z-index:1;top:0;bottom:0;width:2px;background:var(--atrament);left:calc(50% - 25px)}
+.libella::after{left:calc(50% + 23px)}
+.babel{position:absolute;left:calc(50% - 20px);top:4px;width:40px;height:18px;border-radius:50%;background:radial-gradient(ellipse at 40% 30%,#fff 0 25%,#f6fbc4 60%,#dfec7a);box-shadow:inset 0 0 0 1.5px #7f961088}
+.poziomica nav{justify-self:end;display:flex;align-items:center;gap:26px;font-size:1rem;font-weight:500}
+.poziomica nav a{color:var(--atrament);text-decoration:none;white-space:nowrap}
+.poziomica nav a:hover{text-decoration:underline wavy 2px var(--dlugopis);text-underline-offset:5px}
+.poziomica nav .teraz{text-decoration:underline 3px;text-underline-offset:6px}
+.guzik{position:relative;display:inline-block;background:var(--dlugopis);color:#fff;font-weight:600;border:0;border-radius:3px;padding:.8em 1.25em;text-decoration:none;line-height:1.1}
+.guzik:active{translate:0 2px}
+.guzik svg{position:absolute;inset:-13px -16px;width:calc(100% + 32px);height:calc(100% + 26px);overflow:visible;fill:none;stroke:var(--dlugopis);stroke-width:2.5;stroke-linecap:round;pointer-events:none}
+.guzik path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .55s cubic-bezier(.5,0,.2,1)}
+.guzik:hover path,.guzik:focus-visible path{stroke-dashoffset:0}
+.stopka{background:var(--rozowy);padding:clamp(60px,9vw,130px) var(--m) 40px}
+.stopka .tel{display:block;width:max-content;max-width:100%;font-size:clamp(3rem,12.2vw,12rem);color:var(--atrament);text-decoration:none;margin:.1em 0 .25em -.04em;white-space:nowrap}
+.stopka .tel:hover{color:var(--dlugopis)}
+.stopka .dol{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:70px;font-size:1rem}
+.stopka .dol a{color:inherit}.stopka .dol span{margin-left:auto}
+input[type=range]{appearance:none;width:100%;height:44px;background:transparent;cursor:grab}
+input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:22px;background:linear-gradient(90deg,var(--atrament) 2px,transparent 2px) 0 100%/calc(100%/25) 9px repeat-x,var(--zolty)}
+input[type=range]::-moz-range-track{height:22px;background:linear-gradient(90deg,var(--atrament) 2px,transparent 2px) 0 100%/calc(100%/25) 9px repeat-x,var(--zolty)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:44px;margin-top:-11px;background:var(--atrament);border-radius:4px;border:0}
+input[type=range]::-moz-range-thumb{width:26px;height:44px;background:var(--atrament);border-radius:4px;border:0}
+@media(max-width:820px){.poziomica{grid-template-columns:auto 1fr auto;gap:12px}.poziomica nav a:not(.rez){display:none}.logo{font-size:1.05rem;max-width:6.2em}.libella{width:100%;max-width:120px;justify-self:center}.rez{font-weight:700}.stopka .dol span{margin-left:0}}
+@media print{.poziomica,.stopka{display:none}}
+
+.spacer{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);background:var(--rozowy)}
+.plan{position:sticky;top:68px;height:calc(100svh - 68px);align-self:start;overflow:hidden}
+.plan svg{width:100%;height:100%;display:block;overflow:visible}
+.plan text{font:17px Mynerve,cursive;fill:var(--dlugopis)}
+.zegar{position:absolute;left:var(--m);top:34px;font-size:clamp(2.6rem,5vw,4.6rem);font-variant-numeric:tabular-nums}
+.zegar small{display:block;font:500 1.05rem/1.3 Commissioner,sans-serif;letter-spacing:0;margin-top:.5em}
+.ef{opacity:0;transition:opacity .5s}.ef.teraz{opacity:1}
+.kroki{padding:0 var(--m) 0 clamp(20px,3vw,50px)}
+.krok{min-height:88vh;display:flex;flex-direction:column;justify-content:center;max-width:34rem}
+.krok h1{font-size:clamp(3.2rem,6.2vw,6.2rem)}
+.krok h2{font-size:clamp(2rem,3.4vw,3.2rem);margin-bottom:.5em}
+.krok .pismo{font-size:1.45rem;margin-top:.9em}
+.krok .cena{font-weight:800;font-size:1.7rem;letter-spacing:-.02em;margin:1.1em 0 .8em}
+.krok p+p:not(.pismo):not(.cena){margin-top:.8em}
+.guzik{align-self:flex-start}
+.raport{padding:clamp(80px,11vw,160px) var(--m);display:grid;grid-template-columns:repeat(12,1fr);gap:28px;overflow:clip}
+.raport h2{grid-column:1/8}.raport .obok{grid-column:9/13;align-self:end}
+.ksiazka{grid-column:1/13;position:relative;margin-top:40px;perspective:2400px;--kw:min(580px,44vw);height:calc(var(--kw)*1.16)}
+.kartka{position:absolute;left:50%;top:0;width:var(--kw);height:100%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.45,.05,.2,1)}
+.kartka.odwr{transform:rotateY(-176deg)}
+.kartka:last-of-type{cursor:default}
+.strona{position:absolute;inset:0;background:#fff;backface-visibility:hidden;padding:calc(var(--kw)*.085);font-size:clamp(.72rem,calc(var(--kw)*.0285),1.05rem);line-height:1.45;overflow:hidden;box-shadow:0 0 0 1px #15143a1f,10px 14px 30px -14px #15143a55;text-align:left}
+.tyl{transform:rotateY(180deg);display:grid;place-items:center;box-shadow:0 0 0 1px #15143a1f,-10px 14px 30px -14px #15143a55}
+.tyl .pismo{font-size:calc(var(--kw)*.052);rotate:-4deg;max-width:75%}
+.strona h3{font-size:2em;line-height:1.05;letter-spacing:-.02em;margin-bottom:.7em}
+.strona table{width:100%;border-collapse:collapse;margin:1.4em 0}.strona td{padding:.7em .6em .7em 0;border-top:1px solid var(--atrament);vertical-align:top}.strona td:last-child{text-align:right;white-space:nowrap;padding-right:0}
+.strona p+p{margin-top:.8em}
+.rog{position:absolute;right:0;bottom:0;border:0;background:linear-gradient(135deg,#15143a14 0 48%,#eceef2 50%);width:84px;height:84px;clip-path:polygon(100% 0,0 100%,0 0);transition:width .3s,height .3s}
+.rog::after{content:"";position:absolute}
+.rog:hover{width:104px;height:104px}
+.nawig{position:absolute;bottom:calc(var(--kw)*.04);left:calc(var(--kw)*.085);background:none;border:0;text-decoration:underline;text-underline-offset:4px;color:var(--dlugopis);padding:8px 0;font-weight:600}
+.termo{height:30%;margin:1em 0;position:relative;background:radial-gradient(circle at 34% 78%,#1c1563 0,#3a1b8c 9%,#0000 34%),radial-gradient(circle at 38% 92%,#15105a,#5a1f95 16%,#0000 42%),linear-gradient(95deg,#c8452f,#f19a36 38%,#f7c552 62%,#e9752f)}
+.termo i{position:absolute;left:34%;top:78%;width:26px;height:26px;translate:-50% -50%;border:2px solid #fff;border-radius:50%}
+.termo span{position:absolute;left:43%;top:68%;color:#fff;font-weight:700}
+.kup{background:var(--sciana);padding:clamp(80px,11vw,160px) var(--m);display:grid;grid-template-columns:repeat(12,1fr);gap:40px 28px}
+.kup h2{grid-column:1/13}
+.kup .lewo{grid-column:1/7}.kup .prawo{grid-column:8/13;align-self:end}
+.kup output{font-weight:800;font-size:3rem;letter-spacing:-.03em}
+.kup label.dod{display:flex;gap:14px;align-items:baseline;padding:11px 0;cursor:pointer}
+.kup label.dod b{margin-left:auto;font-weight:500;white-space:nowrap}
+.kratka{appearance:none;flex:none;width:24px;height:24px;border:2px solid var(--atrament);border-radius:2px;background:#fff;position:relative;translate:0 5px}
+.kratka:checked::after{content:"";position:absolute;left:1px;top:-9px;width:28px;height:28px;background:var(--dlugopis);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M3 15l7 9L25 2' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M3 15l7 9L25 2' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100%;animation:ptaszek .3s}
+@keyframes ptaszek{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -5% 0 0)}}
+.suma{font-size:clamp(4rem,8.6vw,8.4rem);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nie{padding:clamp(70px,9vw,130px) var(--m) 0;display:grid;grid-template-columns:repeat(12,1fr);gap:28px}.nie h2{grid-column:1/6;font-size:clamp(1.9rem,3vw,2.8rem)}.nie p{grid-column:7/13}
+@media(max-width:820px){.spacer{grid-template-columns:1fr}.plan{top:68px;height:40svh;z-index:2;background:var(--rozowy)}.zegar{top:10px;font-size:1.9rem}.zegar small{font-size:.9rem}.kroki{padding:0 var(--m)}.krok{min-height:62svh;justify-content:flex-start;padding:30px 0}
+.raport h2,.raport .obok,.nie h2,.nie p,.kup .lewo,.kup .prawo{grid-column:1/-1}.ksiazka{--kw:calc(100vw - 2*var(--m));height:calc(var(--kw)*1.75)}.kartka{left:0}.kartka.odwr{transform:rotateY(-100deg);opacity:0;pointer-events:none;transition:transform .8s,opacity .2s .5s}.strona{font-size:.86rem}}
+</style>
+</head>
+<body>
+<header class="poziomica">
+<a class="logo" href="index.html" aria-label="Bezpieczny Odbiór, strona główna">Bezpieczny Odbi<span>o<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M6 13l5 7L24 1"/></svg></span>r</a>
+<div class="libella" aria-hidden="true"><i class="babel"></i></div>
+<nav aria-label="Główna"><a class=" teraz" href="produkt.html">Odbiór PRO</a><a class="" href="index.html#cennik">Cennik</a><a class="rez" href="rezerwacja.html">Zarezerwuj</a></nav>
+</header>
+<main>
+<section class="spacer">
+<div class="plan" aria-hidden="true"><div class="zegar duze"><span id="czas">0:00</span><small id="gdzie">przed drzwiami</small></div><svg id="iso" viewBox="-262 -85 580 450"></svg></div>
+<div class="kroki">
+<div class="krok" data-s="0"><h1>Odbiór PRO</h1><p>Jeden inżynier, walizka sprzętu i dwie godziny zaglądania w kąty. Przewiń, a przejdziesz z nami przez mieszkanie Karoliny i Marka na Warszewie.</p><p class="cena"><span id="cenah"></span></p><a class="guzik" data-rez href="rezerwacja.html?pakiet=pro">Wybierz termin</a></div>
+<div class="krok" data-s="1"><h2>Przedpokój</h2><p>Zaczynamy od prądu. Tester idzie w każde gniazdko po kolei, a jeśli budynku jeszcze nie podłączyli, mamy własne zasilanie.</p><p class="pismo">w ręku: tester gniazdek</p></div>
+<div class="krok" data-s="2"><h2>Łazienka</h2><p>Laser rysuje na ścianach idealny pion. Tutaj jedna ściana uciekała od niego o 18 mm i prysznic by się nie domknął.</p><p>Przy okazji sprawdzamy kratkę. Powinna wyciągać co najmniej 50 m³ powietrza na godzinę.</p><p class="pismo">w ręku: laser, łata 2 m, anemometr</p></div>
+<div class="krok" data-s="3"><h2>Salon</h2><p>Wyciągamy kamerę termowizyjną. Zimna plama przy progu oznacza, że okno tarasowe przepuszcza powietrze.</p><p>Kamera potrzebuje mrozu na zewnątrz albo grzania w środku, dlatego zimą widzi dużo więcej niż w lipcu.</p><p class="pismo">w ręku: kamera FLIR E8 Pro</p></div>
+<div class="krok" data-s="4"><h2>Balkon</h2><p>Kładziemy na płytkach szklaną kulkę. Powinna potoczyć się na zewnątrz, w stronę odpływu. Ta wróciła do salonu, więc deszcz zrobiłby to samo.</p><p class="pismo">w ręku: kulka z dzieciństwa Michała</p></div>
+<div class="krok" data-s="5"><h2>Sypialnie</h2><p>Otwieramy wszystkie okna i drzwi, przykładamy łatę do ścian, a wilgotnościomierz do podłogi. Nudne, ale to tutaj wychodzi połowa drobiazgów.</p><p class="pismo">w ręku: dalmierz, wilgotnościomierz</p></div>
+<div class="krok" data-s="6"><h2>I z powrotem</h2><p>Dyktujemy usterki do protokołu, a przedstawiciel dewelopera go podpisuje. Tym razem było ich czternaście. Następnego dnia masz na mailu raport ze zdjęciami.</p><p class="pismo">w ręku: długopis</p></div>
+</div>
+</section>
+
+<section class="nie"><h2>Czego nie robimy</h2><p>Nie kujemy ścian i nie rozkręcamy instalacji, bo lokal do podpisania aktu nie jest jeszcze twój. Jeśli coś wygląda na wadę konstrukcji, mówimy o tym od razu i podpowiadamy, jakiego rzeczoznawcę wezwać.</p></section>
+
+<section class="raport">
+<h2>Taki raport przychodzi na maila</h2><p class="obok">To skrócony raport z tego samego mieszkania. Kartki da się przewracać.</p>
+<div class="ksiazka">
+<div class="kartka" data-k="0"><div class="strona"><h3>Raport z odbioru</h3><p>Szczecin, Warszewo, mieszkanie 64 m²<br>Odbiór prowadził Michał Kowalczyk</p><table><tr><td>1</td><td>Łazienka, ściana pod prysznic</td><td>18 mm od pionu</td></tr><tr><td>2</td><td>Salon, trzy szyby</td><td>rysy 4–9 cm</td></tr><tr><td>3</td><td>Balkon, posadzka</td><td>spadek do środka</td></tr><tr><td>4</td><td>Łazienka, pion wodny</td><td>mokra posadzka</td></tr><tr><td></td><td>i dziesięć mniejszych, strony 4–9</td><td></td></tr></table><button class="nawig" data-do="1">Następna strona</button></div><div class="strona tyl"><p class="pismo">numer 1 obejrzyjcie jeszcze raz po poprawce, lubią tylko zaszpachlować. M.K.</p></div></div>
+<div class="kartka" data-k="1"><div class="strona"><h3>Usterka 4. Mokra posadzka</h3><div class="termo"><i></i><span>11,2 °C</span></div><p><b>Co widać.</b> Przy pionie posadzka jest o 8 °C chłodniejsza niż reszta podłogi. Wilgotnościomierz pokazał 78 w skali do 100, a sucha wylewka ma poniżej 40.</p><p><b>Skąd to się wzięło.</b> Najpewniej cieknie złączka pod posadzką.</p><p><b>Co zrobić.</b> Deweloper powinien odkryć złączkę, wymienić ją i osuszyć podłogę. Dopiero potem można kłaść panele.</p><button class="nawig" data-do="2">Następna strona</button></div><div class="strona tyl"><p class="pismo">poproście o zdjęcie po naprawie, zanim zaleją to wylewką</p></div></div>
+<div class="kartka" data-k="2"><div class="strona"><h3>Gotowe pismo do dewelopera</h3><p>Szczecin, dnia ………………</p><p>Zgłaszamy wady lokalu wymienione w protokole odbioru oraz w załączonym raporcie. Prosimy o odpowiedź w ciągu 14 dni i usunięcie uznanych wad w ciągu 30 dni od podpisania protokołu, zgodnie z art. 41 ustawy z 20 maja 2021 r. o ochronie praw nabywcy lokalu mieszkalnego.</p><p>Po naprawach prosimy o wyznaczenie terminu ponownych oględzin.</p><p>Załącznik: raport z odbioru</p><svg viewBox="0 0 230 90" width="55%" style="float:right;margin-top:1.5em;overflow:visible" fill="none" stroke="#2430C8" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 60C30 10 44 14 34 44C28 66 40 62 52 46C60 36 62 58 74 50C86 40 88 34 92 50C98 62 110 40 120 46C130 54 140 40 156 48C176 58 200 36 222 44"/></svg><button class="nawig" data-do="0">Od początku</button></div></div>
+</div>
+</section>
+
+<section class="kup">
+<h2>A ile ma twoje mieszkanie?</h2>
+<div class="lewo"><output id="m"></output><input type="range" id="metry" min="25" max="150" aria-label="Powierzchnia w metrach kwadratowych"><div id="dod"></div></div>
+<div class="prawo"><div class="suma duze" id="suma"></div><p style="margin:.8em 0 1.4em">Razem z podatkiem i dojazdem po Szczecinie.</p><a class="guzik" data-rez href="rezerwacja.html?pakiet=pro">Wybierz termin</a></div>
+</section>
+</main><footer class="stopka">
+<p>Wolisz zadzwonić?</p>
+<a class="tel duze" href="tel:+48910123456">91 012 34 56</a>
+<p>Od poniedziałku do soboty, 8–20. Odbiera Kasia albo Michał.</p>
+<div class="dol"><a href="index.html">Początek</a><a href="produkt.html">Odbiór PRO</a><a href="rezerwacja.html">Rezerwacja</a><a href="mailto:biuro@bezpiecznyodbior.szczecin.pl">biuro@bezpiecznyodbior.szczecin.pl</a><span>Projekt zaliczeniowy. Firma, osoby i opinie są zmyślone.</span></div>
+</footer>
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const spokoj=matchMedia('(prefers-reduced-motion: reduce)').matches;let zgoda=false;try{zgoda=localStorage.ruch==='tak'}catch{}
+const cicho=spokoj&&!zgoda;
+const zl=n=>Math.round(n).toLocaleString('pl-PL',{useGrouping:'always'})+' zł';
+const dzien=(d,o={day:'numeric',month:'long'})=>d.toLocaleDateString('pl-PL',o);
+const plus=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const iso8=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+
+/* cennik wspólny dla trzech stron */
+const PAKIETY={standard:{n:'Odbiór Standard',min:25,max:150},pro:{n:'Odbiór PRO z termowizją',min:25,max:150},dom:{n:'Odbiór Dom',min:80,max:300}};
+const DODATKI={garaz:['Miejsce w garażu',60],komorka:['Komórka lokatorska',40],metraz:['Dokładny pomiar powierzchni',110],poprawkowy:['Druga wizyta po poprawkach',220],dron:['Dron nad dachem',190]};
+function bazowa(p,m){if(p==='dom')return 890+Math.max(0,m-140)*5;const c=p==='pro'?[490,590,690,6]:[390,470,550,5];return m<=50?c[0]:m<=80?c[1]:m<=110?c[2]:c[2]+(m-110)*c[3]}
+const pusty={pakiet:'pro',metraz:64,dodatki:[]};
+function stan(zmiana){let s={...pusty};try{s={...s,...JSON.parse(localStorage.bo||'{}')}}catch{}if(zmiana){Object.assign(s,zmiana);try{localStorage.bo=JSON.stringify(s)}catch{}}return s}
+
+/* rysowanie długopisem */
+function gladko(p){let d=`M${p[0].map(n=>n.toFixed(1))}`;for(let i=1;i<p.length-1;i++){const a=p[i],b=p[i+1];d+=`Q${a[0].toFixed(1)} ${a[1].toFixed(1)} ${((a[0]+b[0])/2).toFixed(1)} ${((a[1]+b[1])/2).toFixed(1)}`}return d}
+function kolko(w,h,z=1){const p=[];for(let i=0;i<=30;i++){const a=-2.5+i/30*Math.PI*2.28,r=1+.035*Math.sin(i*1.3+z)-i/30*.07;p.push([w/2+Math.cos(a)*w/2*r,h/2+Math.sin(a)*h/2*r])}return gladko(p)}
+function rysuj(el,ms=700,po=0){el.setAttribute('pathLength',1);el.style.strokeDasharray=1;el.style.strokeDashoffset=0;if(!cicho)el.animate({strokeDashoffset:[1,0]},{duration:ms,delay:po,fill:'backwards',easing:'cubic-bezier(.45,.05,.3,1)'})}
+function pisz(el,t,po=0){el.textContent=t;if(cicho)return;el.animate({clipPath:['inset(-30% 100% -30% -2%)','inset(-30% -6% -30% -2%)']},{duration:Math.min(1100,180+t.length*32),delay:po,fill:'backwards',easing:'linear'})}
+function gdyWidac(el,fn,prog=.35){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();fn()}},{threshold:prog}).observe(el)}
+
+/* poziomica w nagłówku: bąbel na sprężynie */
+const poziomica={cel:0,kop:0};
+(()=>{const b=$('.babel');if(!b||cicho)return;let x=0,v=0,y=scrollY;
+(function t(){const dy=Math.max(-60,Math.min(60,scrollY-y));y=scrollY;const g=b.parentNode.clientWidth/2-22;
+v+=dy*.11+poziomica.kop+(poziomica.cel*g-x)*.045;poziomica.kop=0;v*=.9;x=Math.max(-g,Math.min(g,x+v));
+b.style.transform=`translateX(${x.toFixed(2)}px) scaleX(${(1+Math.min(.35,Math.abs(v)*.03)).toFixed(3)})`;requestAnimationFrame(t)})()})();
+$$('.guzik').forEach(g=>g.addEventListener('pointerenter',()=>{if($('svg',g))return;const w=g.offsetWidth+32,h=g.offsetHeight+26;g.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><path pathLength="1" d="${kolko(w,h)}"/></svg>`);g.getBoundingClientRect()}));
+/* ktoś ma w systemie wyłączone animacje: nie narzucamy ich, ale dajemy wybór */
+if(spokoj){(zgoda&&$('.stopka .dol')||document.body).insertAdjacentHTML('beforeend',`<button class="ruch${zgoda?' cichy':''}" type="button">${zgoda?'Wyłącz':'Włącz'} animacje</button>`);$('.ruch').onclick=()=>{try{localStorage.ruch=zgoda?'nie':'tak'}catch{}location.reload()}}
+/* ---------- mieszkanie w rzucie izometrycznym ---------- */
+(()=>{
+const S=34,NS='http://www.w3.org/2000/svg',svg=$('#iso');
+const iso=(x,y,z=0)=>[(x-y)*S*.866,(x+y)*S*.5-z*S],P=(...p)=>p.map(a=>iso(...a).map(n=>n.toFixed(1)).join()).join(' ');
+const el=(n,a,r=svg)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);r.append(e);return e};
+const poly=(pts,fill,r)=>el('polygon',{points:P(...pts),fill,stroke:fill,'stroke-width':.6,'stroke-linejoin':'round'},r);
+/* podłogi */
+poly([[-.16,-.16,-.3],[10.16,-.16,-.3],[10.16,6.56,-.3],[-.16,6.56,-.3]],'#d98fa0');
+poly([[0,0],[10,0],[10,6.4],[0,6.4]],'#ffffff');poly([[0,0],[2.6,0],[2.6,2.2],[0,2.2]],'#e4e6ea');
+poly([[1,6.5],[4.6,6.5],[4.6,8],[1,8]],'#e4e6ea');
+[[1,8,4.6,8],[4.6,6.5,4.6,8]].forEach(([a,b,c,d])=>poly([[a,b],[c,d],[c,d,-.3],[a,b,-.3]],'#b9bcc4'));
+const podloga=el('g',{}),efekty=el('g',{}),sciany=el('g',{}),gora=el('g',{});
+/* ściany: prostopadłościany cięte co metr i sortowane od najdalszych */
+const K=[],t=.16;const sc=(x1,y1,x2,y2,h)=>{const poz=y1===y2,dl=poz?x2-x1:y2-y1,n=Math.max(1,Math.round(dl));for(let i=0;i<n;i++){const a=i/n*dl,b=(i+1)/n*dl;K.push(poz?[x1+a,y1-t/2,x1+b,y1+t/2,h]:[x1-t/2,y1+a,x1+t/2,y1+b,h])}};
+sc(0,0,3.6,0,1.5);sc(4.5,0,10,0,1.5);sc(0,0,0,6.4,1.5);
+sc(5.2,0,5.2,1.1,1);sc(5.2,2,5.2,3.4,1);sc(5.2,4.3,5.2,6.4,1);sc(5.2,3,10,3,1);sc(0,2.2,2.6,2.2,1);sc(2.6,0,2.6,.5,1);sc(2.6,1.4,2.6,2.2,1);
+sc(0,6.4,1.4,6.4,.45);sc(4.2,6.4,6.6,6.4,.45);sc(6.6,6.4,8.6,6.4,.2);sc(8.6,6.4,10,6.4,.45);sc(10,0,10,1,.45);sc(10,1,10,2.2,.2);sc(10,2.2,10,6.4,.45);
+K.sort((a,b)=>(a[0]+a[2]+a[1]+a[3])-(b[0]+b[2]+b[1]+b[3])).forEach(([a,b,c,d,h])=>{poly([[c,b],[c,d],[c,d,h],[c,b,h]],'#c3c6ce',sciany);poly([[a,d],[c,d],[c,d,h],[a,d,h]],'#dfe1e6',sciany);poly([[a,b,h],[c,b,h],[c,d,h],[a,d,h]],'#15143A',sciany)});
+const tx=(x,y,z,s,r,a='start')=>{const[X,Y]=iso(x,y,z),e=el('text',{x:X,y:Y,'text-anchor':a},r);e.textContent=s;return e};
+const ef=[...Array(7)].map((_,i)=>[el('g',{class:'ef'},podloga),el('g',{class:'ef'},gora)]);
+/* 1 prąd */
+[[.6,0,.4],[5.28,.6,.35],[3.2,0,.4],[0,3.4,.4],[0,5.4,.4],[7,0,.4],[9,0,.4],[5.28,5,.35]].forEach(([x,y,z],i)=>{const[X,Y]=iso(x,y,z),g=el('g',{transform:`translate(${X} ${Y})`},ef[1][1]);const p=el('path',{d:'M3-13L-5 2h5l-3 11L6-4H0z',fill:'#FFD21E',stroke:'#15143A','stroke-width':1.6,'stroke-linejoin':'round'},g);if(!cicho)p.animate({scale:[1,1.5,1],opacity:[1,1,1]},{duration:500,delay:i*260,iterations:Infinity,endDelay:1700,easing:'ease-out'})});
+/* 2 laser i kratka */
+[[[.08,1.1,0],[2.5,1.1,0]],[[1.3,.08,0],[1.3,2.1,0]],[[.08,1.1,0],[.08,1.1,1.5]],[[1.3,.08,0],[1.3,.08,1.5]]].forEach(([a,b],i)=>{const[x1,y1]=iso(...a),[x2,y2]=iso(...b);const l=el('path',{d:`M${x1} ${y1}L${x2} ${y2}`,stroke:'#12b53c','stroke-width':3,'stroke-linecap':'round',fill:'none',class:'rys'},ef[2][1])});
+{const[X,Y]=iso(0,.5,2.0);tx(-.3,1.6,2.1,'18 mm',ef[2][1],'end');el('path',{d:`M${iso(-.2,1.6,2.1).map(n=>n+4)} Q${iso(0,1.4,1.9)} ${iso(.05,1.15,1.3)}`,fill:'none',stroke:'#2430C8','stroke-width':2.2,class:'rys'},ef[2][1])}
+/* 3 termowizja */
+const df=el('defs',{});df.innerHTML=`<radialGradient id="tg" gradientUnits="userSpaceOnUse" cx="${iso(2.8,6.4)[0]}" cy="${iso(2.8,6.4)[1]}" r="150"><stop offset="0" stop-color="#120c52"/><stop offset=".22" stop-color="#5b1f9c"/><stop offset=".45" stop-color="#cf3f58"/><stop offset=".72" stop-color="#f58f2f"/><stop offset="1" stop-color="#ffd75a"/></radialGradient>`;
+el('polygon',{points:P([0,2.2],[5.2,2.2],[5.2,6.4],[0,6.4]),fill:'url(#tg)'},ef[3][0]);tx(4.4,9.9,0,'tędy ucieka ciepło',ef[3][1],'middle');
+el('path',{d:`M${iso(3.9,9.2)} Q${iso(3.5,8)} ${iso(2.7,6.8)}`,fill:'none',stroke:'#2430C8','stroke-width':2.2,class:'rys'},ef[3][1]);
+/* 4 kulka */
+{const a=iso(2.9,7.7,.1),b=iso(2.9,5.4,.1),c=el('circle',{r:6.5,fill:'#2430C8',stroke:'#fff','stroke-width':1.5,cx:0,cy:0,transform:`translate(${a})`},ef[4][1]);let t0=0;const ruch=t=>{if(!ef[4][1].classList.contains('teraz')){t0=0;return}if(!t0)t0=t;const p=cicho?1:Math.min(1,((t-t0)%3600)/2400),e=p*p;c.setAttribute('transform',`translate(${a[0]+(b[0]-a[0])*e} ${a[1]+(b[1]-a[1])*e})`);requestAnimationFrame(ruch)};ef[4].start=()=>requestAnimationFrame(ruch);tx(4.4,9.9,0,'hop, do salonu',ef[4][1],'middle')}
+/* 5 wymiary */
+[[[5.4,3.35],[9.8,3.35],'4,8 m'],[[9.5,3.2],[9.5,6.2],'3,4 m'],[[5.4,.4],[9.8,.4],'']].forEach(([a,b,s])=>{const[x1,y1]=iso(...a),[x2,y2]=iso(...b);el('path',{d:`M${x1} ${y1}L${x2} ${y2}`,stroke:'#2430C8','stroke-width':2.4,fill:'none',class:'rys'},ef[5][1]);if(s)tx((a[0]+b[0])/2-.3,(a[1]+b[1])/2+.55,0,s,ef[5][1],'middle')});
+/* 6 usterki */
+[[.4,1.1],[1.9,.5],[2.2,1.9],[.6,3],[1.6,5.9],[3.6,6],[2.6,7.2],[4.7,4.6],[3.4,3.1],[6.2,.8],[9.2,2],[7.6,5.8],[6,3.8],[9.4,5]].forEach(([x,y],i)=>{const[X,Y]=iso(x,y);el('path',{d:`M${X-7} ${Y-6}q8 5 14 11M${X+7} ${Y-7}q-7 5-13 13`,stroke:'#2430C8','stroke-width':3,fill:'none','stroke-linecap':'round',class:'rys'},ef[6][1])});
+/* trasa */
+const TR=[[4.05,-1.5],[4.05,1.2],[4.05,1.5,1],[2.2,1],[1.3,1.1,2],[2.4,1],[3.4,2.4],[2.9,4.4,3],[2.9,6.3],[2.9,7.2,4],[2.9,5],[4.4,3.85],[7.4,4.7,5],[4.5,3.8],[4.4,1.6],[7.2,1.5],[4.4,1.6],[4.1,.9,6]];
+const pts=TR.map(p=>iso(p[0],p[1])),dl=[0];pts.forEach((p,i)=>i&&dl.push(dl[i-1]+Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1])));const st=[0];TR.forEach((p,i)=>{if(p[2])st[p[2]]=dl[i]});const L=dl.at(-1);
+const sl=el('polyline',{points:pts.map(p=>p.join()).join(' '),fill:'none',stroke:'#2430C8','stroke-width':2.6,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':`0 ${L}`},podloga);
+const ja=el('g',{},gora);el('ellipse',{rx:9,ry:4.5,fill:'#15143a44'},ja);const lud=el('g',{},ja);el('path',{d:'M0-34c5 0 8 4 8 8s-3 7-8 7-8-3-8-7 3-8 8-8zM-9-2c0-11 3-16 9-16s9 5 9 16c0 3-18 3-18 0z',fill:'#FFD21E',stroke:'#15143A','stroke-width':2.2,'stroke-linejoin':'round'},lud);
+const naD=s=>{let i=1;while(i<dl.length-1&&dl[i]<s)i++;const k=(s-dl[i-1])/(dl[i]-dl[i-1]||1);return[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*k,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*k]};
+const kroki=$$('.krok'),CZ=[0,0,20,45,75,90,120],GD=['przed drzwiami','przedpokój','łazienka','salon','balkon','sypialnie','przedpokój'];
+let akt=-1,s=0;
+function petla(){const sr=innerHeight*(innerWidth<821?.72:.55);let k=0;kroki.forEach((e,i)=>{const r=e.getBoundingClientRect();if(r.top<sr)k=i+Math.min(1,(sr-r.top)/r.height)});
+k=Math.max(0,k-.5);const i=Math.min(5,Math.floor(k)),f=Math.min(1,Math.max(0,(k-i-.15)/.7)),cel=k>=6?st[6]:st[i]+(st[i+1]-st[i])*f;
+s+=cicho?cel-s:(cel-s)*.12;const[x,y]=naD(s);ja.setAttribute('transform',`translate(${x.toFixed(1)} ${(y).toFixed(1)})`);lud.setAttribute('transform',`translate(0 ${cicho?0:-Math.abs(Math.sin(s*.11))*5})`);sl.setAttribute('stroke-dasharray',`${s.toFixed(1)} ${L}`);
+const min=CZ[i]+(CZ[i+1]-CZ[i])*f;const m5=Math.round(k>=6?120:min);$('#czas').textContent=Math.floor(m5/60)+':'+String(m5%60).padStart(2,'0');
+const n=Math.min(6,Math.round(k));if(n!==akt){akt=n;$('#gdzie').textContent=GD[n];ef.forEach((g,j)=>g.forEach(e=>{e.classList.toggle('teraz',j===n)}));if(ef[n].start)ef[n].start();$$('.rys',ef[n][1]).forEach((p,q)=>rysuj(p,n===6?260:700,n===6?q*110:q*180))}
+requestAnimationFrame(petla)}petla();
+})();
+
+/* ---------- kartki ---------- */
+{const k=$$('.kartka');let n=0;const uloz=()=>k.forEach((e,i)=>{e.classList.toggle('odwr',i<n);e.style.zIndex=i<n?i+1:10-i;e.inert=i!==n});
+$$('.nawig').forEach(b=>b.onclick=()=>{n=+b.dataset.do;uloz()});uloz();
+if(innerWidth>820)k.forEach((e,i)=>e.addEventListener('click',ev=>{if(ev.target.closest('button'))return;if(i===n&&n<2){n++;uloz()}}));$('.ksiazka').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();if(n>0&&e.clientX<r.left+r.width/2&&!e.target.closest('button')){n--;uloz()}})}
+
+/* ---------- cena ---------- */
+{const r=$('#metry'),st=stan(),wyb=new Set(st.dodatki.filter(d=>d!=='dron'));r.value=st.metraz;let pop;
+$('#dod').innerHTML=Object.entries(DODATKI).filter(([k])=>k!=='dron').map(([k,[n,c]])=>`<label class="dod"><input class="kratka" type="checkbox" value="${k}" ${wyb.has(k)?'checked':''}>${n}<b>+${zl(c)}</b></label>`).join('');
+const licz=()=>{const m=+r.value,s=bazowa('pro',m)+[...wyb].reduce((a,k)=>a+DODATKI[k][1],0);stan({pakiet:'pro',metraz:m,dodatki:[...wyb]});$('#m').textContent=m+' m²';$('#cenah').textContent=`${zl(bazowa('pro',m))} za ${m} m²`;$$('[data-rez]').forEach(a=>a.href=`rezerwacja.html?pakiet=pro&metraz=${m}&dodatki=${[...wyb].join()}`);
+const e=$('#suma');if(pop===undefined||cicho){e.textContent=zl(s);pop=s;return}const od=pop,t0=performance.now();pop=s;(function f(t){if(pop!==s)return;const q=Math.min(1,(t-t0)/400);e.textContent=zl(od+(s-od)*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(f)})(t0)};
+r.oninput=licz;$('#dod').onchange=e=>{e.target.checked?wyb.add(e.target.value):wyb.delete(e.target.value);licz()};
+const pr=stan().pakiet;licz()}
+
+</script>
+</body>
+</html>
