@@ -12,7 +12,6 @@
 <style>
 :root{--sciana:#D6D8DC;--kartka:#fff;--rozowy:#F4B6C3;--dlugopis:#2430C8;--atrament:#15143A;--zolty:#FFD21E;--zolty2:#DDAF00;--m:clamp(20px,5vw,80px)}
 *{box-sizing:border-box;margin:0}
-@view-transition{navigation:auto}
 html{scroll-behavior:smooth;scroll-padding-top:68px}
 body{font:400 clamp(1.06rem,1rem + .3vw,1.25rem)/1.5 Commissioner,system-ui,sans-serif;color:var(--atrament);background:var(--kartka);overflow-x:clip}
 h1,h2,.duze{font-variation-settings:"FLAR" 100,"VOLM" 100;font-weight:800;letter-spacing:-.028em;line-height:.98;text-wrap:balance}
@@ -54,12 +53,13 @@ input[type=range]::-webkit-slider-runnable-track{height:22px;background:linear-g
 input[type=range]::-moz-range-track{height:22px;background:linear-gradient(90deg,var(--atrament) 2px,transparent 2px) 0 100%/calc(100%/25) 9px repeat-x,var(--zolty)}
 input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:44px;margin-top:-11px;background:var(--atrament);border-radius:4px;border:0}
 input[type=range]::-moz-range-thumb{width:26px;height:44px;background:var(--atrament);border-radius:4px;border:0}
-@media(max-width:820px){.poziomica{grid-template-columns:auto 1fr auto;gap:12px}.poziomica nav a:not(.rez){display:none}.logo{font-size:1.05rem;max-width:6.2em}.libella{width:100%;max-width:120px;justify-self:center}.rez{font-weight:700}.stopka .dol span{margin-left:0}}
+@media(max-width:820px){.poziomica{grid-template-columns:auto 1fr auto;gap:12px}.poziomica nav{gap:16px}.poziomica nav a:not(.rez,.pro),.pro span{display:none}.pro{font-weight:700!important}.logo{font-size:1.05rem;max-width:6.2em}.libella{width:100%;max-width:120px;justify-self:center}.rez{font-weight:700}.stopka .dol span{margin-left:0}}
+@media(max-width:350px){.libella{display:none}.poziomica{grid-template-columns:1fr auto}}
 @media print{.poziomica,.stopka{display:none}}
 
-.hero{position:relative;height:calc(100svh - 68px);min-height:600px;max-height:1000px;background:var(--sciana);overflow:hidden;touch-action:pan-y;cursor:crosshair}
+.hero{position:relative;height:calc(100svh - 68px);min-height:540px;max-height:1000px;background:var(--sciana);overflow:hidden;touch-action:pan-y;cursor:crosshair}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero .tekst{position:absolute;left:var(--m);bottom:clamp(28px,6vh,70px);max-width:min(700px,calc(100% - 2*var(--m)));pointer-events:none}
+.hero .tekst{position:absolute;left:var(--m);bottom:clamp(28px,6vh,70px);max-width:min(700px,calc(54% - var(--m)));pointer-events:none}
 .hero .tekst a,.hero .tekst button{pointer-events:auto}
 .hero h1{font-size:clamp(3rem,7.4vw,7.2rem)}
 .hero .tekst>p{max-width:30em;margin:1em 0 1.5em;font-weight:500}
@@ -88,6 +88,21 @@ section{padding:clamp(80px,11vw,170px) var(--m)}section.hero{padding:0}
 .razem b{font-size:clamp(2rem,4vw,3.6rem);letter-spacing:-.03em;white-space:nowrap}
 .glos{grid-column:6/12;margin-top:3em;font-size:clamp(1.4rem,2.1vw,1.9rem)}
 .glos footer{font:400 1rem Commissioner,sans-serif;color:var(--atrament);margin-top:.9em}
+.wejscie{background:var(--sciana);display:grid;grid-template-columns:repeat(12,1fr);gap:28px;align-items:end;padding-top:clamp(60px,7vw,110px);padding-bottom:0}
+.zapro{grid-column:1/8;padding-bottom:clamp(80px,11vw,170px)}
+.zapro p{max-width:27em;margin:1.2em 0 1.6em}
+.drzwi{grid-column:8/13;justify-self:center;position:relative;display:block;width:min(330px,28vw);aspect-ratio:1/2;background:#f4f5f7;padding:20px 20px 0;box-shadow:0 0 0 2px #15143a26}
+.drzwi .wnetrze{position:relative;display:block;height:100%;overflow:hidden;perspective:900px;background:linear-gradient(#dd93a5 0 76%,var(--rozowy) 76%)}
+.drzwi svg{position:absolute;left:50%;bottom:7%;width:46%;translate:-8% 0;overflow:visible}
+.skrzydlo{position:absolute;inset:0;transform-origin:0 50%;transition:transform 1s cubic-bezier(.3,1.15,.4,1);background:linear-gradient(#fff 0 0) 50% 8%/64% 34% no-repeat,linear-gradient(#fff 0 0) 50% 90%/64% 42% no-repeat,#e9ebef;box-shadow:inset -3px 0 #15143a22}
+.skrzydlo::after{content:"";position:absolute;right:7%;top:48%;width:20%;height:9px;border-radius:5px;background:var(--atrament)}
+.skrzydlo .pismo{position:absolute;left:50%;top:22%;translate:-50% -50%;rotate:-6deg;font-size:1.7rem}
+.drzwi.uchylone .skrzydlo{transform:rotateY(34deg)}
+.drzwi.uchylone:hover .skrzydlo,.zapro:has(.guzik:hover,.guzik:focus-visible)+.drzwi .skrzydlo{transform:rotateY(62deg)}
+.drzwi.osciez .skrzydlo{transform:rotateY(86deg)!important}
+.drzwi:hover svg,.zapro:has(.guzik:hover,.guzik:focus-visible)+.drzwi svg{animation:hop .45s 2}
+@keyframes hop{50%{translate:-8% -14%}}
+.zalanie{position:fixed;inset:0;z-index:19;background:var(--rozowy);clip-path:circle(0)}
 .terminy{background:var(--rozowy);overflow:clip}
 .terminy h2{display:flex;flex-wrap:wrap;gap:.15em .35em;align-items:baseline}
 .terminy input{font:inherit;letter-spacing:inherit;background:none;border:0;border-bottom:4px solid var(--dlugopis);color:var(--dlugopis);padding:0;max-width:100%;border-radius:0}
@@ -117,10 +132,10 @@ section{padding:clamp(80px,11vw,170px) var(--m)}section.hero{padding:0}
 .osoba svg{width:230px;height:100px;fill:none;stroke:var(--dlugopis);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible;margin-left:-8px}
 .osoba q{display:block;font-size:clamp(1.3rem,1.8vw,1.65rem);line-height:1.3;margin-bottom:.6em;quotes:"„" "”"}
 @media(max-width:820px){
-.hero .tekst{bottom:24px}.licznik{top:14px;bottom:auto;left:var(--m);text-align:left}.licznik button{margin-left:0}
+.hero .tekst{bottom:24px;max-width:calc(100% - 2*var(--m))}.licznik{top:14px;bottom:auto;left:var(--m);text-align:left}.licznik button{margin-left:0}
 .sprawa h2,.sprawa .wstep,.szkic,.lista,.glos{grid-column:1/-1}.szkic{position:relative;top:0}.szkic svg{max-height:300px}.sprawa .wstep{margin-bottom:1.4em}
 .daty{height:auto;padding-left:0}.daty>div{position:relative;left:0!important;width:auto;padding:34px 0 0 16px;text-align:left!important;margin-top:22px}.daty>div::before{left:0!important;right:auto!important;height:100%}.daty>div{padding-top:0}
-.ceny h2,.suwak,.ceny .dopisek{grid-column:1/-1}.ceny li{grid-template-columns:1fr auto;gap:14px}.ceny li p{grid-column:1/-1}.ceny li h3{grid-column:1/-1}.ceny .kwota .pismo{left:auto;right:-60px}
+.zapro,.drzwi{grid-column:1/-1}.zapro{padding-bottom:30px}.drzwi{width:min(250px,62vw)}.ceny h2,.suwak,.ceny .dopisek{grid-column:1/-1}.ceny li{grid-template-columns:1fr auto;gap:14px}.ceny li p{grid-column:1/-1}.ceny li h3{grid-column:1/-1}.ceny .kwota .pismo{left:auto;right:-60px}
 .ludzie h2,.ludzie>p,.osoba{grid-column:1/-1;margin-top:0!important}.ludzie>p{margin-bottom:10px}.osoba{margin-bottom:26px}}
 </style>
 </head>
@@ -128,7 +143,7 @@ section{padding:clamp(80px,11vw,170px) var(--m)}section.hero{padding:0}
 <header class="poziomica">
 <a class="logo" href="index.html" aria-label="Bezpieczny Odbiór, strona główna">Bezpieczny Odbi<span>o<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M6 13l5 7L24 1"/></svg></span>r</a>
 <div class="libella" aria-hidden="true"><i class="babel"></i></div>
-<nav aria-label="Główna"><a class="" href="produkt.html">Odbiór PRO</a><a class="" href="index.html#cennik">Cennik</a><a class="rez" href="rezerwacja.html">Zarezerwuj</a></nav>
+<nav aria-label="Główna"><a class="pro" href="produkt.html" aria-label="Odbiór PRO"><span>Odbiór </span>PRO</a><a class="" href="index.html#cennik">Cennik</a><a class="rez" href="rezerwacja.html">Zarezerwuj</a></nav>
 </header>
 <main>
 <section class="hero" id="hero">
@@ -158,6 +173,11 @@ section{padding:clamp(80px,11vw,170px) var(--m)}section.hero{padding:0}
 <li class="razem"><span>Razem. Odbiór kosztował 590&nbsp;zł.</span><b>9 400 zł</b></li>
 </ol>
 <blockquote class="glos pismo">„Szyby wymienili od ręki. O ścianę trzeba było się poprzepychać, ale z raportem szło łatwiej.”<footer>Karolina i Marek, Warszewo</footer></blockquote>
+</section>
+
+<section class="wejscie">
+<div class="zapro"><h2>Zobacz, jak to znaleźliśmy</h2><p>Wejdź do tego samego mieszkania i przejdź z nami cały odbiór, od gniazdek po balkon. Zajmie ci to minutę.</p><a class="guzik" href="produkt.html">Wejdź do mieszkania</a></div>
+<a class="drzwi" href="produkt.html" tabindex="-1" aria-hidden="true"><span class="wnetrze"><svg viewBox="-12 -38 24 40"><path d="M0-34c5 0 8 4 8 8s-3 7-8 7-8-3-8-7 3-8 8-8zM-9-2c0-11 3-16 9-16s9 5 9 16c0 3-18 3-18 0z" fill="#FFD21E" stroke="#15143A" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="skrzydlo"><span class="pismo">otwarte</span></span></span></a>
 </section>
 
 <section class="terminy" id="terminy">
@@ -195,8 +215,7 @@ section{padding:clamp(80px,11vw,170px) var(--m)}section.hero{padding:0}
 </footer>
 <script>
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
-const spokoj=matchMedia('(prefers-reduced-motion: reduce)').matches;let zgoda=false;try{zgoda=localStorage.ruch==='tak'}catch{}
-const cicho=spokoj&&!zgoda;
+const spokoj=matchMedia('(prefers-reduced-motion: reduce)').matches;let cicho=false;try{cicho=localStorage.animacje==='nie'}catch{}
 const zl=n=>Math.round(n).toLocaleString('pl-PL',{useGrouping:'always'})+' zł';
 const dzien=(d,o={day:'numeric',month:'long'})=>d.toLocaleDateString('pl-PL',o);
 const plus=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
@@ -223,12 +242,12 @@ const poziomica={cel:0,kop:0};
 v+=dy*.11+poziomica.kop+(poziomica.cel*g-x)*.045;poziomica.kop=0;v*=.9;x=Math.max(-g,Math.min(g,x+v));
 b.style.transform=`translateX(${x.toFixed(2)}px) scaleX(${(1+Math.min(.35,Math.abs(v)*.03)).toFixed(3)})`;requestAnimationFrame(t)})()})();
 $$('.guzik').forEach(g=>g.addEventListener('pointerenter',()=>{if($('svg',g))return;const w=g.offsetWidth+32,h=g.offsetHeight+26;g.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><path pathLength="1" d="${kolko(w,h)}"/></svg>`);g.getBoundingClientRect()}));
-/* ktoś ma w systemie wyłączone animacje: nie narzucamy ich, ale dajemy wybór */
-if(spokoj){(zgoda&&$('.stopka .dol')||document.body).insertAdjacentHTML('beforeend',`<button class="ruch${zgoda?' cichy':''}" type="button">${zgoda?'Wyłącz':'Włącz'} animacje</button>`);$('.ruch').onclick=()=>{try{localStorage.ruch=zgoda?'nie':'tak'}catch{}location.reload()}}
+/* animacje są włączone zawsze; kto ma je wyłączone w systemie, dostaje przycisk, żeby je zatrzymać */
+if(spokoj){($('.stopka .dol')||document.body).insertAdjacentHTML('beforeend',`<button class="ruch cichy" type="button">${cicho?'Włącz':'Wyłącz'} animacje</button>`);$('.ruch').onclick=()=>{try{localStorage.animacje=cicho?'tak':'nie'}catch{}location.reload()}}
 /* ---------- ściana pod latarką ---------- */
 (()=>{
 const hero=$('#hero'),cv=$('#sciana'),gl=cv.getContext('webgl');
-const USTERKI=[{t:'wybrzuszenie, 18 mm',w:.25,h:.22,d:[.74,.30],k:[.70,.20]},{t:'rysa na pół metra',w:.36,h:.10,d:[.45,.15],k:[.36,.33]},{t:'ślady po pacy',w:.24,h:.22,d:[.89,.60],k:[.80,.45]},{t:'krzywa puszka',w:.15,h:.14,d:[.575,.63],k:[.28,.14]}];
+const USTERKI=[{t:'wybrzuszenie, 18 mm',w:.25,h:.22,d:[.76,.28],k:[.70,.20]},{t:'rysa na pół metra',w:.36,h:.10,d:[.45,.15],k:[.36,.33]},{t:'ślady po pacy',w:.24,h:.22,d:[.89,.60],k:[.80,.45]},{t:'krzywa puszka',w:.15,h:.14,d:[.65,.66],k:[.28,.14]}];
 const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const FS=`precision highp float;uniform vec2 T;uniform vec2 W[4];uniform float M,D;
 float r(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -277,6 +296,14 @@ requestAnimationFrame(klatka)})(t0);
 {const b=$$('.lista button'),g=$$('.szkic g');
 const pokaz=i=>{b.forEach((x,j)=>x.setAttribute('aria-expanded',i===j));g.forEach((x,j)=>x.classList.toggle('teraz',i===j));let po=0;$$('path',g[i]).forEach(p=>{const ms=Math.min(600,160+p.getTotalLength()*.5);rysuj(p,ms,po);po+=ms*.7});$$('text',g[i]).forEach((t,k)=>{const s=t.textContent;pisz(t,s,po+k*350)})};
 b.forEach((x,i)=>x.onclick=()=>pokaz(i));gdyWidac($('.szkic'),()=>pokaz(0),.3)}
+
+/* ---------- drzwi do mieszkania ---------- */
+{const d=$('.drzwi');gdyWidac(d,()=>d.classList.add('uchylone'),.5);
+$$('.wejscie a').forEach(a=>a.addEventListener('click',e=>{if(cicho||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if($('.zalanie'))return;d.classList.add('osciez');
+const r=d.getBoundingClientRect(),x=r.left+r.width/2,y=Math.max(80,Math.min(innerHeight,r.top+r.height*.6)),z=document.createElement('div');z.className='zalanie';document.body.append(z);
+z.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(150vmax at ${x}px ${y}px)`]},{duration:800,delay:450,fill:'both',easing:'cubic-bezier(.6,0,.3,1)'});setTimeout(()=>location.href='produkt.html',1300)}));
+/* powrót strzałką w przeglądarce */
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()})}
 
 /* ---------- miarka ---------- */
 {const inp=$('#data'),tas=$('.tasma'),cv=$('.tasma canvas'),hak=$('.hak'),mi=$('.miarka'),d=$$('.daty>div');

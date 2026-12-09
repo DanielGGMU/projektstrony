@@ -12,7 +12,6 @@
 <style>
 :root{--sciana:#D6D8DC;--kartka:#fff;--rozowy:#F4B6C3;--dlugopis:#2430C8;--atrament:#15143A;--zolty:#FFD21E;--zolty2:#DDAF00;--m:clamp(20px,5vw,80px)}
 *{box-sizing:border-box;margin:0}
-@view-transition{navigation:auto}
 html{scroll-behavior:smooth;scroll-padding-top:68px}
 body{font:400 clamp(1.06rem,1rem + .3vw,1.25rem)/1.5 Commissioner,system-ui,sans-serif;color:var(--atrament);background:var(--kartka);overflow-x:clip}
 h1,h2,.duze{font-variation-settings:"FLAR" 100,"VOLM" 100;font-weight:800;letter-spacing:-.028em;line-height:.98;text-wrap:balance}
@@ -54,7 +53,8 @@ input[type=range]::-webkit-slider-runnable-track{height:22px;background:linear-g
 input[type=range]::-moz-range-track{height:22px;background:linear-gradient(90deg,var(--atrament) 2px,transparent 2px) 0 100%/calc(100%/25) 9px repeat-x,var(--zolty)}
 input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:44px;margin-top:-11px;background:var(--atrament);border-radius:4px;border:0}
 input[type=range]::-moz-range-thumb{width:26px;height:44px;background:var(--atrament);border-radius:4px;border:0}
-@media(max-width:820px){.poziomica{grid-template-columns:auto 1fr auto;gap:12px}.poziomica nav a:not(.rez){display:none}.logo{font-size:1.05rem;max-width:6.2em}.libella{width:100%;max-width:120px;justify-self:center}.rez{font-weight:700}.stopka .dol span{margin-left:0}}
+@media(max-width:820px){.poziomica{grid-template-columns:auto 1fr auto;gap:12px}.poziomica nav{gap:16px}.poziomica nav a:not(.rez,.pro),.pro span{display:none}.pro{font-weight:700!important}.logo{font-size:1.05rem;max-width:6.2em}.libella{width:100%;max-width:120px;justify-self:center}.rez{font-weight:700}.stopka .dol span{margin-left:0}}
+@media(max-width:350px){.libella{display:none}.poziomica{grid-template-columns:1fr auto}}
 @media print{.poziomica,.stopka{display:none}}
 
 body{background:var(--sciana)}
@@ -122,7 +122,7 @@ input:is([type=text],[type=tel],[type=email]),select,textarea{width:100%;backgro
 <header class="poziomica">
 <a class="logo" href="index.html" aria-label="Bezpieczny Odbiór, strona główna">Bezpieczny Odbi<span>o<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M6 13l5 7L24 1"/></svg></span>r</a>
 <div class="libella" aria-hidden="true"><i class="babel"></i></div>
-<nav aria-label="Główna"><a class="" href="produkt.html">Odbiór PRO</a><a class="" href="index.html#cennik">Cennik</a><a class="rez teraz" href="rezerwacja.html">Zarezerwuj</a></nav>
+<nav aria-label="Główna"><a class="pro" href="produkt.html" aria-label="Odbiór PRO"><span>Odbiór </span>PRO</a><a class="" href="index.html#cennik">Cennik</a><a class="rez teraz" href="rezerwacja.html">Zarezerwuj</a></nav>
 </header>
 <main class="uklad">
 <form class="form" id="f" novalidate>
@@ -165,8 +165,7 @@ input:is([type=text],[type=tel],[type=email]),select,textarea{width:100%;backgro
 <div class="koniec" tabindex="-1"><h1>No to jesteśmy umówieni</h1><p id="ktxt"></p><p>Weź klucze, umowę deweloperską i dowód. Resztę mamy w walizce.</p><div class="akcje"><button class="guzik" type="button" id="ics">Dodaj do kalendarza</button><button class="zmien" type="button" id="druk">Wydrukuj zlecenie</button><button class="zmien" type="button" id="nowa">Nowa rezerwacja</button></div></div>
 </main><script>
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
-const spokoj=matchMedia('(prefers-reduced-motion: reduce)').matches;let zgoda=false;try{zgoda=localStorage.ruch==='tak'}catch{}
-const cicho=spokoj&&!zgoda;
+const spokoj=matchMedia('(prefers-reduced-motion: reduce)').matches;let cicho=false;try{cicho=localStorage.animacje==='nie'}catch{}
 const zl=n=>Math.round(n).toLocaleString('pl-PL',{useGrouping:'always'})+' zł';
 const dzien=(d,o={day:'numeric',month:'long'})=>d.toLocaleDateString('pl-PL',o);
 const plus=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
@@ -193,8 +192,8 @@ const poziomica={cel:0,kop:0};
 v+=dy*.11+poziomica.kop+(poziomica.cel*g-x)*.045;poziomica.kop=0;v*=.9;x=Math.max(-g,Math.min(g,x+v));
 b.style.transform=`translateX(${x.toFixed(2)}px) scaleX(${(1+Math.min(.35,Math.abs(v)*.03)).toFixed(3)})`;requestAnimationFrame(t)})()})();
 $$('.guzik').forEach(g=>g.addEventListener('pointerenter',()=>{if($('svg',g))return;const w=g.offsetWidth+32,h=g.offsetHeight+26;g.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><path pathLength="1" d="${kolko(w,h)}"/></svg>`);g.getBoundingClientRect()}));
-/* ktoś ma w systemie wyłączone animacje: nie narzucamy ich, ale dajemy wybór */
-if(spokoj){(zgoda&&$('.stopka .dol')||document.body).insertAdjacentHTML('beforeend',`<button class="ruch${zgoda?' cichy':''}" type="button">${zgoda?'Wyłącz':'Włącz'} animacje</button>`);$('.ruch').onclick=()=>{try{localStorage.ruch=zgoda?'nie':'tak'}catch{}location.reload()}}
+/* animacje są włączone zawsze; kto ma je wyłączone w systemie, dostaje przycisk, żeby je zatrzymać */
+if(spokoj){($('.stopka .dol')||document.body).insertAdjacentHTML('beforeend',`<button class="ruch cichy" type="button">${cicho?'Włącz':'Wyłącz'} animacje</button>`);$('.ruch').onclick=()=>{try{localStorage.animacje=cicho?'tak':'nie'}catch{}location.reload()}}
 /* ---------- stan ---------- */
 const STREFY={szczecin:['Szczecin',0],blisko:['Mierzyn, Bezrzecze, Police, Przecław',40],dalej:['Stargard, Goleniów, Gryfino',90]};
 const q=new URLSearchParams(location.search),zap=stan();
