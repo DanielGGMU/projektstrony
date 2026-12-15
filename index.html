@@ -101,6 +101,7 @@ button.opt[aria-pressed=true]>b{background:var(--cobalt);color:var(--on-cobalt)}
 .hint{margin-top:1rem;font-size:.9rem;color:var(--soft)}
 kbd{font:inherit;border:1px solid var(--soft);border-radius:3px;padding:0 .35em}
 
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .narrow{max-width:56rem;margin:0 auto;padding-bottom:3rem}
 .lead{max-width:40rem;margin:.75rem 0 1.25rem}
 .ring{margin-left:auto;display:flex;align-items:center;gap:.6rem;color:var(--soft);font-size:.95rem}
@@ -129,6 +130,7 @@ kbd{font:inherit;border:1px solid var(--soft);border-radius:3px;padding:0 .35em}
   .study{grid-template-columns:minmax(0,1fr);gap:1rem}
   .screenbox{order:-1}
   .wrap{padding:0 .75rem}
+  .motion{margin-left:auto!important}.tabs{order:1}.score{order:2}
   .score{margin-left:0;width:100%}
   .tabs{width:100%}.tabs button{flex:1;padding:.45rem .3rem}
   .screen{border-width:6px;padding:1.1rem .95rem 1.35rem}
@@ -138,7 +140,78 @@ kbd{font:inherit;border:1px solid var(--soft);border-radius:3px;padding:0 .35em}
   .keys{display:none}
   .acts .main{flex:1 1 100%}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- ANIMACJE ---------- */
+:root{--ease:cubic-bezier(.2,.75,.25,1)}
+.screen{overflow:clip}
+.bar i{transition:width .6s var(--ease)}
+.btn,.cells button{transition:transform .12s,background-color .15s,filter .15s}
+.btn:active,.cells button:active{transform:scale(.95)}
+button.opt{transition:border-color .15s,background-color .15s,transform .12s}
+button.opt>b{transition:background-color .15s,color .15s,transform .2s var(--ease)}
+button.opt:hover>b{transform:scale(1.1)}
+button.opt:active{transform:scale(.99)}
+
+/* zakładki: przesuwane tło */
+.tabs{position:relative}
+.tabs::before{content:"";position:absolute;left:0;top:.25rem;bottom:.25rem;width:var(--w,0);transform:translateX(var(--x,0));background:var(--screen);border-radius:6px}
+.tabs.ready::before{transition:transform .32s var(--ease),width .32s var(--ease)}
+.tabs button{position:relative}
+.tabs button[aria-current=page]{background:none}
+.enter{animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+
+/* ekran włącza się raz, przy wejściu na stronę */
+.boot{animation:tv .65s var(--ease)}
+.boot>*{animation:fade .35s .4s backwards}
+@keyframes tv{0%{transform:scale(.3,.01);filter:brightness(2)}40%{transform:scale(1,.012);filter:brightness(1.8)}100%{transform:none;filter:none}}
+
+/* zmiana pytania: w prawo lub w lewo */
+.go{--dx:32px}.go.back{--dx:-32px}
+.go>:not(.opts),.go .opts>li{animation:slide .34s var(--ease) backwards}
+.go .opts>li:nth-child(1){animation-delay:.05s}.go .opts>li:nth-child(2){animation-delay:.09s}
+.go .opts>li:nth-child(3){animation-delay:.13s}.go .opts>li:nth-child(4){animation-delay:.17s}
+@keyframes slide{from{opacity:0;transform:translateX(var(--dx))}}
+
+/* odpowiedź: najpierw werdykt, potem wyjaśnienia */
+.opt .w{display:grid;grid-template-rows:1fr}
+.opt .w>span{min-height:0;overflow:hidden}
+.rev .verdict{animation:verdict .3s var(--ease)}
+.rev .w{animation:unfold .4s .3s var(--ease) backwards}
+.rev .good .w,.rev .miss .w{animation-delay:.08s}
+.rev .good{animation:tint .45s}
+.rev .good>b{animation:pop .5s var(--ease)}
+.rev .hit>b{animation:pop .5s var(--ease),halo .7s .1s ease-out}
+.rev .miss{animation:shake .4s}
+.rev .about,.rev .note{animation:fade .4s .45s backwards}
+@keyframes verdict{from{opacity:0;max-height:0;margin-bottom:0;transform:scale(.96)}to{max-height:4rem}}
+@keyframes unfold{from{grid-template-rows:0fr;opacity:0;margin-top:0}}
+@keyframes tint{from{background-color:transparent;border-color:var(--line)}}
+@keyframes pop{0%{transform:scale(.6)}55%{transform:scale(1.22)}100%{transform:none}}
+@keyframes halo{from{box-shadow:0 0 0 0 var(--ok)}to{box-shadow:0 0 0 1.1rem transparent}}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.bump{animation:pop .5s var(--ease)}
+
+/* egzamin */
+.ring .fg{transition:stroke-dashoffset .1s linear,stroke .3s}
+.ring.low svg{animation:beat 1s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.09)}}
+.byd th i{display:block;height:6px;margin-top:.3rem;border-radius:3px;background:var(--code);overflow:hidden}
+.byd th i::before{content:"";display:block;height:100%;width:var(--p);border-radius:3px;background:var(--ok);animation:bar .8s .25s var(--ease) backwards}
+@keyframes bar{from{width:0}}
+#exList .item{animation:rise .4s .3s var(--ease) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.party{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}
+.party i{position:absolute;left:50%;top:38%;width:9px;height:14px;border-radius:2px}
+
+/* rozwijanie na liście, tam gdzie przeglądarka to potrafi */
+@supports (interpolate-size:allow-keywords){
+  :root{interpolate-size:allow-keywords}
+  .item::details-content{height:0;overflow:clip;transition:height .32s var(--ease),content-visibility .32s allow-discrete}
+  .item[open]::details-content{height:auto}
+  .bulk .item::details-content{transition:none}
+}
+.still *,.still *::before,.still *::after,.still .item::details-content{transition:none!important;animation:none!important}
 @media print{.top,.find,.acts{display:none}body{background:#fff}.item{break-inside:avoid}}
 </style>
 </head>
@@ -148,6 +221,7 @@ kbd{font:inherit;border:1px solid var(--soft);border-radius:3px;padding:0 .35em}
   <nav class="tabs" aria-label="Tryb">
     <button data-mode="study">Nauka</button><button data-mode="exam">Egzamin</button><button data-mode="all">Wszystkie pytania</button>
   </nav>
+  <label class="check motion"><input type="checkbox" id="anim">Animacje</label>
   <div class="score"><span id="scoreT"></span><div class="bar" aria-hidden="true"><i class="a" id="barA"></i><i class="b" id="barB"></i></div></div>
 </div></header>
 
@@ -181,12 +255,16 @@ const $=s=>document.querySelector(s);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* animacje: wybór ze strony, a bez niego ustawienie systemu */
+const AK='ai2-animacje',root=document.documentElement,calm=()=>root.classList.contains('still');
+{let v=null;try{v=localStorage.getItem(AK)}catch(e){}root.classList.toggle('still',v?v==='nie':matchMedia('(prefers-reduced-motion:reduce)').matches)}
 const say=t=>{$('#live').textContent=t};
 /* odmiana: 1 pytanie, 2 pytania, 5 pytań */
 const pl=(n,a,b,c)=>n===1?a:(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?b:c;
 
+let bump=-1;
 let st={}; try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-function setSt(i,v){st[Q[i].id]=v;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}drawScore()}
+function setSt(i,v){if(stOf(i)!==v)bump=i;st[Q[i].id]=v;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}drawScore()}
 const stOf=i=>st[Q[i].id]||'';
 function drawScore(){
   let a=0,b=0;Q.forEach((_,i)=>{if(stOf(i)==='ok')a++;if(stOf(i)==='rep')b++});
@@ -200,7 +278,7 @@ function solved(q,pick){
   return `<ul class="opts">${q.o.map((o,j)=>{
     const g=j===q.a,m=j===pick&&!g;
     const tag=g?(pick===j?'Dobrze, to poprawna odpowiedź.':'Poprawna odpowiedź.'):m?'Twoja odpowiedź, błędna.':'';
-    return `<li class="opt ${g?'good':m?'miss':''}"><b>${L[j]}</b><div class="t">${md(o)}<span class="w">${tag?`<span class="tag">${tag}</span>`:''}${md(q.w[j])}</span></div></li>`}).join('')}</ul>
+    return `<li class="opt ${g?(pick===j?'good hit':'good'):m?'miss':''}"><b>${L[j]}</b><div class="t">${md(o)}<span class="w"><span>${tag?`<span class="tag">${tag}</span>`:''}${md(q.w[j])}</span></span></div></li>`}).join('')}</ul>
   <div class="about"><h3>O co tu chodzi</h3><p>${md(q.c)}</p></div>
   ${q.u?`<div class="note"><h3>Uwaga</h3><p>${md(q.u)}</p></div>`:''}`;
 }
@@ -212,14 +290,15 @@ function build(keep){
   queue=Q.map((_,i)=>i).filter(i=>(t==='all'||Q[i].t==t)&&(s==='all'||(s==='new'&&!stOf(i))||(s==='rep'&&stOf(i)==='rep')||(s==='2025'&&Q[i].s.includes('2025'))||(s==='multi'&&Q[i].s.length>1)));
   if($('#fR').checked)queue=shuf(queue);
   pos=0;picks={};if(keep!==undefined){const p=queue.indexOf(keep);if(p>=0)pos=p}
-  draw();
+  draw(0,'go');
 }
 function drawMap(){
   const cur=queue[pos];
-  $('#cells').innerHTML=T.map((n,t)=>`<h3>${n}</h3><div class="cells">${Q.map((q,i)=>q.t===t?`<button data-go="${i}" class="${stOf(i)}" aria-current="${i===cur}" aria-label="Pytanie ${i+1}${stOf(i)==='ok'?', opanowane':stOf(i)==='rep'?', do powtórki':''}">${i+1}</button>`:'').join('')}</div>`).join('');
+  $('#cells').innerHTML=T.map((n,t)=>`<h3>${n}</h3><div class="cells">${Q.map((q,i)=>q.t===t?`<button data-go="${i}" class="${stOf(i)}${i===bump?' bump':''}" aria-current="${i===cur}" aria-label="Pytanie ${i+1}${stOf(i)==='ok'?', opanowane':stOf(i)==='rep'?', do powtórki':''}">${i+1}</button>`:'').join('')}</div>`).join('');
+  bump=-1;
 }
-function draw(focus){
-  drawMap();const c=$('#card');
+function draw(focus,anim=''){
+  drawMap();const c=$('#card');c.className='screen '+anim;
   if(!queue.length){
     const rep=$('#fS').value==='rep';
     c.innerHTML=`<h2>${rep?'Nie masz pytań do powtórki':'Brak pytań w tym zestawie'}</h2><p class="lead">${rep?'Trafiają tu pytania z błędną odpowiedzią i te, które oznaczysz.':'Zmień dział albo rodzaj pytań.'}</p><div class="acts"><button class="btn main" data-act="reset">Pokaż wszystkie pytania</button></div>`;return}
@@ -227,7 +306,7 @@ function draw(focus){
     const ok=queue.filter(i=>picks[i]===Q[i].a).length,bad=queue.filter(i=>i in picks&&picks[i]!==Q[i].a);
     c.innerHTML=`<h2 tabindex="-1">Koniec zestawu</h2><p class="result">${ok} z ${queue.length} dobrze</p><p class="lead">${bad.length?`Błędne odpowiedzi: ${bad.length}. Najlepiej wrócić do nich od razu.`:ok===queue.length?'Wszystko dobrze. Sprawdź się teraz w trybie egzaminu.':'Część pytań została pominięta.'}</p>
     <div class="acts">${bad.length?'<button class="btn main" data-act="redo">Powtórz błędne</button>':''}<button class="btn" data-act="again">Zacznij ten zestaw od nowa</button></div>`;
-    c.querySelector('h2').focus();return}
+    c.querySelector('h2').focus();if(ok===queue.length&&ok>4)party();return}
   const i=queue[pos],q=Q[i],done=i in picks,p=picks[i];
   c.innerHTML=`<div class="qhead"><h2 tabindex="-1">Pytanie ${i+1}</h2><span class="src">${q.s.join(', ')}</span></div>
    <p class="qtext">${md(q.q)}</p>${code(q)}
@@ -244,16 +323,16 @@ function draw(focus){
 }
 function pick(j){
   const i=queue[pos];if(i===undefined||i in picks||j>=Q[i].o.length)return;
-  picks[i]=j;const g=j===Q[i].a;setSt(i,g?'ok':'rep');draw('next');
+  picks[i]=j;const g=j===Q[i].a;setSt(i,g?'ok':'rep');draw('next','rev');
   say(g?'Dobrze':`${j<0?'P':'Źle, p'}oprawna odpowiedź to ${L[Q[i].a]}`);
 }
-const acts={next(){if(pos<queue.length){pos++;draw(1)}},prev(){if(pos){pos--;draw(1)}},show(){pick(-1)},
-  retry(){delete picks[queue[pos]];draw(1)},rep(){setSt(queue[pos],'rep');draw(1)},known(){setSt(queue[pos],'ok');draw(1)},
-  reset(){$('#fT').value='all';$('#fS').value='all';build();draw(1)},again(){pos=0;picks={};draw(1)},
-  redo(){queue=queue.filter(i=>i in picks&&picks[i]!==Q[i].a);pos=0;picks={};draw(1)}};
+const acts={next(){if(pos<queue.length){pos++;draw(1,'go')}},prev(){if(pos){pos--;draw(1,'go back')}},show(){pick(-1)},
+  retry(){delete picks[queue[pos]];draw(1,'go back')},rep(){setSt(queue[pos],'rep');draw(1)},known(){setSt(queue[pos],'ok');draw(1)},
+  reset(){$('#fT').value='all';$('#fS').value='all';build();draw(1,'go')},again(){pos=0;picks={};draw(1,'go')},
+  redo(){queue=queue.filter(i=>i in picks&&picks[i]!==Q[i].a);pos=0;picks={};draw(1,'go')}};
 $('#card').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pick)pick(+b.dataset.pick);else acts[b.dataset.act]?.()};
-$('#cells').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;const i=+b.dataset.go;
-  if(!queue.includes(i)){$('#fT').value='all';$('#fS').value='all';build(i)}else pos=queue.indexOf(i);draw(1)};
+$('#cells').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;const i=+b.dataset.go,dir=i<(queue[pos]??99)?'go back':'go';
+  if(!queue.includes(i)){$('#fT').value='all';$('#fS').value='all';build(i)}else pos=queue.indexOf(i);draw(1,dir)};
 ['fT','fS','fR'].forEach(x=>$('#'+x).onchange=()=>build());
 $('#wipe').onclick=()=>{if(confirm('Usunąć zapisane postępy? Tego nie da się cofnąć.')){st={};try{localStorage.removeItem(KEY)}catch(e){}drawScore();build()}};
 
@@ -261,7 +340,7 @@ $('#wipe').onclick=()=>{if(confirm('Usunąć zapisane postępy? Tego nie da się
 let E=null,tick=0;
 function exStart(){
   clearInterval(tick);E=null;$('#exList').innerHTML='';
-  $('#ex').innerHTML=`<h2 tabindex="-1">Próbny egzamin</h2><p class="lead">${EXAM} losowe pytania i ${SEC} sekund na każde, tak jak na slajdach z zaliczenia. Po czasie pojawia się następne pytanie i nie da się wrócić. Wynik i wyjaśnienia zobaczysz na końcu.</p>
+  $('#ex').className='screen go';$('#ex').innerHTML=`<h2 tabindex="-1">Próbny egzamin</h2><p class="lead">${EXAM} losowe pytania i ${SEC} sekund na każde, tak jak na slajdach z zaliczenia. Po czasie pojawia się następne pytanie i nie da się wrócić. Wynik i wyjaśnienia zobaczysz na końcu.</p>
   <label class="check"><input type="checkbox" id="noT">Bez limitu czasu</label><div class="acts"><button class="btn main" data-e="go">Rozpocznij egzamin</button></div>`;
 }
 function exGo(){E={q:shuf(Q.map((_,i)=>i)).slice(0,EXAM),n:0,p:[],lim:!$('#noT').checked};exDraw()}
@@ -279,12 +358,27 @@ function exNext(){clearInterval(tick);E.n++;E.n<EXAM?exDraw():exEnd()}
 function exEnd(){
   E.done=true;let ok=0;const by={},bad=[];
   E.q.forEach((i,n)=>{const g=E.p[n]===Q[i].a;setSt(i,g?'ok':'rep');const b=by[Q[i].t]??=[0,0];b[1]++;if(g){ok++;b[0]++}else bad.push(n)});
-  $('#ex').innerHTML=`<h2 tabindex="-1">Wynik egzaminu</h2><p class="result">${ok} z ${EXAM}, czyli ${Math.round(ok/EXAM*100)}%</p>
-  <p>${bad.length?`Poniżej masz ${bad.length} ${pl(bad.length,'pytanie','pytania','pytań')} do poprawy razem z wyjaśnieniami. Dodałem je też do powtórki.`:'Komplet poprawnych odpowiedzi.'}</p>
-  <table class="byd"><tbody>${Object.keys(by).map(t=>`<tr><th scope="row">${T[t]}</th><td>${by[t][0]} z ${by[t][1]}</td></tr>`).join('')}</tbody></table>
+  $('#ex').innerHTML=`<h2 tabindex="-1">Wynik egzaminu</h2><p class="result"><span class="sr">${ok} z ${EXAM}, czyli ${Math.round(ok/EXAM*100)}%</span><span aria-hidden="true" id="num"></span></p>
+  <p>${bad.length?`Poniżej masz ${bad.length} ${pl(bad.length,'pytanie','pytania','pytań')} do poprawy razem z wyjaśnieniami. Znajdziesz je też w powtórce.`:'Komplet poprawnych odpowiedzi.'}</p>
+  <table class="byd"><tbody>${Object.keys(by).map(t=>`<tr><th scope="row">${T[t]}<i style="--p:${by[t][0]/by[t][1]*100}%"></i></th><td>${by[t][0]} z ${by[t][1]}</td></tr>`).join('')}</tbody></table>
   <div class="acts"><button class="btn main" data-e="new">Nowy egzamin</button>${bad.length?'<button class="btn" data-e="rep">Przejdź do powtórki</button>':''}</div>`;
   $('#exList').innerHTML=bad.length?`<h2 class="group">Do poprawy</h2>`+bad.map(n=>item(E.q[n],E.p[n]??-1)).join(''):'';
-  $('#ex h2').focus();window.scrollTo(0,0);
+  $('#ex h2').focus();window.scrollTo(0,0);count(ok);if(ok/EXAM>=.75)party();
+}
+function count(ok){
+  const el=$('#num'),put=v=>el.textContent=`${v} z ${EXAM}, czyli ${Math.round(v/EXAM*100)}%`;
+  if(calm()||document.hidden)return put(ok);
+  const t0=performance.now();put(0);
+  requestAnimationFrame(function f(n){if(!el.isConnected)return;const k=Math.min(1,Math.max(0,n-t0)/900);put(Math.round(ok*(1-(1-k)**3)));if(k<1)requestAnimationFrame(f)});
+}
+function party(){
+  if(calm()||document.hidden||!document.body.animate)return;
+  const b=document.createElement('div');b.className='party';b.setAttribute('aria-hidden','true');document.body.append(b);
+  const col=['var(--cobalt)','var(--honey)','var(--ok)','var(--bad)'],w=Math.min(innerWidth,1100);
+  for(let n=0;n<70;n++){const i=document.createElement('i'),a=Math.random()*Math.PI*2,d=(.15+Math.random()*.35)*w,x=Math.cos(a)*d,y=Math.sin(a)*d*.6-120,s=Math.random()*900-450;
+    i.style.background=col[n%4];b.append(i);
+    i.animate([{transform:'translate(0,0) scale(.3)',opacity:1},{transform:`translate(${x}px,${y}px) rotate(${s}deg)`,opacity:1,offset:.35,easing:'cubic-bezier(.4,0,.9,.6)'},{transform:`translate(${x*1.15}px,${innerHeight*.75}px) rotate(${s*2.5}deg)`,opacity:0}],{duration:1500+Math.random()*900,easing:'cubic-bezier(.1,.8,.3,1)',fill:'both'})}
+  setTimeout(()=>b.remove(),2600);
 }
 $('#ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ep)return exPick(+b.dataset.ep);
   ({go:exGo,next:exNext,new:exStart,stop(){if(confirm('Przerwać egzamin? Odpowiedzi nie zostaną zapisane.'))exStart()},
@@ -300,16 +394,18 @@ function list(){
   $('#openAll').textContent='Rozwiń wszystkie';
 }
 $('#q').oninput=list;
-$('#openAll').onclick=e=>{const o=e.target.textContent.startsWith('Rozwiń');document.querySelectorAll('#list details').forEach(d=>d.open=o);e.target.textContent=o?'Zwiń wszystkie':'Rozwiń wszystkie'};
+$('#openAll').onclick=e=>{const o=e.target.textContent.startsWith('Rozwiń'),l=$('#list');l.classList.add('bulk');l.querySelectorAll('details').forEach(d=>d.open=o);setTimeout(()=>l.classList.remove('bulk'),60);e.target.textContent=o?'Zwiń wszystkie':'Rozwiń wszystkie'};
 
 /* ---------- wspólne ---------- */
 let M='';
+function pill(){const n=$('.tabs'),b=n.querySelector('[aria-current]');if(b){n.style.setProperty('--x',b.offsetLeft+'px');n.style.setProperty('--w',b.offsetWidth+'px')}}
 function mode(m){
   if(m===M)return;
   if(M==='exam'&&E&&!E.done&&!confirm('Przerwać egzamin? Odpowiedzi nie zostaną zapisane.'))return;
   M=m;clearInterval(tick);
   ['study','exam','all'].forEach(x=>$('#'+x).hidden=x!==m);
   document.querySelectorAll('[data-mode]').forEach(b=>b.dataset.mode===m?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  pill();const sec=$('#'+m);sec.classList.remove('enter');void sec.offsetWidth;sec.classList.add('enter');
   if(m==='exam')exStart();if(m==='all')list();if(m==='study')draw();window.scrollTo(0,0);
 }
 document.querySelector('.tabs').onclick=e=>e.target.dataset.mode&&mode(e.target.dataset.mode);
@@ -322,6 +418,11 @@ document.addEventListener('keydown',e=>{
 $('#fT').innerHTML='<option value="all">Wszystkie działy</option>'+T.map((n,t)=>`<option value="${t}">${n}</option>`).join('');
 $('#map').open=matchMedia('(min-width:861px)').matches;
 drawScore();build();mode('study');
+$('#study').classList.remove('enter');$('#card').className='screen boot';
+$('#anim').checked=!calm();
+$('#anim').onchange=e=>{const on=e.target.checked;root.classList.toggle('still',!on);try{localStorage.setItem(AK,on?'tak':'nie')}catch(x){}
+  if(on&&M!=='all'){const s=$(M==='exam'?'#ex':'#card');if(!(E&&!E.done)){s.className='screen';void s.offsetWidth;s.className='screen boot'}}};
+new ResizeObserver(pill).observe($('.tabs'));setTimeout(()=>$('.tabs').classList.add('ready'),80);
 </script>
 </body>
 </html>
