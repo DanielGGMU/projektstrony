@@ -2,333 +2,326 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bezpieczny Odbiór. Odbiory mieszkań w Szczecinie</title>
-<meta name="description" content="Odbieramy mieszkania i domy od deweloperów w Szczecinie. Szukamy usterek, zanim podpiszesz protokół.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23FFD21E'/%3E%3Cpath d='M7 17l6 7L26 7' fill='none' stroke='%232430C8' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght,FLAR,VOLM@300..900,0..100,0..100&family=Mynerve&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI2: nauka do zaliczenia</title>
 <style>
-:root{--nag:68px;--sciana:#D6D8DC;--kartka:#fff;--rozowy:#F4B6C3;--dlugopis:#2430C8;--atrament:#15143A;--zolty:#FFD21E;--zolty2:#DDAF00;--m:clamp(20px,5vw,80px)}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:var(--nag)}
-body{font:400 clamp(1.06rem,1rem + .3vw,1.25rem)/1.5 Commissioner,system-ui,sans-serif;color:var(--atrament);background:var(--kartka);overflow-x:clip}
-h1,h2,.duze{font-variation-settings:"FLAR" 100,"VOLM" 100;font-weight:800;letter-spacing:-.028em;line-height:.98;text-wrap:balance}
-h2{font-size:clamp(2.1rem,5vw,4.4rem)}
-p{text-wrap:pretty}
-a{color:var(--dlugopis)}
-button,input,select,textarea{font:inherit;color:inherit}
+:root{
+  color-scheme:light dark;
+  --room:#d3dbe6; --room-2:#c3cddb; --screen:#fbfcff; --bezel:#222a3b;
+  --ink:#172038; --soft:#485470; --line:#ccd5e3;
+  --cobalt:#2747b8; --on-cobalt:#fff;
+  --ok:#17693f; --ok-bg:#def2e5; --bad:#a82a20; --bad-bg:#fbe5e2;
+  --honey:#f0b429; --honey-ink:#3b2900; --honey-bg:#fdf0cd; --code:#e8edf7;
+  --head:"Bahnschrift","DIN Alternate","Roboto Condensed","Segoe UI",system-ui,sans-serif;
+  --body:"Segoe UI",system-ui,-apple-system,"Roboto",sans-serif;
+  --mono:"Cascadia Mono","Consolas",ui-monospace,"Menlo",monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --room:#171d2b; --room-2:#252e42; --screen:#222b3e; --bezel:#080b12;
+  --ink:#e9edf7; --soft:#aab5cc; --line:#3a4660;
+  --cobalt:#9db4ff; --on-cobalt:#101a3c;
+  --ok:#86dfac; --ok-bg:#1c4130; --bad:#ffaba2; --bad-bg:#4b2624;
+  --honey-bg:#433613; --code:#303b54;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--room);color:var(--ink);font:400 1.0625rem/1.55 var(--body)}
+button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--dlugopis);outline-offset:4px}
-.ruch{position:fixed;left:12px;bottom:12px;z-index:30;background:var(--atrament);color:#fff;border:0;border-radius:3px;padding:.5em .8em;font-size:.95rem}body>.ruch.cichy{margin:0 0 30px var(--m)}.ruch.cichy{position:static;background:none;color:inherit;padding:0;text-decoration:underline;font-size:1rem}[hidden]{display:none!important}
-.pismo{font-family:Mynerve,cursive;color:var(--dlugopis);line-height:1.15}
-.ukryte{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.poziomica{position:sticky;top:0;z-index:20;height:var(--nag);padding:0 var(--m);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;background:linear-gradient(var(--zolty) 0 54px,var(--zolty2) 54px);}
-.poziomica>*{margin-bottom:14px}
-.logo{font-weight:800;font-variation-settings:"FLAR" 100;letter-spacing:-.03em;font-size:1.25rem;line-height:1;color:var(--atrament);text-decoration:none;justify-self:start}
-.logo span{position:relative}
-.logo svg{position:absolute;left:.05em;bottom:.73em;width:.6em;height:.46em;overflow:visible;fill:none;stroke:var(--dlugopis);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
-.libella{position:relative;width:170px;height:32px;border-radius:16px;background:linear-gradient(#eef59a,#c3d93a 45%,#a9c41d);border:2px solid var(--atrament);overflow:hidden}
-.libella::before,.libella::after{content:"";position:absolute;z-index:1;top:0;bottom:0;width:2px;background:var(--atrament);left:calc(50% - 25px)}
-.libella::after{left:calc(50% + 23px)}
-.babel{position:absolute;left:calc(50% - 20px);top:4px;width:40px;height:18px;border-radius:50%;background:radial-gradient(ellipse at 40% 30%,#fff 0 25%,#f6fbc4 60%,#dfec7a);box-shadow:inset 0 0 0 1.5px #7f961088}
-.poziomica nav{justify-self:end;display:flex;align-items:center;gap:26px;font-size:1rem;font-weight:500}
-.poziomica nav a{color:var(--atrament);text-decoration:none;white-space:nowrap}
-.poziomica nav a:hover{text-decoration:underline wavy 2px var(--dlugopis);text-underline-offset:5px}
-.poziomica nav .teraz{text-decoration:underline 3px;text-underline-offset:6px}
-.guzik{position:relative;display:inline-block;background:var(--dlugopis);color:#fff;font-weight:600;border:0;border-radius:3px;padding:.8em 1.25em;text-decoration:none;line-height:1.1}
-.guzik:active{translate:0 2px}
-.guzik svg{position:absolute;inset:-13px -16px;width:calc(100% + 32px);height:calc(100% + 26px);overflow:visible;fill:none;stroke:var(--dlugopis);stroke-width:2.5;stroke-linecap:round;pointer-events:none}
-.guzik path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .55s cubic-bezier(.5,0,.2,1)}
-.guzik:hover path,.guzik:focus-visible path{stroke-dashoffset:0}
-.stopka{background:var(--rozowy);padding:clamp(60px,9vw,130px) var(--m) 40px}
-.stopka .tel{display:block;width:max-content;max-width:100%;font-size:clamp(3rem,12.2vw,12rem);color:var(--atrament);text-decoration:none;margin:.1em 0 .25em -.04em;white-space:nowrap}
-.stopka .tel:hover{color:var(--dlugopis)}
-.stopka .dol{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:70px;font-size:1rem}
-.stopka .dol a{color:inherit}.stopka .dol span{margin-left:auto}
-input[type=range]{appearance:none;width:100%;height:44px;background:transparent;cursor:grab}
-input[type=range]:active{cursor:grabbing}
-input[type=range]::-webkit-slider-runnable-track{height:22px;background:linear-gradient(90deg,var(--atrament) 2px,transparent 2px) 0 100%/calc(100%/25) 9px repeat-x,var(--zolty)}
-input[type=range]::-moz-range-track{height:22px;background:linear-gradient(90deg,var(--atrament) 2px,transparent 2px) 0 100%/calc(100%/25) 9px repeat-x,var(--zolty)}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:44px;margin-top:-11px;background:var(--atrament);border-radius:4px;border:0}
-input[type=range]::-moz-range-thumb{width:26px;height:44px;background:var(--atrament);border-radius:4px;border:0}
-@media(max-width:820px){:root{--nag:92px}.poziomica{grid-template:50px 42px/auto 1fr;gap:0;padding:0;background:linear-gradient(var(--zolty) 0 50px,var(--zolty2) 50px)}.poziomica>*{margin:0}.logo{padding-left:var(--m);font-size:1.3rem;white-space:nowrap}.libella{justify-self:end;margin-right:var(--m);width:min(130px,30vw);height:28px}.babel{top:3px}.poziomica nav{grid-column:1/-1;justify-self:stretch;align-self:stretch;display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;gap:0}.poziomica nav a{display:grid;place-items:center;font-weight:600;padding:0 var(--m)}.poziomica nav .rez{background:var(--dlugopis);color:#fff}.stopka .dol span{margin-left:0}}
-@media(max-width:370px){.poziomica nav a{padding:0 12px}.poziomica nav a:first-child{padding-left:20px}}
-@media print{.poziomica,.stopka{display:none}}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.25;margin:0}
+p{margin:0}
+code{font-family:var(--mono);font-size:.9em;background:var(--code);border-radius:3px;padding:.08em .3em;overflow-wrap:anywhere}
+pre{margin:0 0 1.25rem;padding:.85rem 1rem;background:var(--code);border-radius:4px;overflow-x:auto;font:400 .92rem/1.5 var(--mono)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 1.5rem}
 
-.hero{position:relative;height:calc(100svh - var(--nag));min-height:540px;max-height:1000px;background:var(--sciana);overflow:hidden;touch-action:pan-y;cursor:crosshair}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero .tekst{position:absolute;left:var(--m);bottom:clamp(28px,6vh,70px);max-width:min(700px,calc(54% - var(--m)));pointer-events:none}
-.hero .tekst a,.hero .tekst button{pointer-events:auto}
-.hero h1{font-size:clamp(3rem,7.4vw,7.2rem)}
-.hero .tekst>p{max-width:30em;margin:1em 0 1.5em;font-weight:500}
-.nota{position:absolute;translate:-50% -50%;pointer-events:none}
-.nota svg{display:block;overflow:visible;fill:none;stroke:var(--dlugopis);stroke-width:3;stroke-linecap:round}
-.nota .pismo{position:absolute;left:50%;top:calc(100% + 8px);translate:-50% 0;rotate:-3deg;font-size:clamp(1.15rem,1.8vw,1.6rem);white-space:nowrap}
-.puszka{position:absolute;translate:-50% -50%;pointer-events:none}.puszka svg{display:block;width:100%}
-.licznik{position:absolute;right:var(--m);bottom:clamp(28px,6vh,70px);text-align:right;font-size:clamp(1.2rem,1.8vw,1.6rem);max-width:15em}
-.licznik button{display:block;margin:6px 0 0 auto;background:none;border:0;padding:6px 0;font:500 1rem Commissioner,sans-serif;text-decoration:underline;text-underline-offset:4px}
-section{padding:clamp(80px,11vw,170px) var(--m)}section.hero{padding:0}
-.sprawa{display:grid;grid-template-columns:repeat(12,1fr);column-gap:28px}
-.sprawa h2{grid-column:1/11}
-.sprawa .wstep{grid-column:1/8;margin:1.2em 0 3.2em}
-.szkic{grid-column:1/6;position:sticky;top:110px;align-self:start}
-.szkic svg{width:100%;max-height:68vh;overflow:visible;fill:none;stroke:var(--dlugopis);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.szkic g{visibility:hidden}.szkic g.teraz{visibility:visible}
-.szkic text{font:27px Mynerve,cursive;fill:var(--dlugopis);stroke:none}
-.lista{grid-column:6/13;list-style:none;padding:0}
-.lista button{display:grid;grid-template-columns:1fr auto;gap:4px 24px;width:100%;text-align:left;background:none;border:0;padding:20px 0;color:#15143A8c;transition:color .25s}
-.lista .co{font-size:clamp(1.5rem,2.9vw,2.6rem);line-height:1.08;font-weight:700;letter-spacing:-.02em}
-.lista .ile{font-size:clamp(1.2rem,2vw,1.8rem);font-variant-numeric:tabular-nums;align-self:baseline}
-.lista .opis{grid-column:1/2;display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
-.lista .opis>span{overflow:hidden;max-width:32em}
-.lista [aria-expanded=true]{color:var(--atrament)}.lista [aria-expanded=true] .opis{grid-template-rows:1fr}
-.lista button:hover{color:var(--atrament)}
-.razem{border-top:3px solid var(--atrament);padding-top:18px;display:flex;justify-content:space-between;gap:20px;align-items:baseline}
-.razem b{font-size:clamp(2rem,4vw,3.6rem);letter-spacing:-.03em;white-space:nowrap}
-.glos{grid-column:6/12;margin-top:3em;font-size:clamp(1.4rem,2.1vw,1.9rem)}
-.glos footer{font:400 1rem Commissioner,sans-serif;color:var(--atrament);margin-top:.9em}
-.wejscie{background:var(--sciana);display:grid;grid-template-columns:repeat(12,1fr);gap:28px;align-items:end;padding-top:clamp(60px,7vw,110px);padding-bottom:0}
-.zapro{grid-column:1/8;padding-bottom:clamp(80px,11vw,170px)}
-.zapro p{max-width:27em;margin:1.2em 0 1.6em}
-.drzwi{grid-column:8/13;justify-self:center;position:relative;display:block;width:min(330px,28vw);aspect-ratio:1/2;background:#f4f5f7;padding:20px 20px 0;box-shadow:0 0 0 2px #15143a26}
-.drzwi .wnetrze{position:relative;display:block;height:100%;overflow:hidden;perspective:900px;background:linear-gradient(#dd93a5 0 76%,var(--rozowy) 76%)}
-.drzwi svg{position:absolute;left:50%;bottom:7%;width:46%;translate:-8% 0;overflow:visible}
-.skrzydlo{position:absolute;inset:0;transform-origin:0 50%;transition:transform 1s cubic-bezier(.3,1.15,.4,1);background:linear-gradient(#fff 0 0) 50% 8%/64% 34% no-repeat,linear-gradient(#fff 0 0) 50% 90%/64% 42% no-repeat,#e9ebef;box-shadow:inset -3px 0 #15143a22}
-.skrzydlo::after{content:"";position:absolute;right:7%;top:48%;width:20%;height:9px;border-radius:5px;background:var(--atrament)}
-.skrzydlo .pismo{position:absolute;left:50%;top:22%;translate:-50% -50%;rotate:-6deg;font-size:1.7rem}
-.drzwi.uchylone .skrzydlo{transform:rotateY(34deg)}
-.drzwi.uchylone:hover .skrzydlo,.zapro:has(.guzik:hover,.guzik:focus-visible)+.drzwi .skrzydlo{transform:rotateY(62deg)}
-.drzwi.osciez .skrzydlo{transform:rotateY(86deg)!important}
-.drzwi:hover svg,.zapro:has(.guzik:hover,.guzik:focus-visible)+.drzwi svg{animation:hop .45s 2}
-@keyframes hop{50%{translate:-8% -14%}}
-.zalanie{position:fixed;inset:0;z-index:19;background:var(--rozowy);clip-path:circle(0)}
-.terminy{background:var(--rozowy);overflow:clip}
-.terminy h2{display:flex;flex-wrap:wrap;gap:.15em .35em;align-items:baseline}
-.terminy input{font:inherit;letter-spacing:inherit;background:none;border:0;border-bottom:4px solid var(--dlugopis);color:var(--dlugopis);padding:0;max-width:100%;border-radius:0}
-.terminy .rada{margin-top:1.4em;max-width:38em}
-.miarka{position:relative;margin-top:clamp(60px,8vw,110px)}
-.tasma{height:104px;position:relative;margin-right:calc(var(--m)*-1);margin-left:calc(var(--m)*-1);clip-path:inset(-20px calc(100% - var(--w,0%)) -20px 0)}
-.tasma canvas{width:100%;height:100%;display:block}
-.hak{position:absolute;top:-8px;left:var(--w,0%);width:14px;height:124px;margin-left:-8px;background:linear-gradient(90deg,#8b8f98,#e8eaee 45%,#9a9ea8);border-radius:2px}
-.daty{position:relative;height:230px}
-.daty>div{position:absolute;top:0;width:min(19em,28vw);padding-top:56px;opacity:0;transition:opacity .3s}
-.daty>div::before{content:"";position:absolute;left:0;top:0;height:44px;border-left:3px solid var(--dlugopis)}
-.daty>div.jest{opacity:1}.daty b{display:block;font-size:1.7rem}
-.daty>div:last-child{text-align:right;right:0}.daty>div:last-child::before{left:auto;right:0}
-.ceny{display:grid;grid-template-columns:repeat(12,1fr);gap:28px}
-.ceny h2{grid-column:1/8}
-.suwak{grid-column:8/13;align-self:end}.suwak output{font-size:clamp(2.4rem,4.4vw,4rem);font-weight:800;letter-spacing:-.03em;line-height:1}
-.ceny ul{grid-column:1/13;list-style:none;padding:0;margin-top:30px}
-.ceny li{position:relative;display:grid;grid-template-columns:3fr 5fr 3fr auto;gap:28px;align-items:center;padding:30px 0;border-top:2px solid var(--atrament)}
-.ceny h3{font-size:clamp(1.5rem,2.4vw,2.1rem);letter-spacing:-.02em;line-height:1.1}
-.ceny .kwota{position:relative;justify-self:start;font-size:clamp(2.3rem,4.6vw,4.2rem);font-weight:800;letter-spacing:-.035em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ceny .kwota svg{position:absolute;inset:-22px -30px;width:calc(100% + 60px);height:calc(100% + 44px);overflow:visible;fill:none;stroke:var(--dlugopis);stroke-width:3.5;stroke-linecap:round}
-.ceny .kwota .pismo{position:absolute;left:calc(100% + 34px);bottom:calc(100% + 2px);font-size:1.35rem;font-weight:400;letter-spacing:0;rotate:-5deg}
-.ceny .dopisek{grid-column:1/9;max-width:40em}
-.ludzie{background:var(--sciana);display:grid;grid-template-columns:repeat(12,1fr);gap:28px}
-.ludzie h2{grid-column:1/9}.ludzie>p{grid-column:1/-1;max-width:30em;margin-bottom:50px}
-.osoba{grid-column:span 4}.osoba:nth-of-type(2){margin-top:90px}.osoba:nth-of-type(3){margin-top:180px}
-.osoba svg{width:230px;height:100px;fill:none;stroke:var(--dlugopis);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible;margin-left:-8px}
-.osoba q{display:block;font-size:clamp(1.3rem,1.8vw,1.65rem);line-height:1.3;margin-bottom:.6em;quotes:"„" "”"}
-@media(max-width:820px){
-.nota .pismo{white-space:normal;width:max-content;max-width:10.5em;text-align:center}.hero .tekst{bottom:24px;max-width:calc(100% - 2*var(--m))}.licznik{top:14px;bottom:auto;left:var(--m);text-align:left}.licznik button{margin-left:0}
-.sprawa h2,.sprawa .wstep,.szkic,.lista,.glos{grid-column:1/-1}.szkic{position:relative;top:0}.szkic svg{max-height:300px}.sprawa .wstep{margin-bottom:1.4em}
-.daty{height:auto;padding-left:0}.daty>div{position:relative;left:0!important;width:auto;padding:34px 0 0 16px;text-align:left!important;margin-top:22px}.daty>div::before{left:0!important;right:auto!important;height:100%}.daty>div{padding-top:0}
-.zapro,.drzwi{grid-column:1/-1}.zapro{padding-bottom:30px}.drzwi{width:min(250px,62vw)}.ceny h2,.suwak,.ceny .dopisek{grid-column:1/-1}.ceny li{grid-template-columns:1fr auto;gap:14px}.ceny li p{grid-column:1/-1}.ceny li h3{grid-column:1/-1}.ceny .kwota .pismo{left:auto;right:-60px}
-.ludzie h2,.ludzie>p,.osoba{grid-column:1/-1;margin-top:0!important}.ludzie>p{margin-bottom:10px}.osoba{margin-bottom:26px}}
+.top{padding:1.25rem 0 1rem}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 2rem}
+.top h1{font-size:1.5rem}
+.tabs{display:flex;gap:.25rem;background:var(--room-2);padding:.25rem;border-radius:8px}
+.tabs button{border:0;background:none;padding:.45rem 1rem;border-radius:6px;min-height:2.5rem}
+.tabs button[aria-current=page]{background:var(--screen);font-weight:600}
+.score{margin-left:auto;min-width:13rem;font-size:.95rem}
+.bar{height:8px;border-radius:4px;background:var(--room-2);overflow:hidden;margin-top:.3rem;display:flex}
+.bar i{display:block;height:100%;transition:width .3s}
+.bar .a{background:var(--ok)} .bar .b{background:var(--honey)}
+
+.study{display:grid;grid-template-columns:17.5rem minmax(0,1fr);gap:2rem;align-items:start;padding-bottom:3rem}
+.side{display:grid;gap:1rem;font-size:.95rem}
+.side label{display:block;font-weight:600;margin-bottom:.25rem}
+select,input[type=search]{width:100%;min-height:2.75rem;padding:.4rem .7rem;border:1px solid var(--soft);border-radius:6px;background:var(--screen)}
+.check{display:flex!important;gap:.6rem;align-items:center;font-weight:400!important;margin:0!important;min-height:2rem;cursor:pointer}
+.check input{width:1.15rem;height:1.15rem;accent-color:var(--cobalt);margin:0;flex:none}
+.map summary{font-weight:600;cursor:pointer;min-height:2rem}
+.map h3{font:400 .9rem/1.3 var(--body);color:var(--soft);margin:.7rem 0 .3rem}
+.cells{display:flex;flex-wrap:wrap;gap:4px}
+.cells button{width:2.2rem;height:2.2rem;border:1px solid transparent;border-radius:4px;background:var(--room-2);font:400 .9rem/1 var(--head);padding:0}
+.cells .ok{background:var(--ok);color:var(--screen)}
+.cells .rep{background:var(--honey);color:var(--honey-ink)}
+.cells [aria-current=true]{outline:3px solid var(--ink);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin-top:.9rem;font-size:.875rem;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:.8rem;height:.8rem;border-radius:2px;margin-right:.4rem;vertical-align:-.08rem;background:var(--room-2);box-shadow:inset 0 0 0 1px var(--soft)}
+.legend .l1::before{background:var(--ok);box-shadow:none}.legend .l2::before{background:var(--honey);box-shadow:none}
+.link{border:0;background:none;padding:.35rem 0;text-decoration:underline;text-underline-offset:3px;text-align:left;justify-self:start}
+
+/* ekran z sali: jedyny mocny element strony */
+.screen{background:var(--screen);border:10px solid var(--bezel);border-radius:8px;padding:2rem 2.25rem 2.25rem}
+.qhead{display:flex;align-items:center;gap:1rem;min-height:2.5rem;margin-bottom:.75rem}
+.qhead h2{font-size:1.6rem;font-weight:400}
+.qhead .src{color:var(--soft);font-size:.9rem}
+.qtext{font-size:1.25rem;line-height:1.45;font-weight:600;max-width:44rem;margin-bottom:1.25rem;text-wrap:pretty}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.opt{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.85rem;width:100%;text-align:left;padding:.7rem .9rem;border:1px solid var(--line);border-radius:6px;background:none}
+.opt>b{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--code);font:600 1rem/1 var(--head)}
+.opt .t{padding-top:.2rem;overflow-wrap:anywhere}
+.opt .w{display:block;margin-top:.35rem;font-size:1rem;color:var(--soft);max-width:42rem}
+.opt .tag{display:inline-block;font-weight:600;margin-right:.35rem}
+button.opt:hover{border-color:var(--cobalt);background:var(--code)}
+button.opt[aria-pressed=true]{border-color:var(--cobalt);box-shadow:inset 0 0 0 2px var(--cobalt)}
+button.opt[aria-pressed=true]>b{background:var(--cobalt);color:var(--on-cobalt)}
+.opt.good{background:var(--ok-bg);border-color:var(--ok)}
+.opt.good>b{background:var(--ok);color:var(--screen)}
+.opt.miss{background:var(--bad-bg);border-color:var(--bad)}
+.opt.miss>b{background:var(--bad);color:var(--screen)}
+.opt.good .w,.opt.miss .w{color:var(--ink)}
+.good .tag{color:var(--ok)}.miss .tag{color:var(--bad)}
+.verdict{font:600 1.2rem/1.3 var(--head);margin-bottom:.75rem}
+.verdict.g{color:var(--ok)}.verdict.m{color:var(--bad)}
+.about{margin-top:1.25rem;max-width:44rem}
+.about h3,.note h3{font-size:1.05rem;margin-bottom:.2rem}
+.note{margin-top:1rem;padding:.85rem 1rem;background:var(--honey-bg);border-radius:6px;max-width:46rem}
+.acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.btn{min-height:2.75rem;padding:.5rem 1.15rem;border-radius:6px;border:1px solid var(--soft);background:none}
+.btn:hover{background:var(--code)}
+.btn.main{background:var(--cobalt);border-color:var(--cobalt);color:var(--on-cobalt);font-weight:600}
+.btn.main:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.45;cursor:default}
+.hint{margin-top:1rem;font-size:.9rem;color:var(--soft)}
+kbd{font:inherit;border:1px solid var(--soft);border-radius:3px;padding:0 .35em}
+
+.narrow{max-width:56rem;margin:0 auto;padding-bottom:3rem}
+.lead{max-width:40rem;margin:.75rem 0 1.25rem}
+.ring{margin-left:auto;display:flex;align-items:center;gap:.6rem;color:var(--soft);font-size:.95rem}
+.ring svg{width:3.9rem;height:3.9rem;flex:none}
+.ring circle{fill:none;stroke-width:5}
+.ring .bg{stroke:var(--line)} .ring .fg{stroke:var(--ink);transform:rotate(-90deg);transform-origin:50% 50%}
+.ring.low .fg{stroke:var(--bad)}
+.ring text{font:600 20px var(--head);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.result{font:400 2.4rem/1.15 var(--head);margin:.25rem 0 .5rem}
+.byd{border-collapse:collapse;margin:1.25rem 0 0;width:100%;max-width:34rem}
+.byd td,.byd th{padding:.4rem .5rem .4rem 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.byd td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.find{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem;align-items:end}
+.find>div{flex:1 1 18rem}.find label{display:block;font-weight:600;margin-bottom:.25rem}
+.group{font-size:1.3rem;margin:2rem 0 .6rem}
+.item{background:var(--screen);border-radius:6px;margin-bottom:.4rem}
+.item>summary{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:.5rem;padding:.8rem 1rem;cursor:pointer;font-weight:600;list-style:none}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary>span:first-child{font-family:var(--head);color:var(--soft);font-weight:400}
+.item[open]>summary{border-bottom:1px solid var(--line)}
+.item>div{padding:1rem 1rem 1.25rem}
+.empty{padding:1.5rem 0}
+
+@media (max-width:860px){
+  .study{grid-template-columns:minmax(0,1fr);gap:1rem}
+  .screenbox{order:-1}
+  .wrap{padding:0 .75rem}
+  .score{margin-left:0;width:100%}
+  .tabs{width:100%}.tabs button{flex:1;padding:.45rem .3rem}
+  .screen{border-width:6px;padding:1.1rem .95rem 1.35rem}
+  .qtext{font-size:1.125rem}
+  .opt{padding:.65rem .6rem;gap:.65rem}
+  .cells button{width:2.6rem;height:2.6rem}
+  .keys{display:none}
+  .acts .main{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.top,.find,.acts{display:none}body{background:#fff}.item{break-inside:avoid}}
 </style>
 </head>
 <body>
-<header class="poziomica">
-<a class="logo" href="index.html" aria-label="Bezpieczny Odbiór, strona główna">Bezpieczny Odbi<span>o<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M6 13l5 7L24 1"/></svg></span>r</a>
-<div class="libella" aria-hidden="true"><i class="babel"></i></div>
-<nav aria-label="Główna"><a class="pro" href="produkt.html" >Odbiór PRO</a><a class="" href="index.html#cennik">Cennik</a><a class="rez" href="rezerwacja.html">Zarezerwuj</a></nav>
-</header>
-<main>
-<section class="hero" id="hero">
-<canvas id="sciana" aria-hidden="true"></canvas>
-<div class="tekst">
-<h1>Ta ściana wygląda na prostą.</h1>
-<p>Odbieramy mieszkania od deweloperów w Szczecinie. Szukamy usterek, zanim podpiszesz protokół, bo potem o każdą trzeba się dłużej upominać.</p>
-<a class="guzik" href="#cennik">Ile kosztuje odbiór</a>
-</div>
-<div class="licznik pismo"><span id="ile" aria-live="polite">poświeć po ścianie</span><button id="pokaz" type="button">Pokaż wszystkie usterki</button></div>
-</section>
+<header class="top"><div class="wrap">
+  <h1>Aplikacje internetowe 2</h1>
+  <nav class="tabs" aria-label="Tryb">
+    <button data-mode="study">Nauka</button><button data-mode="exam">Egzamin</button><button data-mode="all">Wszystkie pytania</button>
+  </nav>
+  <div class="score"><span id="scoreT"></span><div class="bar" aria-hidden="true"><i class="a" id="barA"></i><i class="b" id="barB"></i></div></div>
+</div></header>
 
-<section class="sprawa">
-<h2>Mieszkanie na Warszewie, 64&nbsp;metry. Znaleźliśmy czternaście usterek.</h2>
-<p class="wstep">Karolina i Marek dostali klucze do „gotowego” lokalu. Te cztery rzeczy kosztowałyby ich najwięcej, gdyby wyszły dopiero po wykończeniu.</p>
-<div class="szkic"><svg viewBox="0 0 400 400" role="img" aria-label="Szkic usterki">
-<g><path d="M118 40C118 110 160 150 164 205C160 262 120 300 118 372"/><path d="M50 372H345"/><path d="M118 70L70 100M128 120L70 156M148 160L72 208M160 205L72 260M146 255L72 305M124 310L76 342"/><path d="M172 46L192 46L192 364L172 364Z"/><path d="M126 66H166M126 66l9-7M126 66l9 7M166 66l-9-7M166 66l-9 7"/><path d="M215 88C240 84 250 70 262 66"/><text x="268" y="72">18 mm</text><text x="214" y="200">poziomica</text><text x="214" y="232">jest prosta,</text><text x="214" y="264">ściana nie</text></g>
-<g><path d="M62 60L330 54L334 350L64 354Z"/><path d="M80 78L188 76L190 336L82 338ZM206 75L314 72L318 333L208 336Z"/><path d="M197 190v44"/><path d="M98 120L152 182M108 116L166 170M112 138l22 20"/><path d="M228 252C250 236 280 244 300 220M232 262C256 250 276 254 296 236"/><path d="M345 22a22 22 0 1 0 .1 0M318 62l-22 18M336 70l-10 24M306 42l-28 4"/><text x="92" y="388">widać dopiero pod słońce</text></g>
-<g><path d="M84 40V262M84 40h-34M84 262h-40"/><path d="M84 284L338 250L338 276L84 310Z"/><path d="M332 250V142M322 142h22M308 254V152M284 257V152M260 260V152M260 148H336"/><path d="M302 232C250 234 190 246 112 268M112 268l20-16M112 268l24 6"/><path d="M150 60l-8 22M196 44l-8 22M232 84l-8 22M172 118l-8 22M214 138l-8 22M130 140l-8 22"/><path d="M88 276c10-8 24-8 34 0"/><text x="120" y="350">woda idzie do salonu</text></g>
-<g><path d="M176 24V206M214 24V206"/><path d="M164 206h62v34h-62zM164 223h62"/><path d="M176 240V334M214 240V334"/><path d="M44 334H352"/><path d="M234 232c-7 12-7 18 0 18s7-6 0-18M240 270c-7 12-7 18 0 18s7-6 0-18M236 306c-6 10-6 15 0 15s6-5 0-15"/><path d="M150 346C200 336 290 338 318 350C326 364 250 374 196 370C150 366 130 356 150 346"/><text x="256" y="262">kap,</text><text x="272" y="294">kap</text></g>
-</svg></div>
-<ol class="lista">
-<li><button aria-expanded="true"><span class="co">Krzywa ściana w łazience</span><span class="ile">2 800 zł</span><span class="opis"><span>18 mm odchyłki na dwóch metrach. Kabina prysznicowa nie miałaby się jak domknąć.</span></span></button></li>
-<li><button aria-expanded="false"><span class="co">Porysowane szyby w&nbsp;salonie</span><span class="ile">4 100 zł</span><span class="opis"><span>Trzy pakiety do wymiany. Ktoś czyścił je z tynku na sucho.</span></span></button></li>
-<li><button aria-expanded="false"><span class="co">Balkon pochylony w złą stronę</span><span class="ile">1 350 zł</span><span class="opis"><span>Po pierwszej ulewie woda stałaby pod progiem.</span></span></button></li>
-<li><button aria-expanded="false"><span class="co">Mokra posadzka przy pionie</span><span class="ile">1 150 zł</span><span class="opis"><span>Cieknąca złączka. Pod panelami gniłoby to po cichu do wiosny.</span></span></button></li>
-<li class="razem"><span>Razem. Odbiór kosztował 590&nbsp;zł.</span><b>9 400 zł</b></li>
-</ol>
-<blockquote class="glos pismo">„Szyby wymienili od ręki. O ścianę trzeba było się poprzepychać, ale z raportem szło łatwiej.”<footer>Karolina i Marek, Warszewo</footer></blockquote>
-</section>
+<main class="wrap">
+  <section id="study" class="study" aria-label="Nauka">
+    <aside class="side">
+      <div><label for="fT">Dział</label><select id="fT"></select></div>
+      <div><label for="fS">Które pytania</label><select id="fS">
+        <option value="all">Wszystkie</option><option value="new">Jeszcze nierozwiązane</option><option value="rep">Do powtórki</option>
+        <option value="2025">Z 2025 roku</option><option value="multi">Powtarzające się w źródłach</option></select></div>
+      <label class="check"><input type="checkbox" id="fR">Losowa kolejność</label>
+      <details class="map" id="map"><summary>Mapa pytań</summary><div id="cells"></div>
+        <div class="legend"><span class="l1">opanowane</span><span class="l2">do powtórki</span><span>nierozwiązane</span></div></details>
+      <button class="link" id="wipe">Wyczyść postępy</button>
+    </aside>
+    <div class="screenbox"><div class="screen" id="card"></div></div>
+  </section>
+  <section id="exam" class="narrow" aria-label="Egzamin" hidden><div class="screen" id="ex"></div><div id="exList"></div></section>
+  <section id="all" class="narrow" aria-label="Wszystkie pytania" hidden>
+    <div class="find"><div><label for="q">Szukaj w pytaniach i wyjaśnieniach</label><input type="search" id="q" placeholder="np. flush, JWT, routing"></div>
+      <button class="btn" id="openAll">Rozwiń wszystkie</button></div>
+    <div id="list"></div>
+  </section>
+</main>
+<div id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 
-<section class="wejscie">
-<div class="zapro"><h2>Zobacz, jak to znaleźliśmy</h2><p>Wejdź do tego samego mieszkania i przejdź z nami cały odbiór, od gniazdek po balkon. Zajmie ci to minutę.</p><a class="guzik" href="produkt.html">Wejdź do mieszkania</a></div>
-<a class="drzwi" href="produkt.html" tabindex="-1" aria-hidden="true"><span class="wnetrze"><svg viewBox="-12 -38 24 40"><path d="M0-34c5 0 8 4 8 8s-3 7-8 7-8-3-8-7 3-8 8-8zM-9-2c0-11 3-16 9-16s9 5 9 16c0 3-18 3-18 0z" fill="#FFD21E" stroke="#15143A" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="skrzydlo"><span class="pismo">otwarte</span></span></span></a>
-</section>
-
-<section class="terminy" id="terminy">
-<h2><label for="data">Kiedy masz odbiór?</label><input type="date" id="data"></h2>
-<p class="rada" id="rada"></p>
-<div class="miarka"><div class="tasma"><canvas aria-hidden="true"></canvas></div><div class="hak" aria-hidden="true"></div>
-<div class="daty"><div style="left:0"><b></b>Odbiór. Jesteśmy z tobą jakieś dwie godziny, a wieczorem następnego dnia masz raport na mailu.</div>
-<div style="left:46.6%"><b></b>Do tego dnia deweloper musi odpowiedzieć na usterki. Jeśli milczy, z mocy ustawy je uznał.</div>
-<div><b></b>Do tego dnia ma je naprawić. Jak nie zdąży, musi podać nowy termin i się wytłumaczyć.</div></div></div>
-</section>
-
-<section class="ceny" id="cennik">
-<h2>Ile metrów do obejrzenia?</h2>
-<div class="suwak"><output id="m"></output><input type="range" id="metry" min="25" max="150" aria-label="Powierzchnia w metrach kwadratowych"></div>
-<ul>
-<li data-p="standard"><h3>Standard</h3><p>Ściany, podłogi, okna, drzwi i instalacje. Bez kamery termowizyjnej, która i tak latem niewiele pokaże.</p><span class="kwota"><span></span></span><a class="guzik">Zarezerwuj</a></li>
-<li data-p="pro"><h3>PRO z termowizją</h3><p>To samo, a do tego szukamy zimna, wilgoci i nieszczelnych okien. <a href="produkt.html">Zobacz, jak to wygląda</a></p><span class="kwota"><span></span></span><a class="guzik">Zarezerwuj</a></li>
-<li data-p="dom"><h3>Dom</h3><p>Pełny zakres PRO, poddasze, garaż i elewacja. Dachowi możemy się przyjrzeć z drona.</p><span class="kwota"><span></span></span><a class="guzik">Zarezerwuj</a></li>
-</ul>
-<p class="dopisek">Ceny z podatkiem. Po Szczecinie dojeżdżamy za darmo, płacisz dopiero po odbiorze.</p>
-</section>
-
-<section class="ludzie">
-<h2>Przyjedzie ktoś z&nbsp;tej trójki</h2>
-<p>Razem odebraliśmy już 690 mieszkań i domów. Średnia ocen to 4,94, bo raz się spóźniliśmy.</p>
-<article class="osoba"><q>Zaczynam od łazienki. Jeśli tam jest prosto, to reszta zwykle też.</q><svg viewBox="0 0 230 90" aria-hidden="true"><path d="M10 62C14 20 22 14 26 40C28 58 30 60 36 36C40 16 46 18 46 46C46 60 52 62 57 53C62 44 60 34 66 40C72 48 66 60 78 52C88 44 84 8 90 16C96 24 82 62 92 56C104 48 104 34 112 40C118 46 112 60 124 54C150 42 178 52 222 38"/></svg><p><b>Michał Kowalczyk</b><br>konstrukcja i ściany</p></article>
-<article class="osoba"><q>Rysy na szybie widać tylko pod światło, dlatego wolę przyjeżdżać rano.</q><svg viewBox="0 0 230 90" aria-hidden="true"><path d="M14 14C18 36 16 56 12 70M44 14C32 34 22 42 16 44C30 46 38 62 50 64C62 64 60 44 70 46C78 50 70 64 82 60C94 52 90 42 98 46M92 30L124 28C112 44 98 60 92 66C112 60 116 70 130 64C142 56 138 48 148 50C158 56 150 66 164 60C180 52 196 58 216 46"/></svg><p><b>Katarzyna Zielińska</b><br>okna i wykończenie</p></article>
-<article class="osoba"><q>Kratka może wyglądać porządnie i w ogóle nie ciągnąć. Przykładam kartkę i wszystko wiem.</q><svg viewBox="0 0 230 90" aria-hidden="true"><path d="M18 74C22 46 24 24 22 14C42 2 58 18 48 34C42 44 30 44 24 42M66 70C68 42 68 24 66 16C100 8 108 54 66 68C98 74 104 50 118 54C124 58 114 68 128 62C140 56 136 48 146 52C156 60 168 48 206 58"/></svg><p><b>Piotr Dąbrowski</b><br>instalacje i domy</p></article>
-</section>
-</main><footer class="stopka">
-<p>Wolisz zadzwonić?</p>
-<a class="tel duze" href="tel:+48910123456">91 012 34 56</a>
-<p>Od poniedziałku do soboty, 8–20. Odbiera Kasia albo Michał.</p>
-<div class="dol"><a href="index.html">Początek</a><a href="produkt.html">Odbiór PRO</a><a href="rezerwacja.html">Rezerwacja</a><a href="mailto:biuro@bezpiecznyodbior.szczecin.pl">biuro@bezpiecznyodbior.szczecin.pl</a><span>Projekt zaliczeniowy. Firma, osoby i opinie są zmyślone.</span></div>
-</footer>
 <script>
-const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
-const spokoj=matchMedia('(prefers-reduced-motion: reduce)').matches;let cicho=false;try{cicho=localStorage.animacje==='nie'}catch{}
-const zl=n=>Math.round(n).toLocaleString('pl-PL',{useGrouping:'always'})+' zł';
-const dzien=(d,o={day:'numeric',month:'long'})=>d.toLocaleDateString('pl-PL',o);
-const plus=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
-const iso8=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const DATA={"t":["Docker, WSL i Composer","Symfony: kontrolery, Request i routing","Symfony: Twig, formularze, Doctrine, role i konsola","Laravel","Java i Maven","Spring","Tokeny JWT","React","Angular i RxJS"],"q":[{"id":"I1","t":0,"s":["inne roczniki"],"q":"Wskaż zdanie prawdziwe:","k":null,"o":["System WSL 2 oparty jest o lekką maszynę wirtualną.","System WSL 2 oparty jest o maszynę wirtualną VMware.","System WSL 2 oparty jest o maszynę wirtualną VirtualBox.","System WSL 2 oparty jest o zestaw przetłumaczonych natywnych instrukcji jądra."],"a":0,"c":"WSL pozwala uruchamiać Linuksa w systemie Windows. Wersja 1 udawała jądro Linuksa, a wersja 2 uruchamia prawdziwe jądro w małej maszynie wirtualnej, która startuje w kilka sekund.","w":["Tak działa WSL 2: prawdziwe jądro Linuksa w lekkiej maszynie wirtualnej, którą Windows sam uruchamia i obsługuje.","VMware to osobny, komercyjny produkt. WSL 2 korzysta z technologii Microsoftu (Hyper-V).","VirtualBox to osobny program firmy Oracle. WSL go nie używa ani nie wymaga.","To opis WSL 1. Tam wywołania jądra Linuksa były tłumaczone na wywołania Windows."],"u":null},{"id":"I2","t":0,"s":["inne roczniki"],"q":"Która komenda utworzy tymczasowy kontener z dystrybucją CentOS 8 i pozwoli pracować w konsoli bash?","k":null,"o":["`docker run --rm -ti centos:8 bash`","`docker run --rm centos:8 bash`","`docker exec --rm -ti centos:8 bash`","`docker exec --rm centos:8 bash`"],"a":0,"c":"Zapamiętaj podział: `run` tworzy nowy kontener z obrazu, a `exec` wchodzi do kontenera, który już działa. Flagi `-ti` są potrzebne, gdy chcesz coś wpisywać w konsoli.","w":["`run` tworzy kontener, `--rm` usuwa go po wyjściu (dlatego jest tymczasowy), a `-ti` podłącza klawiaturę i terminal, więc można pracować w bashu.","Brakuje `-ti`. Bash nie dostanie terminala, więc od razu się zakończy i nie da się w nim pracować.","`exec` nie tworzy kontenera, tylko wykonuje polecenie w już działającym. Nie ma też flagi `--rm`.","Dwa błędy naraz: `exec` zamiast `run` i brak `-ti`."],"u":null},{"id":"N1","t":0,"s":["2025"],"q":"Która komenda pozwala na wykonanie komendy w uruchomionym kontenerze?","k":null,"o":["`docker run`","`docker exec`","`docker compose`","`docker go`"],"a":1,"c":"Słowo klucz w pytaniu to „uruchomionym”. Kontener już działa, więc trzeba do niego wejść, a nie tworzyć nowy.","w":["`run` tworzy i uruchamia nowy kontener z obrazu. Nie wchodzi do istniejącego.","Dokładnie do tego służy `exec`, np. `docker exec -ti moj-kontener bash`.","`compose` zarządza zestawem kontenerów opisanym w pliku YAML, np. uruchamia je wszystkie razem.","Takiej komendy nie ma."],"u":null},{"id":"K1","t":0,"s":["wykłady"],"q":"Na ilu kontenerach standardowo oparta zostałaby aplikacja złożona z Apache, PHP oraz MySQL?","k":null,"o":["Na jednym, tzw. LAMP.","Na dwóch lub więcej, MySQL osobno od reszty.","Nie da się serwować PHP z kontenerów."],"a":1,"c":"W Dockerze obowiązuje zasada: jeden kontener, jedna usługa. Dzięki temu każdą część można osobno aktualizować, restartować i skalować.","w":["LAMP to nazwa zestawu Linux, Apache, MySQL i PHP, zwykle instalowanego na jednym serwerze. Da się to upchnąć w jednym kontenerze, ale nie jest to standardowe podejście.","Baza danych dostaje własny kontener. Apache z PHP może działać razem w drugim albo być rozdzielony na dwa kolejne.","Da się i jest to bardzo popularne. Istnieją oficjalne obrazy, np. `php:8-apache`."],"u":null},{"id":"I3","t":0,"s":["inne roczniki"],"q":"Które pliki i katalogi związane z Composer należy zapisywać do systemu kontroli wersji?","k":null,"o":["tylko `composer.json`","`composer.json` i `composer.lock`","tylko `package.json`","`package.json` i `package-lock.json`"],"a":1,"c":"Composer to menedżer pakietów dla PHP, a npm dla JavaScriptu. Oba używają pary plików: jeden z wymaganiami i jeden z dokładnymi wersjami.","w":["Bez `composer.lock` każda osoba w zespole może dostać trochę inne wersje pakietów.","`composer.json` mówi, czego projekt potrzebuje, a `composer.lock` zapisuje dokładne wersje. Razem dają identyczną instalację u każdego. Katalogu `vendor` się nie zapisuje.","To plik npm, czyli świata JavaScriptu, a nie Composera.","Pomysł z parą plików jest dobry, ale to pliki npm, nie Composera."],"u":null},{"id":"Z1","t":1,"s":["zerówka 2022"],"q":"Co musi zwracać akcja kontrolera w Symfony?","k":null,"o":["obiekt klasy `Request`","obiekt klasy `Response`","szablon TWIG lub JSON","nazwę szablonu"],"a":1,"c":"Symfony działa według prostego schematu: przychodzi żądanie (Request), wychodzi odpowiedź (Response). Akcja kontrolera odpowiada za tę drugą część.","w":["`Request` to wejście. Akcja go dostaje, a nie zwraca.","Zawsze `Response` albo klasa, która po niej dziedziczy, np. `JsonResponse` lub `RedirectResponse`.","Szablon lub JSON to tylko zawartość odpowiedzi. Metoda `render()` pakuje wynik szablonu w obiekt `Response`.","Zwracanie samej nazwy szablonu to sposób znany ze Spring MVC, nie z Symfony."],"u":null},{"id":"I5","t":1,"s":["inne roczniki"],"q":"Kontroler odpowiada za:","k":null,"o":["wyświetlanie danych odpowiedzi;","pobieranie danych z bazy danych;","przetwarzanie danych wejściowych i przygotowanie odpowiedzi;","kontrolę nad szybkością wykonywania zapytań."],"a":2,"c":"To wzorzec MVC: model zajmuje się danymi, widok wyglądem, a kontroler łączy jedno z drugim.","w":["Za wyświetlanie odpowiada widok, np. szablon Twig.","Za pobieranie danych odpowiada warstwa modelu, np. repozytorium. Kontroler tylko prosi je o dane.","Kontroler odbiera żądanie, zleca pracę innym częściom aplikacji i składa odpowiedź.","Wydajność zapytań zależy od bazy danych i kodu, nie jest to rola kontrolera."],"u":null},{"id":"I8","t":1,"s":["inne roczniki","wykłady"],"q":"Klasa kontrolera w Symfony:","k":null,"o":["może być zwykłą klasą bazową lub dziedziczyć po `AbstractController`;","musi dziedziczyć po `AbstractController`;","musi być klasą bazową i być zakończona na „Controller”;","musi dziedziczyć po `AbstractController` i być zakończona na „Controller”."],"a":0,"c":"Kontroler w Symfony to zwykła klasa PHP. `AbstractController` jest wygodnym dodatkiem, a nie obowiązkiem.","w":["Obie możliwości są dozwolone. Dziedziczenie daje skróty takie jak `render()` czy `redirectToRoute()`.","Słowo „musi” jest tu błędne. Bez dziedziczenia kontroler też zadziała, trzeba tylko samemu wstrzyknąć potrzebne usługi.","Końcówka „Controller” to konwencja ułatwiająca czytanie kodu, a nie wymóg.","Dwa wymogi i żaden z nich nie jest prawdziwy."],"u":null},{"id":"Z2","t":1,"s":["zerówka 2022","wykłady"],"q":"Która metoda klasy `Symfony\\Component\\HttpFoundation\\Request` umożliwia pobranie wartości z tablicy `$_GET`?","k":null,"o":["`$request->get('foo', 'bar')`","`$request->request->get('foo', 'bar')`","`$request->query->get('foo', 'bar')`","`$request->post->get('foo', 'bar')`"],"a":2,"c":"Nazwy są tu mylące. `query` to parametry z adresu po znaku zapytania, czyli `$_GET`. `request` to dane z formularza, czyli `$_POST`.","w":["Ta metoda szukała w kilku miejscach po kolei: w parametrach trasy, GET i POST. Nie ma więc pewności, skąd pochodzi wartość. Od Symfony 7.4 jest oznaczona jako przestarzała.","`$request->request` odpowiada `$_POST`, a nie `$_GET`.","`query` to odpowiednik `$_GET`. Drugi argument (`bar`) to wartość domyślna, gdy parametru nie ma w adresie.","Obiekt `Request` nie ma właściwości `post`. Dane z POST są w `request`."],"u":null},{"id":"I4","t":1,"s":["inne roczniki","2025"],"q":"Która metoda klasy `Symfony\\Component\\HttpFoundation\\Request` umożliwia pobranie ścieżki wywołania skryptu na stronie?","k":null,"o":["`$request->getPathInfo()`","`$request->getQuery()`","`$request->getQueryString()`","`$request->getExecutionString()`"],"a":0,"c":"Dla adresu `/blog/2?sort=asc` ścieżką jest `/blog/2`, a `sort=asc` to tzw. query string.","w":["`getPathInfo()` zwraca samą ścieżkę, czyli `/blog/2`.","Takiej metody nie ma. Istnieje właściwość `query` z parametrami z adresu.","Ta metoda istnieje, ale zwraca tylko część po znaku zapytania, czyli `sort=asc`.","Takiej metody nie ma. Nazwa tylko brzmi wiarygodnie."],"u":null},{"id":"I9","t":1,"s":["inne roczniki"],"q":"W jaki sposób w Symfony można konfigurować routingi?","k":null,"o":["poprzez atrybuty; wymaga doinstalowania pakietu `doctrine/attributes`","poprzez adnotacje; wymaga doinstalowania pakietu `doctrine/annotations`","poprzez YAML; wymaga doinstalowania pakietu `doctrine/yaml`","poprzez YAML, XML, PHP; wymaga doinstalowania pakietu `doctrine/loader`"],"a":1,"c":"Routing w Symfony można zapisać na kilka sposobów. Pytanie sprawdza, który z nich wymagał doinstalowania pakietu Doctrine.","w":["Atrybuty, np. `#[Route(...)]`, są częścią języka PHP od wersji 8, więc nie potrzebują dodatkowego pakietu.","Adnotacje to specjalne komentarze w kodzie. PHP sam ich nie rozumie, dlatego potrzebny był czytnik z pakietu `doctrine/annotations`. W Symfony 7 zastąpiły je atrybuty.","YAML obsługuje komponent Symfony (`symfony/yaml`), a nie pakiet Doctrine.","Za wczytywanie plików konfiguracyjnych odpowiada samo Symfony. Pakiet Doctrine nie jest do tego potrzebny."],"u":null},{"id":"I11","t":1,"s":["inne roczniki"],"q":"W jaki sposób w routingach Symfony oznacza się parametry w ścieżce?","k":null,"o":["poprzez nawiasy kwadratowe, np. `/blog/[page]`","poprzez nawiasy klamrowe, np. `/blog/{page}`","poprzez tzw. mustache, np. `/blog/{{page}}`","poprzez dwukropki, np. `/blog/:page:`"],"a":1,"c":"Parametr w ścieżce to zmienna część adresu. Trasa `/blog/{page}` pasuje do `/blog/1`, `/blog/2` i tak dalej.","w":["Nawiasy kwadratowe nie oznaczają parametru w trasach Symfony.","Pojedyncze klamry. Wartość trafia do argumentu akcji o tej samej nazwie, np. `$page`.","Podwójne klamry służą do wypisywania wartości w szablonach, m.in. w Twigu i Angularze.","Dwukropki spotkasz w innych narzędziach, np. w Express.js zapis to `/blog/:page`. W Symfony nie działają."],"u":null},{"id":"I7","t":1,"s":["inne roczniki","zerówka 2022"],"q":"Wskaż nieistniejący parametr konfiguracji routingów:","k":null,"o":["`path`","`slug`","`default`","`requirements`"],"a":1,"c":"Konfiguracja trasy ma stały zestaw opcji. Trzeba odróżnić nazwę opcji od nazwy, którą nadajesz parametrowi.","w":["`path` istnieje i jest podstawą trasy: to wzorzec adresu.","`slug` to nie opcja konfiguracji, tylko popularna nazwa parametru, np. `/blog/{slug}`. Dlatego to właśnie ją trzeba wskazać.","Chodzi o opcję z wartościami domyślnymi parametrów. Dokładnie nazywa się `defaults`, z literą „s”, ale w tym pytaniu traktowana jest jako istniejąca.","`requirements` istnieje. Określa, co może być w parametrze, np. tylko cyfry: `\\d+`."],"u":null},{"id":"Z3","t":1,"s":["zerówka 2022"],"q":"W jaki sposób do akcji kontrolera Symfony przekazać wartość domyślną parametru?","k":null,"o":["poprzez określenie wartości domyślnej w parametrze w ścieżce, np. `/blog/{page=2}`","poprzez parametr `defaults` w konfiguracji routingu","poprzez przekazanie odpowiedniej wartości w deklaracji metody akcji kontrolera, np. `funAction($page = 2) {…}`","żadne z powyższych"],"a":1,"c":"Wartość domyślna przydaje się, gdy adres `/blog` ma działać tak samo jak `/blog/1`. W konfiguracji trasy służy do tego opcja `defaults`.","w":["Zła składnia. W ścieżce wartość domyślną podaje się po znaku zapytania: `/blog/{page?2}`.","Opcja `defaults` w konfiguracji trasy przypisuje parametrowi wartość domyślną. To odpowiedź zaznaczona w bazie.","W praktyce też działa, dlatego to pytanie budzi wątpliwości. Przeczytaj uwagę poniżej.","Odpada, bo sposób z `defaults` jest poprawny."],"u":"Baza wskazuje B, ale według dokumentacji Symfony sposób z C też działa: przy trasach w atrybutach wartość domyślną podaje się właśnie w argumencie metody. Warto dopytać prowadzącego."},{"id":"Z5","t":1,"s":["zerówka 2022"],"q":"W jaki sposób w routingach Symfony wskazać wersję językową odpowiedzi do wyświetlenia?","k":null,"o":["poprzez parametr `_locale`","poprzez parametr `_lng`","poprzez parametr `_language`","poprzez parametr `_trans`"],"a":0,"c":"Symfony ma kilka parametrów specjalnych, które zaczynają się od podkreślenia. Ten od języka to `_locale`.","w":["`_locale` ustawia język żądania, np. trasa `/{_locale}/blog` obsłuży `/pl/blog` i `/en/blog`.","Symfony nie zna takiego parametru specjalnego. Potraktuje go jak zwykłą zmienną.","Brzmi logicznie, ale nie jest to parametr specjalny Symfony.","Kojarzy się z tłumaczeniami (w Twigu jest filtr `trans`), ale nie ustawia języka trasy."],"u":null},{"id":"I6","t":1,"s":["inne roczniki"],"q":"W projekcie nie przewiduje się aktualizacji wersji Symfony przez co najmniej rok. Którą wersję wybrać?","k":null,"o":["CURRENT","MASTER","LTS","c"],"a":2,"c":"Wersje LTS (Long Term Support) dostają poprawki przez kilka lat. Zwykłe wydania Symfony są wspierane tylko przez kilka miesięcy.","w":["Zwykła wersja stabilna traci wsparcie po około 8 miesiącach, więc przed upływem roku zostałaby bez poprawek.","`master` to gałąź rozwojowa, czyli kod w trakcie pracy. Nie nadaje się na produkcję.","LTS ma poprawki błędów i bezpieczeństwa przez kilka lat, więc można długo nie zmieniać wersji.","Ta odpowiedź jest urwana już w pliku źródłowym, więc nie da się jej ocenić."],"u":null},{"id":"Z4","t":2,"s":["zerówka 2022"],"q":"W jaki sposób w szablonie Twig wygenerować ścieżkę względną do innej podstrony?","k":null,"o":["poprzez funkcję `url()`","poprzez funkcję `path()`","poprzez funkcję `link()`","poprzez funkcję `route()`"],"a":1,"c":"Obie prawdziwe funkcje przyjmują nazwę trasy, a nie adres. Różnią się tym, czy wynik zawiera domenę.","w":["`url()` istnieje, ale tworzy adres bezwzględny, z domeną: `https://strona.pl/blog`. Przydaje się np. w e-mailach.","`path()` tworzy ścieżkę bez domeny, np. `/blog`. Użycie: `{{ path('blog_index') }}`.","W Twigu w Symfony nie ma takiej funkcji.","`route()` to funkcja z Laravela, nie z Twiga."],"u":null},{"id":"I12","t":2,"s":["inne roczniki","zerówka 2022"],"q":"W jaki sposób podłączyć Twig do własnej klasy serwisu?","k":null,"o":["poprzez autowiring w metodzie, np. `mojaMetoda(Twig\\Twig $twig)`","poprzez autowiring w konstruktorze, np. `mojaMetoda(Twig\\Environment $twig)`","poprzez autowiring w konstruktorze, np. `__construct(Twig\\Twig $twig)`","poprzez autowiring w konstruktorze, np. `__construct(Twig\\Environment $twig)`"],"a":3,"c":"Autowiring oznacza, że Symfony samo dostarcza potrzebny obiekt na podstawie typu argumentu. W serwisach robi się to w konstruktorze.","w":["Dwa błędy: klasa Twiga nazywa się inaczej, a do zwykłej metody serwisu Symfony samo niczego nie wstrzyknie.","Klasa jest dobra, ale przykład pokazuje zwykłą metodę, a nie konstruktor.","Konstruktor jest dobry, ale klasa `Twig\\Twig` nie istnieje.","Dobre miejsce (konstruktor) i dobra klasa (`Twig\\Environment`)."],"u":null},{"id":"Z7","t":2,"s":["zerówka 2022","wykłady"],"q":"W jaki sposób przetworzyć wejście użytkownika i pobrać dane z formularza do encji w aplikacji monolitycznej?","k":null,"o":["`$form->handleRequest()`","`$form->submit()`","`$form->fill()`","`$form->getData()`"],"a":0,"c":"To standardowy sposób obsługi formularza w Symfony: najpierw `handleRequest()`, potem sprawdzenie `isSubmitted()` i `isValid()`.","w":["Sprawdza, czy formularz wysłano, odczytuje dane z żądania i wpisuje je do encji podpiętej do formularza.","`submit()` wymaga, żeby dane przekazać samodzielnie. Przydaje się np. w API, a nie w zwykłym formularzu na stronie.","Formularz Symfony nie ma takiej metody.","`getData()` tylko zwraca to, co formularz już ma. Bez wcześniejszego `handleRequest()` nie będzie tam danych od użytkownika."],"u":null},{"id":"L2","t":2,"s":["wykłady"],"q":"Jaką metodę formularzy Symfony można wykorzystać do wypełnienia encji własnymi danymi?","k":null,"o":["`$form->handleRequest()`","`$form->submit()`","`$form->fill()`"],"a":1,"c":"Porównaj z pytaniem o dane od użytkownika. Tam dane pochodzą z żądania, a tu podajesz je samodzielnie, więc potrzebna jest inna metoda.","w":["Ta metoda bierze dane z żądania HTTP, a nie takie, które przygotujesz samodzielnie.","Przyjmuje tablicę z danymi, np. `$form->submit(['city' => 'Szczecin'])`, i wpisuje je do encji.","Formularz Symfony nie ma takiej metody."],"u":null},{"id":"I10","t":2,"s":["inne roczniki"],"q":"Wykonano kod jak niżej. W jaki sposób pobrać do zmiennej `$location` wartości wysłane w formularzu?","k":["$location = new Location();","$form = $this->createForm(LocationType::class, $location);","$form->handleRequest($request);"],"o":["`$location = $form->fill()`","`$location = $form->getAll()`","`$location = $form->handle()`","wartości do `$location` wstawiane są automatycznie"],"a":3,"c":"W PHP obiekty przekazuje się tak, że formularz pracuje na tym samym obiekcie `$location`, utworzonym linijkę wyżej. Nie trzeba go więc odbierać z powrotem.","w":["Formularz Symfony nie ma takiej metody.","Takiej metody też nie ma. Istnieje `getData()`, ale tutaj nie jest potrzebna.","Nie ma takiej metody. Istnieje `handleRequest()`, która jest już w kodzie.","`$location` trafił do `createForm()` jako drugi argument, więc `handleRequest()` sam wypełnia jego pola."],"u":null},{"id":"Z6","t":2,"s":["zerówka 2022"],"q":"W jaki sposób skasować encję w Symfony / Doctrine?","k":null,"o":["`$encja->delete()`","`$encja->remove()`","`$entityManager->delete($encja)`","`$entityManager->remove($encja)`"],"a":3,"c":"W Doctrine encja to zwykły obiekt, który nie wie nic o bazie. Zapisem i usuwaniem zajmuje się EntityManager.","w":["Encja nie ma takiej metody. Tak usuwa się rekordy w Laravelu, gdzie model sam obsługuje bazę.","Nazwa metody jest dobra, ale wywołana na złym obiekcie. Encja sama się nie usunie.","Obiekt jest dobry, ale metoda nazywa się inaczej. EntityManager nie ma metody `delete()`.","`remove()` oznacza encję do usunięcia, a samo zapytanie DELETE wykona dopiero `flush()`."],"u":null},{"id":"N8","t":2,"s":["2025"],"q":"Jaki będzie wynik działania kodu?","k":["$location = $locationRepository->find(1);","$location->setName(\"Szczecin\");","$entityManager->flush();"],"o":["do bazy danych zapisany zostanie nowy wpis w tabeli location o nazwie Szczecin","istniejący w bazie danych wpis zostanie zaktualizowany w tabeli location;","istniejący w bazie danych wpis zostanie skasowany z tabeli location;","nic się nie zapisze do bazy danych"],"a":1,"c":"Doctrine pamięta obiekty, które samo pobrało z bazy. Przy `flush()` porównuje je ze stanem początkowym i zapisuje różnice. (Zakładamy, że rekord o id 1 istnieje).","w":["Nowy wpis powstałby po utworzeniu obiektu przez `new Location()` i wywołaniu `persist()`.","Obiekt pochodzi z bazy, więc Doctrine widzi zmianę nazwy i wykonuje UPDATE.","Do usunięcia potrzebne byłoby `remove()`, a tu zmienia się tylko nazwa.","Zapis wykonuje `flush()`. Brak `persist()` nie przeszkadza, bo encja pobrana z bazy jest już śledzona."],"u":null},{"id":"Z8","t":2,"s":["zerówka 2022"],"q":"Która z ról jest niepoprawna w hierarchii ról w Symfony?","k":null,"o":["`ROLE_ADMIN`","`ROLE_USER`","`ROLE_PRINT_LIST`","wszystkie powyższe role są poprawne"],"a":3,"c":"Role w Symfony to zwykłe napisy, które wymyślasz samodzielnie. Jest tylko jedna reguła: muszą zaczynać się od `ROLE_`.","w":["Poprawna, zaczyna się od `ROLE_`. To typowa nazwa roli administratora.","Poprawna, zaczyna się od `ROLE_`. Zwykle ma ją każdy zalogowany użytkownik.","Wygląda nietypowo, ale spełnia regułę, więc też jest poprawna. To pułapka w tym pytaniu.","Wszystkie trzy zaczynają się od `ROLE_`, więc żadna nie jest niepoprawna."],"u":null},{"id":"L1","t":2,"s":["wykłady"],"q":"W jaki sposób w komendach CLI należy drukować komunikaty na wyjście?","k":null,"o":["`echo`","`$output->writeln()`","`$cli->writeln()`"],"a":1,"c":"Komenda w Symfony dostaje dwa obiekty: `$input` z argumentami i `$output` do wypisywania tekstu.","w":["Tekst się pojawi, ale z pominięciem Symfony. Nie zadziała wtedy m.in. tryb cichy (`--quiet`), kolory ani przechwycenie wyniku w testach.","`writeln()` wypisuje linię tekstu i respektuje ustawienia komendy.","W komendach Symfony nie ma obiektu `$cli`."],"u":null},{"id":"Z9","t":3,"s":["zerówka 2022","wykłady"],"q":"W jaki sposób zarządza się w Laravel routingami?","k":null,"o":["przez adnotacje nad kontrolerami","przez plik `routing.yaml`","przez fasadę `Route` w plikach PHP w katalogu `routes`","żadne z powyższych"],"a":2,"c":"Laravel trzyma trasy w zwykłych plikach PHP. To jedna z widocznych różnic względem Symfony.","w":["Trasy zapisane nad metodami kontrolera to podejście znane z Symfony.","Pliki YAML z trasami to również Symfony.","Np. w pliku `routes/web.php`: `Route::get('/hello', [HelloController::class, 'index']);`.","Odpada, bo sposób z fasadą `Route` jest poprawny."],"u":null},{"id":"Z10","t":3,"s":["zerówka 2022"],"q":"Wskaż poprawną składnię dyrektywy warunkowej w Blade:","k":null,"o":["`@if (…)`","`{{ if (…) }}`","`{% if (…) %}`","`{# if (…) #}`"],"a":0,"c":"Blade to silnik szablonów Laravela, a Twig jest używany w Symfony. W tym pytaniu trzeba odróżnić ich składnię.","w":["Dyrektywy Blade zaczynają się od małpy: `@if`, `@foreach`. Blok kończy `@endif`.","Podwójne klamry w Blade tylko wypisują wartość, np. `{{ $name }}`.","Tak wygląda warunek w Twigu: `{% if … %}`.","To komentarz w Twigu, więc nic by się nie wykonało."],"u":null},{"id":"N11","t":3,"s":["2025"],"q":"Jak na poziomie modelu ustawiane są relacje w Eloquent?","k":null,"o":["poprzez adnotacje nad właściwościami obiektów modelu","poprzez metody modelu zwracające specjalne metody typu `hasMany()`","poprzez gettery `getRelation(Relacja::class)`","żadne z powyższych"],"a":1,"c":"Eloquent to ORM Laravela. Relację opisuje się zwykłą metodą w klasie modelu.","w":["Opisywanie relacji nad właściwościami to sposób Doctrine, czyli świata Symfony.","Np. metoda `comments()` zwraca `$this->hasMany(Comment::class)`. Inne typy to m.in. `belongsTo()` i `belongsToMany()`.","W ten sposób nie definiuje się relacji. Określa się je konkretnym typem, np. `hasMany()`.","Odpada, bo metody typu `hasMany()` to właśnie standardowy sposób."],"u":null},{"id":"I13","t":4,"s":["inne roczniki"],"q":"Ze względu na sposób wykonania kodu Java jest językiem:","k":null,"o":["interpretowanym;","kompilowanym do kodu maszynowego;","kompilowanym do bajtowego kodu pośredniego;","kompilowanym do asemblera."],"a":2,"c":"Java łączy dwa podejścia. Kod najpierw kompiluje się do bytecode, a potem wykonuje go maszyna wirtualna. Dlatego ten sam program działa na różnych systemach.","w":["Kod źródłowy nie jest wykonywany wprost, linijka po linijce. Najpierw trzeba go skompilować.","Tak działają np. C i C++. Maszyna wirtualna Javy może tworzyć kod maszynowy, ale dopiero w trakcie działania programu.","Kompilator `javac` tworzy pliki `.class` z bytecode, które uruchamia JVM.","Asembler to czytelny zapis kodu maszynowego konkretnego procesora. Kompilator Javy go nie tworzy."],"u":null},{"id":"I14","t":4,"s":["inne roczniki"],"q":"Pola w klasie mające typ prosty są domyślnie inicjalizowane:","k":null,"o":["w zależności od typu wartością 0 lub false;","wartością null;","wartością undefined;","musi im zostać przypisana wartość w konstruktorze klasy."],"a":0,"c":"Dotyczy to pól klasy. Zmienne lokalne w metodach nie dostają wartości domyślnej i trzeba je ustawić samodzielnie.","w":["Liczby dostają 0, a typ `boolean` wartość false.","null dostają pola typów obiektowych, np. `String`. Typ prosty nie może mieć wartości null.","undefined to pojęcie z JavaScriptu. W Javie nie istnieje.","Nie trzeba, bo Java ustawi wartość sama. Przypisanie jest wymagane tylko dla pól `final`."],"u":null},{"id":"Z11","t":4,"s":["zerówka 2022"],"q":"Garbage Collection w Javie to:","k":null,"o":["typ kolekcji do przechowywania obiektów niepotrzebnych do aktualnego działania programu;","typ kolekcji do przechowywania obiektów do usunięcia;","mechanizm wykrywający obiekty niepotrzebne do dalszego działania programu i usuwający je z pamięci;","mechanizm czyszczący pamięć po zakończeniu działania programu."],"a":2,"c":"W Javie nie zwalnia się pamięci ręcznie. Robi to automat, który szuka obiektów, do których nic się już nie odwołuje.","w":["Pułapka słowna: „collection” znaczy tu „zbieranie śmieci”, a nie kolekcję w rodzaju listy.","To także nie jest kolekcja. Niczego się do niej nie wkłada.","Mechanizm działa w tle, wykrywa nieużywane obiekty i odzyskuje po nich pamięć.","Po zakończeniu programu pamięć i tak odzyskuje system operacyjny. Garbage Collection działa w trakcie."],"u":null},{"id":"Z12","t":4,"s":["zerówka 2022"],"q":"Aplikacje Java SE do działania wymagają:","k":null,"o":["serwera aplikacji;","środowiska uruchomieniowego (tzw. maszyny wirtualnej);","systemu operacyjnego z graficznym interfejsem użytkownika;","procesora CPU z obsługą wirtualizacji."],"a":1,"c":"Java SE to podstawowe wydanie Javy. Skompilowany program uruchamia maszyna wirtualna (JVM), więc to ona jest potrzebna.","w":["Serwera aplikacji wymagają aplikacje Jakarta EE (dawniej Java EE), a nie zwykłe programy Java SE.","Bez JVM nie ma co wykonać bytecode, więc to jedyny niezbędny element z tej listy.","Programy w Javie mogą działać w samej konsoli, np. na serwerze bez pulpitu.","Podobne słowo, inne znaczenie. JVM to program, który nie wymaga wirtualizacji sprzętowej."],"u":null},{"id":"I15","t":4,"s":["inne roczniki"],"q":"Apache Maven to:","k":null,"o":["biblioteka dla języka Java do obsługi XML;","biblioteka dla języka Java do obsługi protokołu HTTP;","serwer aplikacyjny pozwalający na uruchomienie aplikacji webowych;","narzędzie automatyzujące budowę oprogramowania na platformę Java."],"a":3,"c":"Maven pobiera biblioteki, kompiluje kod, uruchamia testy i pakuje aplikację. W PHP część tych zadań wykonuje Composer.","w":["XML to tylko format pliku konfiguracyjnego `pom.xml`. Maven nie jest biblioteką do jego obsługi.","Do HTTP służy np. Apache HttpClient, czyli inny projekt tej samej fundacji.","To opis serwera takiego jak Apache Tomcat. „Apache” to nazwa fundacji, która prowadzi wiele projektów.","Maven prowadzi projekt przez kolejne etapy: kompilację, testy, pakowanie i instalację."],"u":null},{"id":"I16","t":5,"s":["inne roczniki"],"q":"Spring to:","k":null,"o":["serwer aplikacji dla języka Java;","biblioteka dla języka Java wspomagająca budowanie aplikacji webowych;","framework do budowy aplikacji webowych w języku Java;","framework do budowy dowolnych aplikacji w języku Java."],"a":3,"c":"Pytanie rozróżnia trzy rzeczy: serwer, bibliotekę i framework. Dodatkowo trzeba zwrócić uwagę na zakres zastosowań.","w":["Serwerem jest np. Tomcat. Spring może na nim działać, ale sam nim nie jest.","Spring to cały framework, który narzuca sposób budowy aplikacji. Nie ogranicza się też do aplikacji webowych.","Prawie dobrze, ale za wąsko. Aplikacjami webowymi zajmuje się jego moduł Spring MVC.","Spring nadaje się też np. do programów konsolowych i zadań działających w tle. Kluczowe jest słowo „dowolnych”."],"u":null},{"id":"Z13","t":5,"s":["zerówka 2022"],"q":"Spring Boot to:","k":null,"o":["domyślny w Spring silnik szablonów (template engine) dla widoków aplikacji webowej;","pakiet wspomagający szybkie wytwarzanie aplikacji z użyciem Spring Framework;","serwer aplikacji tworzonych z użyciem Spring;","mechanizm zarządzania konfiguracją aplikacji w Spring Framework."],"a":1,"c":"Spring Framework wymaga sporo konfiguracji. Spring Boot robi ją za Ciebie i pozwala od razu zacząć pisać aplikację.","w":["Silnikiem szablonów jest np. Thymeleaf.","Daje gotowe zestawy zależności (startery) i automatyczną konfigurację.","Spring Boot uruchamia wbudowany serwer, zwykle Tomcata, ale sam serwerem nie jest.","Konfiguracja to tylko jedna z części Spring Boota, więc ten opis jest za wąski."],"u":null},{"id":"I18","t":5,"s":["inne roczniki"],"q":"Odwrócone sterowanie (Inversion of Control) to:","k":null,"o":["idea przekazywania kontroli nad obiektami lub porcjami programu frameworkowi;","technika wykonywania testów integracyjnych aplikacji;","wzorzec projektowy stosowany do budowy kontrolerów aplikacji webowej;","wzorzec projektowy stosowany w mechanizmach mapowania obiektowo-relacyjnego (ORM)."],"a":0,"c":"Zwykle to Twój kod tworzy obiekty i wywołuje biblioteki. Przy odwróconym sterowaniu to framework tworzy obiekty i wywołuje Twój kod.","w":["To definicja z wykładu. Najczęstszy przykład to wstrzykiwanie zależności, gdy Spring sam dostarcza potrzebne obiekty.","Odwrócone sterowanie ułatwia testowanie, ale nie jest techniką testów.","Do budowy kontrolerów odnosi się wzorzec MVC.","W ORM stosuje się wzorce takie jak Data Mapper i Active Record."],"u":null},{"id":"I17","t":5,"s":["inne roczniki","zerówka 2022"],"q":"W jaki sposób metody kontrolera MVC w aplikacji Spring wskazują widok do załadowania?","k":null,"o":["zwracając jego nazwę;","plik z szablonem widoku musi mieć taką samą nazwę jak metoda kontrolera;","musi być to zdefiniowane w pliku konfiguracyjnym `application.properties`;","definiowane jest to w klasie konfiguracyjnej z adnotacją `@Configuration`."],"a":0,"c":"Kontroler zwraca zwykły napis, a Spring zamienia go na plik szablonu.","w":["Np. `return \"people\";` załaduje szablon `people.html`.","Nazwa metody nie ma znaczenia. Liczy się to, co metoda zwraca.","W tym pliku można ustawić np. katalog z szablonami, ale nie przypisuje się tam widoków do metod.","Klasa konfiguracyjna może zmienić sposób wyszukiwania widoków, ale konkretny widok wskazuje metoda kontrolera."],"u":null},{"id":"I19","t":5,"s":["inne roczniki"],"q":"Spring Data to:","k":null,"o":["interfejs programistyczny dedykowany obsłudze baz danych typu relacyjnego;","interfejs programistyczny realizujący techniki mapowania obiektowo-relacyjnego;","interfejs programistyczny pozwalający na obsłużenie dowolnych magazynów danych;","interfejs programistyczny dedykowany obsłudze baz danych typu NoSQL."],"a":2,"c":"Spring Data to wspólna nazwa dla wielu modułów, np. Spring Data JPA, MongoDB i Redis. Wszystkie korzystają z podobnych repozytoriów.","w":["Bazy relacyjne to tylko część możliwości.","Mapowaniem obiektowo-relacyjnym zajmuje się np. Hibernate. Spring Data JPA tylko z niego korzysta.","Jeden sposób pracy dla różnych magazynów danych. Słowo klucz to „dowolnych”.","Bazy NoSQL są obsługiwane, ale nie tylko one."],"u":null},{"id":"I20","t":5,"s":["inne roczniki"],"q":"Klasy domenowe (reprezentujące dane zapisywane w bazie) w Spring Data JPA:","k":null,"o":["muszą być oznaczone adnotacją `@Entity`;","muszą być oznaczone adnotacją `@Document`;","muszą być oznaczone adnotacją `@Domain`;","nie wymagają żadnej specjalnej adnotacji, muszą jedynie posiadać publiczne metody get- i set- dla wszystkich swoich pól prywatnych."],"a":0,"c":"JPA musi wiedzieć, które klasy odpowiadają tabelom w bazie. Tę informację przekazuje się adnotacją.","w":["`@Entity` mówi: ta klasa to tabela. Potrzebny jest też klucz główny oznaczony `@Id`.","`@Document` służy do dokumentów w Spring Data MongoDB, a nie do JPA.","W JPA nie ma takiej adnotacji. Nazwa wzięła się z określenia „klasa domenowa”.","Bez adnotacji JPA w ogóle nie uzna klasy za encję. Same gettery i settery tego nie zmienią."],"u":null},{"id":"Z14","t":5,"s":["zerówka 2022"],"q":"Query Methods w Spring Data to:","k":null,"o":["metody obsługujące operacje na danych zdefiniowane w interfejsie repozytorium `CrudRepository`;","metody w repozytoriach pozwalające przekazać zapytania do bazy danych poprzez parametr ich wywołania;","metody w klasach typu serwis oznaczone adnotacją `@QueryMethod`;","metody w repozytoriach, których nazwy są jednocześnie definicją zapytania do bazy danych."],"a":3,"c":"Wystarczy odpowiednio nazwać metodę w interfejsie repozytorium, a Spring sam napisze do niej zapytanie.","w":["To gotowe metody, takie jak `save()` czy `findById()`. Dostajesz je bez pisania czegokolwiek.","Parametry przekazują wartości do zapytania, a nie samo zapytanie.","Takie metody tworzy się w repozytoriach, a nie w serwisach, i nie wymagają żadnej adnotacji.","Np. `findByLastName(String lastName)` znajdzie osoby o podanym nazwisku."],"u":null},{"id":"I21","t":5,"s":["inne roczniki"],"q":"Spring Data REST pozwala na automatyczne tworzenie webserwisów REST, które:","k":null,"o":["obsługują wyłącznie pobieranie danych (GET) ze wsparciem dla paginacji i sortowania;","obsługują wyłącznie pobieranie danych (GET) bez wsparcia dla paginacji i sortowania;","obsługują pobieranie danych (GET) ze wsparciem dla paginacji i sortowania oraz zapis, aktualizację i usuwanie danych (POST, PUT, DELETE);","obsługują pobieranie danych (GET) bez wsparcia dla paginacji i sortowania oraz zapis, aktualizację i usuwanie danych (POST, PUT, DELETE)."],"a":2,"c":"Spring Data REST bierze repozytorium i sam wystawia do niego pełne API. Nie trzeba pisać kontrolera.","w":["Za mało. Dane można też dodawać, zmieniać i usuwać.","Podwójnie źle: brakuje zapisu, a paginacja i sortowanie są obsługiwane.","Komplet: odczyt ze stronicowaniem i sortowaniem oraz zapis, aktualizacja i usuwanie.","Operacje się zgadzają, ale paginacja i sortowanie jednak są obsługiwane."],"u":null},{"id":"N18","t":6,"s":["2025"],"q":"Bez właściwego klucza kryptograficznego dla tokenu JWT:","k":null,"o":["nie można odczytać zawartych w nim danych JSON;","nie można potwierdzić autentyczności zawartych w nim danych JSON;","nie można odczytać jego daty ważności;","wszystkie powyższe."],"a":1,"c":"Token JWT ma trzy części: nagłówek, dane i podpis. Dane są tylko zakodowane, a nie zaszyfrowane, dlatego nie wpisuje się tam haseł.","w":["Dane odczyta każdy, np. wklejając token na stronie jwt.io. Wyjątkiem są rzadziej używane tokeny szyfrowane (JWE).","Podpis można sprawdzić tylko z właściwym kluczem. Bez niego nie wiadomo, czy ktoś nie zmienił danych.","Data ważności (pole `exp`) jest zwykłą częścią danych, więc też da się ją odczytać.","Odpada, bo odczyt danych i daty ważności jest możliwy bez klucza."],"u":null},{"id":"N19","t":6,"s":["2025"],"q":"W aplikacji typu SPA (np. w Angular) wykorzystującej autoryzowany dostęp do webserwisu REST bazujący na tokenach JWT:","k":null,"o":["token JWT wystawiany jest przez webserwis REST","token JWT wystawiany jest przez aplikację SPA","token JWT wystawiany jest przez webserwis REST lub aplikację SPA w zależności od potrzeb","żadne z powyższych"],"a":0,"c":"Token działa jak bilet: wystawia go ten, kto go potem sprawdza. Aplikacja w przeglądarce tylko okazuje go przy każdym żądaniu.","w":["Serwer sprawdza login i hasło, podpisuje token swoim kluczem i odsyła go aplikacji.","Gdyby SPA wystawiała tokeny, klucz byłby w przeglądarce i każdy mógłby podrobić dowolny token.","Nie zależy to od potrzeb. Wystawianie tokenów po stronie SPA zawsze byłoby niebezpieczne.","Odpada, bo token wystawia serwer."],"u":null},{"id":"N13","t":7,"s":["2025"],"q":"W przypadku stanu wykorzystywanego przez więcej niż 1 komponent, jego deklaracja powinna znajdować się:","k":null,"o":["w każdym komponencie osobno;","w najdalszym wspólnym przodku, aby osiągnąć tzw. props drilling;","w najbliższym wspólnym przodku;","w kontekście w pobliżu głównego węzła drzewa, aby osiągnąć tzw. props drilling."],"a":2,"c":"W React dane płyną z góry na dół, od rodzica do dzieci. Jeśli dwa komponenty potrzebują tego samego stanu, musi go trzymać ktoś nad nimi.","w":["Powstałyby dwie niezależne kopie, które szybko przestałyby się zgadzać.","Im dalej stan, tym przez więcej komponentów trzeba go przekazywać. Props drilling to problem, a nie cel.","Stan trzyma najbliższy wspólny rodzic i przekazuje go w dół. Po angielsku to „lifting state up”.","Kontekst istnieje, ale służy właśnie do unikania props drillingu, więc uzasadnienie w tej odpowiedzi jest odwrotne."],"u":null},{"id":"N14","t":7,"s":["2025"],"q":"Wskaż hook React, który nie jest wbudowany w React, a stanowi jego rozszerzenie:","k":null,"o":["`useState()`","`useMemo()`","`useEffect()`","`useSWR()`"],"a":3,"c":"Hooki to funkcje zaczynające się od `use`. Część jest wbudowana w React, a resztę dostarczają biblioteki albo piszesz je samodzielnie.","w":["Wbudowany. Przechowuje stan komponentu.","Wbudowany. Zapamiętuje wynik kosztownych obliczeń.","Wbudowany. Synchronizuje komponent z czymś na zewnątrz, np. z API przeglądarki.","Pochodzi z osobnej biblioteki SWR, którą trzeba doinstalować. Pobiera dane i trzyma je w pamięci podręcznej."],"u":null},{"id":"I22","t":8,"s":["inne roczniki","zerówka 2022"],"q":"Angular jest:","k":null,"o":["frameworkiem do budowy aplikacji SPA napisanym w TypeScript;","frameworkiem do budowy aplikacji SPA napisanym w JavaScript;","biblioteką służącą do tworzenia interfejsów użytkownika aplikacji SPA napisaną w TypeScript;","biblioteką służącą do tworzenia interfejsów użytkownika aplikacji SPA napisaną w JavaScript."],"a":0,"c":"Pytanie ma dwie części: framework czy biblioteka oraz TypeScript czy JavaScript.","w":["Angular to kompletny framework (routing, formularze, HTTP) i jest napisany w TypeScript.","Framework się zgadza, ale nie język. W JavaScripcie napisano starszego AngularJS.","Język się zgadza, ale Angular to więcej niż biblioteka do interfejsu.","Ten opis bardziej przypomina Reacta."],"u":null},{"id":"N24","t":8,"s":["2025"],"q":"Aplikacje napisane dla aktualnych wersji Angular:","k":null,"o":["nie wymagają kompilacji;","stosują kompilację Just-in-Time (JIT);","stosują kompilację Ahead-of-Time (AOT);","stosują kompilację On-Cache-Time (OCT)."],"a":2,"c":"Przeglądarka nie rozumie TypeScriptu ani szablonów Angulara, więc trzeba je skompilować. Pytanie brzmi: kiedy.","w":["Wymagają, bo przeglądarka nie uruchomi TypeScriptu ani składni szablonów.","JIT kompiluje w przeglądarce, w trakcie działania. Było to domyślne do Angulara 8.","AOT kompiluje podczas budowania. Strona startuje szybciej, a błędy w szablonach wychodzą wcześniej. Domyślne od Angulara 9.","Taki rodzaj kompilacji nie istnieje."],"u":null},{"id":"I23","t":8,"s":["inne roczniki"],"q":"Komponent w Angular:","k":null,"o":["podstawowy element budowy aplikacji, zawiera gotowe do użycia funkcjonalności;","definiuje autonomiczne widoki prezentujące elementy interfejsu użytkownika;","dostarcza funkcjonalności i logikę niezwiązaną bezpośrednio z widokami;","zapewnia asynchroniczną komunikację z użyciem protokołu HTTP."],"a":1,"c":"W Angularze każdy element ma swoją rolę: komponent pokazuje, serwis wykonuje logikę, a moduł grupuje.","w":["Gotowe zestawy funkcjonalności dostarczają moduły.","Komponent to klasa z danymi i logiką oraz szablon HTML, czyli samodzielny kawałek ekranu.","To opis serwisu.","Za komunikację HTTP odpowiada serwis `HttpClient`."],"u":null},{"id":"I24","t":8,"s":["inne roczniki"],"q":"Klasy serwisu w Angular:","k":null,"o":["oznaczone są dekoratorem `@Service`","oznaczone są dekoratorem `@Injectable`","nie muszą być oznaczane żadnym dekoratorem","muszą zostać zadeklarowane w module aplikacji"],"a":1,"c":"Serwis to klasa z logiką współdzieloną przez komponenty. Dekorator mówi Angularowi, że może ją wstrzykiwać.","w":["Według bazy to odpowiedź błędna, bo `@Service` to adnotacja ze Springa. Przeczytaj jednak uwagę poniżej.","`@Injectable` oznacza klasę, którą można wstrzykiwać. Zwykle zapisuje się go jako `@Injectable({ providedIn: 'root' })`.","Standardowo dekorator jest potrzebny, inaczej Angular nie wie, jak utworzyć serwis i dostarczyć jego zależności.","Nie trzeba. Wystarczy `providedIn: 'root'`, a serwis będzie dostępny w całej aplikacji."],"u":"W najnowszych wersjach Angular dodał własny dekorator `@Service`, czyli skrót do `@Injectable({ providedIn: 'root' })`. Pytanie pochodzi ze starszych roczników, więc oczekiwana odpowiedź to B, ale formalnie A też może dziś być prawdziwe."},{"id":"N16","t":8,"s":["2025"],"q":"Właściwość wejściową komponentu dostępną w jej selektorze (np. `<app-my-comp [prop]=\"123\">`) definiuje:","k":null,"o":["właściwość komponentu oznaczona dekoratorem `@Input`","właściwość komponentu oznaczona dekoratorem `@Param`","właściwość komponentu oznaczona dekoratorem `@Injectable`","właściwość komponentu z zakresem widoczności public"],"a":0,"c":"Właściwość wejściowa to sposób, w jaki rodzic przekazuje dane do komponentu potomnego.","w":["Np. `@Input() prop: number;`. Wtedy rodzic może napisać `[prop]=\"123\"`.","W Angularze nie ma takiego dekoratora. Podobny, `@Param()`, występuje w NestJS.","`@Injectable` oznacza serwisy do wstrzykiwania, a nie właściwości komponentu.","Sama widoczność nie wystarczy. Bez oznaczenia jako wejście Angular zgłosi błąd w szablonie."],"u":null},{"id":"I25","t":8,"s":["inne roczniki"],"q":"Który zapis jest nieprawidłowy, jeżeli właściwość komponentu o nazwie `imgName` zawiera nazwę pliku ze zdjęciem do wyświetlenia w widoku?","k":null,"o":["`<img src=\"imgName\">`","`<img src=\"{{imgName}}\">`","`<img [src]=\"imgName\">`"],"a":0,"c":"Uwaga, pytanie jest o zapis nieprawidłowy. Trzeba sprawdzić, kiedy Angular wstawi wartość zmiennej, a kiedy potraktuje ją jak zwykły tekst.","w":["To zwykły atrybut HTML. Przeglądarka będzie szukać pliku o nazwie „imgName”, więc zdjęcie się nie pokaże.","Działa. Podwójne klamry wstawiają wartość właściwości do atrybutu.","Działa. Nawiasy kwadratowe wiążą atrybut z właściwością komponentu."],"u":null},{"id":"I26","t":8,"s":["inne roczniki"],"q":"Wskaż prawidłowe użycie strukturalnej dyrektywy warunkowej:","k":null,"o":["`<div [ngIf]=\"n < 10\">I can show you that<\/div>`","`<div *ngIf=\"n < 10\">I can show you that<\/div>`","`<div ngIf=\"n < 10\">I can show you that<\/div>`","`<div ngIf=\"{{n < 10}}\">I can show you that<\/div>`"],"a":1,"c":"Dyrektywy strukturalne dodają i usuwają elementy strony. Poznasz je po gwiazdce. Nowsze wersje Angulara mają też zapis `@if`.","w":["Nawiasy kwadratowe ustawiają właściwość, a zwykły `div` nie ma właściwości `ngIf`.","Gwiazdka mówi Angularowi, że element ma się pojawić tylko wtedy, gdy warunek jest spełniony.","Bez gwiazdki to zwykły atrybut z tekstem. Warunek nie zostanie sprawdzony.","Klamry wstawiają tekst, a gwiazdki nadal brakuje."],"u":null},{"id":"I27","t":8,"s":["inne roczniki"],"q":"Wskaż prawidłowe dwukierunkowe wiązanie w widoku z właściwością klasy komponentu o nazwie `property`:","k":null,"o":["`[(ngModule)]=\"property\"`","`[(ngModel)]=\"property\"`","`{{property}}`","`[value]=\"property\"`"],"a":1,"c":"Zapis `[( )]` łączy dwa kierunki: `[ ]` wysyła wartość do widoku, a `( )` odbiera zmiany. Po angielsku mówi się na to „banana in a box”.","w":["Składnia nawiasów jest dobra, ale nazwa nie. Nie ma dyrektywy `ngModule`.","Pole i właściwość klasy są stale zgodne w obie strony. Wymaga to zaimportowania `FormsModule`.","Tylko wypisuje wartość w widoku, czyli działa w jedną stronę.","Tylko przekazuje wartość do pola. Zmiany wpisane przez użytkownika nie wrócą do klasy."],"u":null},{"id":"N22","t":8,"s":["2025"],"q":"W aplikacji Angular w architekturze standalone (bez modułu głównego NgModule) w jaki sposób można dołączyć dodatkowy moduł biblioteczny (np. `HttpClientModule`)?","k":null,"o":["konieczne jest dodanie modułu głównego i wykonanie w nim importu","moduł można dodać, korzystając z funkcji providera w dekoratorze komponentu","należy go wstrzyknąć w konstruktorze wybranego komponentu standalone","nie ma takiej możliwości"],"a":1,"c":"Nowsze aplikacje Angulara nie mają modułu głównego. Każdy komponent sam podaje, czego potrzebuje, albo robi to wspólna konfiguracja aplikacji.","w":["Cała idea architektury standalone polega na tym, że moduł główny nie jest potrzebny.","Najbliższa prawdy: zależności dodaje się w dekoratorze komponentu lub funkcją typu `provideHttpClient()`. Przeczytaj uwagę poniżej.","W konstruktorze wstrzykuje się serwisy, np. `HttpClient`, a nie moduły.","Możliwość jest, inaczej nie dałoby się używać starszych bibliotek."],"u":"Odpowiedź B wynika z eliminacji, bo jest sformułowana nieprecyzyjnie. W praktyce funkcję `provideHttpClient()` podaje się w konfiguracji aplikacji (`app.config.ts`), a moduł można dodać w `imports` dekoratora komponentu."},{"id":"N17","t":8,"s":["2025"],"q":"W przykładowym wywołaniu metody `get` serwisu `HttpClient` nazwa `Person` oznacza:","k":["this.http.get<Person>('https://mojadomena.pl/api/person/1');"],"o":["typ, w jakim zostaną zwrócone dane otrzymane z wykonanego wywołania","zmienną z dodatkowymi parametrami wywołania","zmienną z dodatkowymi nagłówkami dołączanymi do wywołania","dane autoryzacyjne potrzebne do wykonania wywołania"],"a":0,"c":"To zapis typu generycznego z TypeScriptu. Podpowiada edytorowi i kompilatorowi, jakiego kształtu danych się spodziewasz.","w":["Wynik będzie traktowany jako obiekt typu `Person`. Angular nie sprawdza jednak, czy serwer naprawdę przysłał takie dane.","Parametry podaje się w drugim argumencie: `{ params: … }`.","Nagłówki też podaje się w drugim argumencie: `{ headers: … }`.","Dane autoryzacyjne przesyła się zwykle w nagłówku `Authorization`."],"u":null},{"id":"N21","t":8,"s":["2025"],"q":"Biblioteka RxJS:","k":null,"o":["stosuje imperatywny wzorzec programowania.","stosuje deklaratywny wzorzec programowania.","stosuje przetwarzanie strumieni danych i zdarzeń w sposób synchroniczny.","żadne z powyższych."],"a":1,"c":"W stylu imperatywnym piszesz krok po kroku, jak coś zrobić. W deklaratywnym opisujesz, jaki ma być wynik.","w":["Imperatywna byłaby np. pętla, w której ręcznie zmieniasz kolejne zmienne.","Łączysz operatory, np. `filter` i `map`, które opisują, co ma się stać z danymi.","Głównym zastosowaniem RxJS są zdarzenia asynchroniczne, np. kliknięcia i odpowiedzi z serwera.","Odpada, bo wzorzec deklaratywny się zgadza."],"u":null},{"id":"N23","t":8,"s":["2025"],"q":"Metoda `forkJoin` z biblioteki RxJS pozwala na:","k":null,"o":["sekwencyjne przetworzenie kilku asynchronicznych zadań (wykonują się „po kolei”: kolejny startuje, gdy wcześniejszy zakończy się itd.);","równoległe przetworzenie kilku asynchronicznych zadań (wszystkie startują jednocześnie, jednak nie ma możliwości zareagowania, gdy wszystkie z nich się zakończą);","równoległe przetworzenie kilku asynchronicznych zadań (wszystkie startują jednocześnie i istnieje możliwość zareagowania, gdy wszystkie z nich się zakończą);","wykonanie zadania w sposób synchroniczny (blokujący)."],"a":2,"c":"Przykład: strona potrzebuje danych z trzech adresów API. `forkJoin` wysyła wszystkie trzy żądania i daje znać, gdy przyjdą wszystkie odpowiedzi.","w":["Wykonywanie po kolei zapewnia `concat` lub `concatMap`.","Pierwsza połowa się zgadza, druga nie. Reakcja na zakończenie wszystkich zadań to właśnie sens `forkJoin`.","Wszystko startuje razem, a na końcu dostajesz tablicę z ostatnimi wynikami. Jeśli jedno zadanie zgłosi błąd, całość kończy się błędem.","RxJS nie blokuje programu. Czekanie odbywa się w tle."],"u":null}]};
+const Q=DATA.q, T=DATA.t, L='ABCD', EXAM=24, SEC=45, KEY='ai2-postepy-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const say=t=>{$('#live').textContent=t};
+/* odmiana: 1 pytanie, 2 pytania, 5 pytań */
+const pl=(n,a,b,c)=>n===1?a:(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?b:c;
 
-/* cennik wspólny dla trzech stron */
-const PAKIETY={standard:{n:'Odbiór Standard',min:25,max:150},pro:{n:'Odbiór PRO z termowizją',min:25,max:150},dom:{n:'Odbiór Dom',min:80,max:300}};
-const DODATKI={garaz:['Miejsce w garażu',60],komorka:['Komórka lokatorska',40],metraz:['Dokładny pomiar powierzchni',110],poprawkowy:['Druga wizyta po poprawkach',220],dron:['Dron nad dachem',190]};
-function bazowa(p,m){if(p==='dom')return 890+Math.max(0,m-140)*5;const c=p==='pro'?[490,590,690,6]:[390,470,550,5];return m<=50?c[0]:m<=80?c[1]:m<=110?c[2]:c[2]+(m-110)*c[3]}
-const pusty={pakiet:'pro',metraz:64,dodatki:[]};
-function stan(zmiana){let s={...pusty};try{s={...s,...JSON.parse(localStorage.bo||'{}')}}catch{}if(zmiana){Object.assign(s,zmiana);try{localStorage.bo=JSON.stringify(s)}catch{}}return s}
+let st={}; try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function setSt(i,v){st[Q[i].id]=v;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}drawScore()}
+const stOf=i=>st[Q[i].id]||'';
+function drawScore(){
+  let a=0,b=0;Q.forEach((_,i)=>{if(stOf(i)==='ok')a++;if(stOf(i)==='rep')b++});
+  $('#scoreT').textContent=`Opanowane ${a} z ${Q.length}`+(b?`, do powtórki ${b}`:'');
+  $('#barA').style.width=a/Q.length*100+'%';$('#barB').style.width=b/Q.length*100+'%';
+}
 
-/* rysowanie długopisem */
-function gladko(p){let d=`M${p[0].map(n=>n.toFixed(1))}`;for(let i=1;i<p.length-1;i++){const a=p[i],b=p[i+1];d+=`Q${a[0].toFixed(1)} ${a[1].toFixed(1)} ${((a[0]+b[0])/2).toFixed(1)} ${((a[1]+b[1])/2).toFixed(1)}`}return d}
-function kolko(w,h,z=1){const p=[];for(let i=0;i<=30;i++){const a=-2.5+i/30*Math.PI*2.28,r=1+.035*Math.sin(i*1.3+z)-i/30*.07;p.push([w/2+Math.cos(a)*w/2*r,h/2+Math.sin(a)*h/2*r])}return gladko(p)}
-function rysuj(el,ms=700,po=0){el.setAttribute('pathLength',1);el.style.strokeDasharray=1;el.style.strokeDashoffset=0;if(!cicho)el.animate({strokeDashoffset:[1,0]},{duration:ms,delay:po,fill:'backwards',easing:'cubic-bezier(.45,.05,.3,1)'})}
-function pisz(el,t,po=0){el.textContent=t;if(cicho)return;el.animate({clipPath:['inset(-30% 100% -30% -2%)','inset(-30% -6% -30% -2%)']},{duration:Math.min(1100,180+t.length*32),delay:po,fill:'backwards',easing:'linear'})}
-function gdyWidac(el,fn,prog=.35){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();fn()}},{threshold:prog}).observe(el)}
+/* wspólny widok odpowiedzi z wyjaśnieniami */
+const code=q=>q.k?`<pre>${q.k.map(esc).join('\n')}</pre>`:'';
+function solved(q,pick){
+  return `<ul class="opts">${q.o.map((o,j)=>{
+    const g=j===q.a,m=j===pick&&!g;
+    const tag=g?(pick===j?'Dobrze, to poprawna odpowiedź.':'Poprawna odpowiedź.'):m?'Twoja odpowiedź, błędna.':'';
+    return `<li class="opt ${g?'good':m?'miss':''}"><b>${L[j]}</b><div class="t">${md(o)}<span class="w">${tag?`<span class="tag">${tag}</span>`:''}${md(q.w[j])}</span></div></li>`}).join('')}</ul>
+  <div class="about"><h3>O co tu chodzi</h3><p>${md(q.c)}</p></div>
+  ${q.u?`<div class="note"><h3>Uwaga</h3><p>${md(q.u)}</p></div>`:''}`;
+}
 
-/* poziomica w nagłówku: bąbel na sprężynie */
-const poziomica={cel:0,kop:0};
-(()=>{const b=$('.babel');if(!b||cicho)return;let x=0,v=0,y=scrollY;
-(function t(){const dy=Math.max(-60,Math.min(60,scrollY-y));y=scrollY;const g=b.parentNode.clientWidth/2-22;
-v+=dy*.11+poziomica.kop+(poziomica.cel*g-x)*.045;poziomica.kop=0;v*=.9;x=Math.max(-g,Math.min(g,x+v));
-b.style.transform=`translateX(${x.toFixed(2)}px) scaleX(${(1+Math.min(.35,Math.abs(v)*.03)).toFixed(3)})`;requestAnimationFrame(t)})()})();
-$$('.guzik').forEach(g=>g.addEventListener('pointerenter',()=>{if($('svg',g))return;const w=g.offsetWidth+32,h=g.offsetHeight+26;g.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><path pathLength="1" d="${kolko(w,h)}"/></svg>`);g.getBoundingClientRect()}));
-/* animacje są włączone zawsze; kto ma je wyłączone w systemie, dostaje przycisk, żeby je zatrzymać */
-if(spokoj){($('.stopka .dol')||document.body).insertAdjacentHTML('beforeend',`<button class="ruch cichy" type="button">${cicho?'Włącz':'Wyłącz'} animacje</button>`);$('.ruch').onclick=()=>{try{localStorage.animacje=cicho?'tak':'nie'}catch{}location.reload()}}
-/* ---------- ściana pod latarką ---------- */
-(()=>{
-const hero=$('#hero'),cv=$('#sciana'),gl=cv.getContext('webgl');
-const USTERKI=[{t:'wybrzuszenie, 18 mm',w:.25,h:.22,d:[.76,.28],k:[.70,.18]},{t:'rysa na pół metra',w:.36,h:.10,d:[.45,.15],k:[.36,.38]},{t:'ślady po pacy',w:.24,h:.22,d:[.89,.60],k:[.80,.45]},{t:'krzywa puszka na\u00a0gniazdko',w:.15,h:.14,d:[.65,.66],k:[.28,.14]}];
-const puszka=document.createElement('div');puszka.className='puszka';puszka.innerHTML=`<svg viewBox="-50 -50 100 100" aria-hidden="true">${gl?'':'<circle r="46" fill="#1d1c30"/>'}<g fill="none" stroke-linecap="round" stroke-width="5.5"><path d="M-3 20C-16 10-10-4-19-13" stroke="#9A6238"/><path d="M2 20C6 8-3-2 1-17" stroke="#5B8DEF"/><path d="M6 20C18 12 10-2 20-11" stroke="#A9C93A"/><path d="M-19-13l-4-4M1-17l1-6M20-11l5-3" stroke="#E0A25C" stroke-width="3.5"/></g><g transform="rotate(-15)"><g fill="#B9BCC6"><circle cx="-34" r="7.5"/><circle cx="34" r="7.5"/></g><path d="M-38-3l8 6M30-3l8 6" stroke="#3a3a52" stroke-width="2.4" stroke-linecap="round"/></g></svg>`;hero.insertBefore(puszka,$('.tekst',hero));
-const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-const FS=`precision highp float;uniform vec2 T;uniform vec2 W[4];uniform float M,D;
-float r(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(r(i),r(i+vec2(1.,0.)),f.x),mix(r(i+vec2(0.,1.)),r(i+vec2(1.,1.)),f.x),f.y);}
-float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
-float h(vec2 p){float z=fbm(p*7.)*.011+fbm(p*70.)*.0011;
-vec2 d=p-W[0];z+=.044*exp(-dot(d,d)/.0085);
-d=p-W[1];float c=abs(d.y+(fbm(vec2(d.x*11.,3.))-.5)*.10);z-=.016*smoothstep(.009,0.,c)*smoothstep(.17,.13,abs(d.x));
-d=p-W[2];z+=.0035*smoothstep(.13,.05,length(d))*sin((d.x*.6+d.y+2.*d.x*d.x)*105.);
-d=p-W[3];float q=length(d);z+=.010*smoothstep(.060,.052,q)-.05*smoothstep(.047,.043,q);return z;}
-void main(){vec2 p=gl_FragCoord.xy/M;float e=.0016,z=h(p);
-vec3 N=normalize(vec3(z-h(p+vec2(e,0.)),z-h(p+vec2(0.,e)),e));
-vec3 base=vec3(.865,.872,.885);float amb=.90+.10*dot(N,normalize(vec3(-.3,.5,1.)));
-amb*=1.-.24*D;vec3 L=vec3(T-p,.085);float l=length(L);float dif=max(dot(N,L/l),0.)*exp(-l*l*2.6);
-vec3 k=base*amb+vec3(1.,.90,.66)*dif*D*.62;
-float q=length(p-W[3]);k=mix(k,vec3(.10,.10,.2)+dif*.15,smoothstep(.0445,.042,q)*.92);
-gl_FragColor=vec4(k,1.);}`;
-let w,hh,M,poz=[],T=[0,0],cel=[0,0],D=0,celD=0,stan=[0,0,0,0],brudny=true,autom=true,U={};
-function notuj(i){if(stan[i]>=1)return;stan[i]=1;const u=USTERKI[i],W=u.w*M,H=u.h*M,el=document.createElement('div');el.className='nota';el.style.left=poz[i][0]+'px';el.style.top=poz[i][1]+'px';
-el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${kolko(W,H,i)}"/></svg><span class="pismo"></span>`;hero.insertBefore(el,$('.tekst',hero));rysuj($('path',el),800);pisz($('span',el),u.t,600);
-const ile=stan.filter(s=>s>=1).length;$('#ile').textContent=ile<4?`znalezione ${ile} z 4`:'komplet! w prawdziwym mieszkaniu bywa ich kilkanaście';if(ile===4)$('#pokaz').hidden=true;u.el=el}
-function rozmiar(){w=hero.clientWidth;hh=hero.clientHeight;M=w<700?560:Math.max(820,Math.min(1080,w*.66));const dpr=Math.min(devicePixelRatio||1,1.5);cv.width=w*dpr;cv.height=hh*dpr;cv.dpr=dpr;
-poz=USTERKI.map(u=>{const f=w<700?u.k:u.d;return[f[0]*w,f[1]*hh]});puszka.style.left=poz[3][0]+'px';puszka.style.top=poz[3][1]+'px';puszka.style.width=.094*M+'px';USTERKI.forEach((u,i)=>{if(u.el){u.el.style.left=poz[i][0]+'px';u.el.style.top=poz[i][1]+'px'}});
-if(gl){gl.viewport(0,0,cv.width,cv.height);gl.uniform1f(U.M,M*dpr);gl.uniform2fv(U.W,poz.flatMap(p=>[p[0]/M,(hh-p[1])/M]))}brudny=true}
-$('#pokaz').onclick=()=>USTERKI.forEach((_,i)=>setTimeout(()=>notuj(i),i*350));
-if(!gl){rozmiar();USTERKI.forEach((_,i)=>notuj(i));return}
-const prog=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(prog,o)}
-gl.linkProgram(prog);gl.useProgram(prog);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(prog,0,'a');const loc=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-['T','W','M','D'].forEach(k=>U[k]=gl.getUniformLocation(prog,k));
-rozmiar();addEventListener('resize',rozmiar);document.fonts?.ready.then(rozmiar);
-/* wejście: latarka sama wjeżdża z prawej i znajduje pierwszą usterkę */
-T=[w*1.15,hh*.9];cel=[...T];
-if(cicho){D=1;T=[poz[0][0]-M*.18,poz[0][1]+M*.08];cel=[...T];USTERKI.forEach((_,i)=>notuj(i))}
-else setTimeout(()=>{if(autom){celD=1;cel=[poz[0][0]+M*.17,poz[0][1]+M*.10]}},500);
-hero.addEventListener('pointermove',e=>{autom=false;const r=hero.getBoundingClientRect();cel=[e.clientX-r.left,e.clientY-r.top];celD=1});
-hero.addEventListener('pointerdown',e=>{const r=hero.getBoundingClientRect();cel=[e.clientX-r.left,e.clientY-r.top];celD=1;autom=false});
-let widac=true;new IntersectionObserver(e=>widac=e[0].isIntersecting).observe(hero);
-let t0=performance.now();(function klatka(t){const dt=Math.min(50,t-t0);t0=t;if(widac){
-const g=autom?.028:.14;T[0]+=(cel[0]-T[0])*g;T[1]+=(cel[1]-T[1])*g;D+=(celD-D)*.05;
-if(Math.abs(cel[0]-T[0])+Math.abs(cel[1]-T[1])+Math.abs(celD-D)>.02||brudny){gl.uniform2f(U.T,T[0]/M,(hh-T[1])/M);gl.uniform1f(U.D,D);gl.drawArrays(gl.TRIANGLES,0,3);brudny=false}
-if(D>.5)poz.forEach((p,i)=>{if(stan[i]<1){const d=Math.hypot(T[0]-p[0],T[1]-p[1])/M;if(d<.22){stan[i]+=dt/650;if(stan[i]>=1){stan[i]=0;notuj(i)}}}})}
-requestAnimationFrame(klatka)})(t0);
-})();
+/* ---------- nauka ---------- */
+let queue=[],pos=0,picks={};
+function build(keep){
+  const t=$('#fT').value,s=$('#fS').value;
+  queue=Q.map((_,i)=>i).filter(i=>(t==='all'||Q[i].t==t)&&(s==='all'||(s==='new'&&!stOf(i))||(s==='rep'&&stOf(i)==='rep')||(s==='2025'&&Q[i].s.includes('2025'))||(s==='multi'&&Q[i].s.length>1)));
+  if($('#fR').checked)queue=shuf(queue);
+  pos=0;picks={};if(keep!==undefined){const p=queue.indexOf(keep);if(p>=0)pos=p}
+  draw();
+}
+function drawMap(){
+  const cur=queue[pos];
+  $('#cells').innerHTML=T.map((n,t)=>`<h3>${n}</h3><div class="cells">${Q.map((q,i)=>q.t===t?`<button data-go="${i}" class="${stOf(i)}" aria-current="${i===cur}" aria-label="Pytanie ${i+1}${stOf(i)==='ok'?', opanowane':stOf(i)==='rep'?', do powtórki':''}">${i+1}</button>`:'').join('')}</div>`).join('');
+}
+function draw(focus){
+  drawMap();const c=$('#card');
+  if(!queue.length){
+    const rep=$('#fS').value==='rep';
+    c.innerHTML=`<h2>${rep?'Nie masz pytań do powtórki':'Brak pytań w tym zestawie'}</h2><p class="lead">${rep?'Trafiają tu pytania z błędną odpowiedzią i te, które oznaczysz.':'Zmień dział albo rodzaj pytań.'}</p><div class="acts"><button class="btn main" data-act="reset">Pokaż wszystkie pytania</button></div>`;return}
+  if(pos>=queue.length){
+    const ok=queue.filter(i=>picks[i]===Q[i].a).length,bad=queue.filter(i=>i in picks&&picks[i]!==Q[i].a);
+    c.innerHTML=`<h2 tabindex="-1">Koniec zestawu</h2><p class="result">${ok} z ${queue.length} dobrze</p><p class="lead">${bad.length?`Błędne odpowiedzi: ${bad.length}. Najlepiej wrócić do nich od razu.`:ok===queue.length?'Wszystko dobrze. Sprawdź się teraz w trybie egzaminu.':'Część pytań została pominięta.'}</p>
+    <div class="acts">${bad.length?'<button class="btn main" data-act="redo">Powtórz błędne</button>':''}<button class="btn" data-act="again">Zacznij ten zestaw od nowa</button></div>`;
+    c.querySelector('h2').focus();return}
+  const i=queue[pos],q=Q[i],done=i in picks,p=picks[i];
+  c.innerHTML=`<div class="qhead"><h2 tabindex="-1">Pytanie ${i+1}</h2><span class="src">${q.s.join(', ')}</span></div>
+   <p class="qtext">${md(q.q)}</p>${code(q)}
+   ${done?`<p class="verdict ${p===q.a?'g':'m'}">${p===q.a?'Dobrze':p<0?`Poprawna odpowiedź to ${L[q.a]}`:`Źle, poprawna odpowiedź to ${L[q.a]}`}</p>`+solved(q,p)
+     :`<ul class="opts">${q.o.map((o,j)=>`<li><button class="opt" data-pick="${j}"><b>${L[j]}</b><span class="t">${md(o)}</span></button></li>`).join('')}</ul>`}
+   <div class="acts">${done?`<button class="btn main" data-act="next">${pos+1<queue.length?'Następne pytanie':'Zakończ zestaw'}</button>
+      ${stOf(i)==='rep'?'<button class="btn" data-act="known">Już to umiem</button>':'<button class="btn" data-act="rep">Oznacz do powtórki</button>'}
+      <button class="btn" data-act="retry">Spróbuj ponownie</button>`
+     :'<button class="btn" data-act="show">Nie wiem, pokaż odpowiedź</button><button class="btn" data-act="next">Pomiń</button>'}
+     <button class="btn" data-act="prev" ${pos?'':'disabled'}>Poprzednie</button></div>
+   <p class="hint">${pos+1} z ${queue.length} w tym zestawie<span class="keys">. Klawisze: <kbd>A</kbd> do <kbd>${L[q.o.length-1]}</kbd> wybiera odpowiedź, <kbd>←</kbd> i <kbd>→</kbd> zmienia pytanie.</span></p>`;
+  if(focus==='next')c.querySelector('.verdict').scrollIntoView({block:'nearest'}),c.querySelector('[data-act=next]').focus({preventScroll:true});
+  else if(focus){c.querySelector('h2').focus({preventScroll:true});if(c.getBoundingClientRect().top<0)c.scrollIntoView()}
+}
+function pick(j){
+  const i=queue[pos];if(i===undefined||i in picks||j>=Q[i].o.length)return;
+  picks[i]=j;const g=j===Q[i].a;setSt(i,g?'ok':'rep');draw('next');
+  say(g?'Dobrze':`${j<0?'P':'Źle, p'}oprawna odpowiedź to ${L[Q[i].a]}`);
+}
+const acts={next(){if(pos<queue.length){pos++;draw(1)}},prev(){if(pos){pos--;draw(1)}},show(){pick(-1)},
+  retry(){delete picks[queue[pos]];draw(1)},rep(){setSt(queue[pos],'rep');draw(1)},known(){setSt(queue[pos],'ok');draw(1)},
+  reset(){$('#fT').value='all';$('#fS').value='all';build();draw(1)},again(){pos=0;picks={};draw(1)},
+  redo(){queue=queue.filter(i=>i in picks&&picks[i]!==Q[i].a);pos=0;picks={};draw(1)}};
+$('#card').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pick)pick(+b.dataset.pick);else acts[b.dataset.act]?.()};
+$('#cells').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;const i=+b.dataset.go;
+  if(!queue.includes(i)){$('#fT').value='all';$('#fS').value='all';build(i)}else pos=queue.indexOf(i);draw(1)};
+['fT','fS','fR'].forEach(x=>$('#'+x).onchange=()=>build());
+$('#wipe').onclick=()=>{if(confirm('Usunąć zapisane postępy? Tego nie da się cofnąć.')){st={};try{localStorage.removeItem(KEY)}catch(e){}drawScore();build()}};
 
-/* ---------- szkice usterek ---------- */
-{const b=$$('.lista button'),g=$$('.szkic g');
-const pokaz=i=>{b.forEach((x,j)=>x.setAttribute('aria-expanded',i===j));g.forEach((x,j)=>x.classList.toggle('teraz',i===j));let po=0;$$('path',g[i]).forEach(p=>{const ms=Math.min(600,160+p.getTotalLength()*.5);rysuj(p,ms,po);po+=ms*.7});$$('text',g[i]).forEach((t,k)=>{const s=t.textContent;pisz(t,s,po+k*350)})};
-b.forEach((x,i)=>x.onclick=()=>pokaz(i));gdyWidac($('.szkic'),()=>pokaz(0),.3)}
+/* ---------- egzamin ---------- */
+let E=null,tick=0;
+function exStart(){
+  clearInterval(tick);E=null;$('#exList').innerHTML='';
+  $('#ex').innerHTML=`<h2 tabindex="-1">Próbny egzamin</h2><p class="lead">${EXAM} losowe pytania i ${SEC} sekund na każde, tak jak na slajdach z zaliczenia. Po czasie pojawia się następne pytanie i nie da się wrócić. Wynik i wyjaśnienia zobaczysz na końcu.</p>
+  <label class="check"><input type="checkbox" id="noT">Bez limitu czasu</label><div class="acts"><button class="btn main" data-e="go">Rozpocznij egzamin</button></div>`;
+}
+function exGo(){E={q:shuf(Q.map((_,i)=>i)).slice(0,EXAM),n:0,p:[],lim:!$('#noT').checked};exDraw()}
+function exDraw(){
+  clearInterval(tick);const i=E.q[E.n],q=Q[i],R=27,C=2*Math.PI*R;
+  $('#ex').innerHTML=`<div class="qhead"><h2 tabindex="-1">Pytanie ${E.n+1} z ${EXAM}</h2>${E.lim?`<div class="ring" role="timer" aria-label="Pozostały czas">Czas<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="${R}"/><circle class="fg" cx="32" cy="32" r="${R}" stroke-dasharray="${C}"/><text x="32" y="33">${SEC}</text></svg></div>`:''}</div>
+  <p class="qtext">${md(q.q)}</p>${code(q)}<ul class="opts">${q.o.map((o,j)=>`<li><button class="opt" aria-pressed="false" data-ep="${j}"><b>${L[j]}</b><span class="t">${md(o)}</span></button></li>`).join('')}</ul>
+  <div class="acts"><button class="btn main" data-e="next">${E.n+1<EXAM?'Następne pytanie':'Zakończ egzamin'}</button><button class="btn" data-e="stop">Przerwij egzamin</button></div>`;
+  $('#ex h2').focus({preventScroll:true});if($('#ex').getBoundingClientRect().top<0)$('#ex').scrollIntoView();
+  if(E.lim){const end=Date.now()+SEC*1000,fg=$('#ex .fg'),tx=$('#ex text'),rg=$('#ex .ring');
+    tick=setInterval(()=>{const l=Math.max(0,end-Date.now());fg.style.strokeDashoffset=C*(1-l/SEC/1000);tx.textContent=Math.ceil(l/1000);rg.classList.toggle('low',l<10000);if(!l)exNext()},100)}
+}
+function exPick(j){if(!E||E.done||j>=Q[E.q[E.n]].o.length)return;E.p[E.n]=j;document.querySelectorAll('[data-ep]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ep===j))}
+function exNext(){clearInterval(tick);E.n++;E.n<EXAM?exDraw():exEnd()}
+function exEnd(){
+  E.done=true;let ok=0;const by={},bad=[];
+  E.q.forEach((i,n)=>{const g=E.p[n]===Q[i].a;setSt(i,g?'ok':'rep');const b=by[Q[i].t]??=[0,0];b[1]++;if(g){ok++;b[0]++}else bad.push(n)});
+  $('#ex').innerHTML=`<h2 tabindex="-1">Wynik egzaminu</h2><p class="result">${ok} z ${EXAM}, czyli ${Math.round(ok/EXAM*100)}%</p>
+  <p>${bad.length?`Poniżej masz ${bad.length} ${pl(bad.length,'pytanie','pytania','pytań')} do poprawy razem z wyjaśnieniami. Dodałem je też do powtórki.`:'Komplet poprawnych odpowiedzi.'}</p>
+  <table class="byd"><tbody>${Object.keys(by).map(t=>`<tr><th scope="row">${T[t]}</th><td>${by[t][0]} z ${by[t][1]}</td></tr>`).join('')}</tbody></table>
+  <div class="acts"><button class="btn main" data-e="new">Nowy egzamin</button>${bad.length?'<button class="btn" data-e="rep">Przejdź do powtórki</button>':''}</div>`;
+  $('#exList').innerHTML=bad.length?`<h2 class="group">Do poprawy</h2>`+bad.map(n=>item(E.q[n],E.p[n]??-1)).join(''):'';
+  $('#ex h2').focus();window.scrollTo(0,0);
+}
+$('#ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ep)return exPick(+b.dataset.ep);
+  ({go:exGo,next:exNext,new:exStart,stop(){if(confirm('Przerwać egzamin? Odpowiedzi nie zostaną zapisane.'))exStart()},
+    rep(){$('#fT').value='all';$('#fS').value='rep';mode('study');build()}})[b.dataset.e]?.()};
 
-/* ---------- drzwi do mieszkania ---------- */
-{const d=$('.drzwi');gdyWidac(d,()=>d.classList.add('uchylone'),.5);
-$$('.wejscie a').forEach(a=>a.addEventListener('click',e=>{if(cicho||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if($('.zalanie'))return;d.classList.add('osciez');
-const r=d.getBoundingClientRect(),x=r.left+r.width/2,y=Math.max(80,Math.min(innerHeight,r.top+r.height*.6)),z=document.createElement('div');z.className='zalanie';document.body.append(z);
-z.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(150vmax at ${x}px ${y}px)`]},{duration:800,delay:450,fill:'both',easing:'cubic-bezier(.6,0,.3,1)'});setTimeout(()=>location.href='produkt.html',1300)}));
-/* powrót strzałką w przeglądarce */
-addEventListener('pageshow',e=>{if(e.persisted)location.reload()})}
+/* ---------- wszystkie pytania ---------- */
+const item=(i,p)=>`<details class="item" data-i="${i}"><summary><span>${i+1}</span><span>${md(Q[i].q)}</span></summary><div>${code(Q[i])}${p===-1?'<p class="verdict m">Bez odpowiedzi</p>':''}${solved(Q[i],p)}</div></details>`;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').replace(/`/g,'');
+const IDX=Q.map(q=>norm([q.q,q.c,q.u||'',T[q.t],...(q.k||[]),...q.o,...q.w].join(' ')));
+function list(){
+  const w=norm($('#q').value).split(/\s+/).filter(Boolean),hit=Q.map((_,i)=>i).filter(i=>w.every(x=>IDX[i].includes(x)));
+  $('#list').innerHTML=hit.length?T.map((n,t)=>{const h=hit.filter(i=>Q[i].t===t);return h.length?`<h2 class="group">${n}</h2>${h.map(i=>item(i)).join('')}`:''}).join(''):'<p class="empty">Nic nie znaleziono. Spróbuj krótszego słowa.</p>';
+  $('#openAll').textContent='Rozwiń wszystkie';
+}
+$('#q').oninput=list;
+$('#openAll').onclick=e=>{const o=e.target.textContent.startsWith('Rozwiń');document.querySelectorAll('#list details').forEach(d=>d.open=o);e.target.textContent=o?'Zwiń wszystkie':'Rozwiń wszystkie'};
 
-/* ---------- miarka ---------- */
-{const inp=$('#data'),tas=$('.tasma'),cv=$('.tasma canvas'),hak=$('.hak'),mi=$('.miarka'),d=$$('.daty>div');
-const rys=()=>{const r=Math.min(2,devicePixelRatio||1),W=tas.clientWidth,H=104,m=parseFloat(getComputedStyle($('.terminy')).paddingLeft),c=cv.getContext('2d');cv.width=W*r;cv.height=H*r;c.scale(r,r);c.fillStyle='#FFD21E';c.fillRect(0,0,W,H);const s=c.createLinearGradient(0,0,0,H);s.addColorStop(0,'#fff6');s.addColorStop(.3,'#fff0');s.addColorStop(1,'#a87c0055');c.fillStyle=s;c.fillRect(0,0,W,H);
-const k=(W-2*m)/30;for(let i=-60;i<=320;i++){const x=m+i*k/10,L=i%10===0?H*.52:i%5===0?H*.3:H*.18;if(k<20&&i%5)continue;c.fillStyle='#15143A';c.fillRect(x-.75,H-L,i%10===0?2:1.3,L);if(i%10===0&&i>=0){const n=i/10;if(k<22&&n%2)continue;c.font=`700 ${Math.max(13,Math.min(26,k*.6))}px Commissioner`;c.textAlign='center';c.fillStyle=n===0||n===14||n===30?'#2430C8':'#15143A';c.fillText(n,x+(n===0?12:0),H*.34)}}};
-let w=0,raf;const ustaw=v=>{w=v;mi.style.setProperty('--w',`calc(${v*100}% + ${v} * var(--m)*0)`);tas.style.setProperty('--w',v*100+'%');const W=tas.clientWidth,m=(W-mi.clientWidth)/2;hak.style.left=(v*W-m)+'px';d.forEach((x,i)=>x.classList.toggle('jest',v>=[.04,.47,.97][i]))};
-const jedz=(do_,ms,ease,potem)=>{cancelAnimationFrame(raf);const od=w,t0=performance.now();(function f(t){const p=Math.min(1,Math.max(0,(t-t0)/ms));ustaw(od+(do_-od)*ease(p));if(p<1)raf=requestAnimationFrame(f);else potem?.()})(t0)};
-const wysun=()=>cicho?ustaw(1):jedz(1,1700,p=>1-Math.pow(1-p,3));
-const tekst=()=>{const x=new Date(inp.value+'T12:00');if(isNaN(x))return;[0,14,30].forEach((n,i)=>$('b',d[i]).textContent=dzien(plus(x,n)));const ost=plus(x,-7),dz=new Date();const zost=Math.round((x-dz)/864e5);
-$('#rada').innerHTML=zost<0?'Ta data już minęła. Nic straconego, usterki można zgłaszać także po odbiorze.':zost<2?'To bardzo blisko. <a href="tel:+48910123456">Zadzwoń</a>, a spróbujemy kogoś znaleźć.':zost<8?'Niewiele czasu, ale zwykle się udaje. <a href="rezerwacja.html">Sprawdź wolne godziny</a>.':`Zarezerwuj do ${dzien(ost)}, wtedy wybierzesz godzinę, a my inżyniera.`};
-inp.min=iso8(new Date());inp.value=iso8(plus(new Date(),21));tekst();rys();ustaw(0);document.fonts?.ready.then(rys);addEventListener('resize',()=>{rys();ustaw(w)});
-inp.onchange=()=>{tekst();stan({odbior:inp.value});cicho||jedz(.02,380,p=>p*p,()=>wysun())};gdyWidac(mi,wysun,.4)}
-
-/* ---------- cennik ---------- */
-{const r=$('#metry'),z=new Date().getMonth(),zima=z>=9||z<=3;r.value=stan().metraz;let teraz={};
-const licz=()=>{const m=+r.value;$('#m').textContent=m+' m²';stan({metraz:m});$$('.ceny li').forEach(li=>{const p=li.dataset.p,n=p==='dom'?bazowa(p,Math.max(80,m)):bazowa(p,m),el=$('.kwota span',li);$('.guzik',li).href=`rezerwacja.html?pakiet=${p}&metraz=${p==='dom'?Math.max(80,m):m}`;
-const od=teraz[p]??n;teraz[p]=n;if(od===n||cicho)el.textContent=zl(n);else{const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/350);el.textContent=zl(Math.round((od+(n-od)*k)/5)*5);if(k<1&&teraz[p]===n)requestAnimationFrame(f);else if(teraz[p]===n)el.textContent=zl(n)})(t0)}})};
-r.oninput=licz;licz();
-const k=$(`.ceny li[data-p=${zima?'pro':'standard'}] .kwota`);gdyWidac(k,()=>{k.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 260 110" preserveAspectRatio="none" aria-hidden="true"><path d="${kolko(260,110,2)}"/></svg><span class="pismo"></span>`);rysuj($('path',k),900);pisz($('.pismo',k),zima?'zimą bierz ten':'latem wystarczy',700)},1)}
-
-/* ---------- podpisy ---------- */
-$$('.osoba').forEach((o,i)=>{const p=$('path',o);p.setAttribute('pathLength',1);p.style.strokeDasharray=1;p.style.strokeDashoffset=1;gdyWidac(o,()=>rysuj(p,1700,i*250),.5)});
-
+/* ---------- wspólne ---------- */
+let M='';
+function mode(m){
+  if(m===M)return;
+  if(M==='exam'&&E&&!E.done&&!confirm('Przerwać egzamin? Odpowiedzi nie zostaną zapisane.'))return;
+  M=m;clearInterval(tick);
+  ['study','exam','all'].forEach(x=>$('#'+x).hidden=x!==m);
+  document.querySelectorAll('[data-mode]').forEach(b=>b.dataset.mode===m?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(m==='exam')exStart();if(m==='all')list();if(m==='study')draw();window.scrollTo(0,0);
+}
+document.querySelector('.tabs').onclick=e=>e.target.dataset.mode&&mode(e.target.dataset.mode);
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))return;
+  const j='abcd'.indexOf(e.key.toLowerCase()),n=j>=0&&e.key.length===1?j:'1234'.indexOf(e.key);
+  if(M==='study'){if(n>=0&&e.key.length===1)pick(n);else if(e.key==='ArrowRight')acts.next();else if(e.key==='ArrowLeft')acts.prev()}
+  else if(M==='exam'&&n>=0&&e.key.length===1)exPick(n);
+});
+$('#fT').innerHTML='<option value="all">Wszystkie działy</option>'+T.map((n,t)=>`<option value="${t}">${n}</option>`).join('');
+$('#map').open=matchMedia('(min-width:861px)').matches;
+drawScore();build();mode('study');
 </script>
 </body>
 </html>
