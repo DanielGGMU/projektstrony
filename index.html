@@ -371,6 +371,40 @@ button.opt:active{transform:scale(.99)}
 body{overflow-x:clip}
 @media (max-width:860px){.prefs{flex-wrap:wrap;justify-content:flex-end;gap:.25rem .75rem}}
 @media print{#fun,.stage{display:none}}
+
+/* ---------- Brainrot Games na cały ekran ---------- */
+.bgopen{display:none;order:2;background:#ffd24a;border-color:#ffd24a;color:#2b2000;font-weight:600}
+.bgopen:hover{background:#ffdc70}
+@media (max-width:1199.9px){.bgopen{display:block}}
+@media (max-width:860px){.bgopen{flex:1 1 100%}}
+.nofun .bgopen{display:none}
+#fun[hidden]{display:none}
+.fbar,.clist{display:none}
+.fclips,.fgame{display:flex;flex-direction:column;gap:.6rem;min-height:0}
+.fgame{flex:1}
+.full{overflow:hidden}
+.full body{padding-right:0!important}
+.full #fun{inset:0;width:auto;z-index:30;padding:.75rem 1rem 1rem;background:var(--room);display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) clamp(20rem,30vw,36rem);gap:.75rem 1.25rem}
+.full .fbar{display:flex;align-items:center;gap:1rem;grid-column:1/-1}
+.fbar h2{font-size:1.35rem}.fbar .btn{margin-left:auto}
+.full .fgame{grid-area:2/1}.full .fclips{grid-area:2/2;overflow:auto}
+.full .fgame .vrow{display:none}
+.full .vid.ss{max-height:none;min-height:0}
+.full .vid.fg{height:auto;aspect-ratio:16/9}
+.full .clist{display:grid;gap:.3rem}
+.clist button{text-align:left;min-height:2.6rem;padding:.45rem .75rem;border:1px solid var(--line);border-radius:6px;background:var(--screen);line-height:1.3}
+.clist button:hover{border-color:var(--cobalt)}
+.clist [aria-current=true]{background:var(--cobalt);border-color:var(--cobalt);color:var(--on-cobalt);font-weight:600}
+.ftabs{display:none;max-width:15rem;flex:1}
+.full .ro{font-size:1.1rem}.full .ro p{font-size:1rem;max-width:34rem}.full .ro h3{font-size:1.5rem}
+.full .rq{left:.5rem;right:.5rem;max-width:40rem;margin:0 auto}
+@media (max-width:860px){
+  .full #fun{padding:.5rem;grid-template:auto minmax(0,1fr)/minmax(0,1fr);gap:.5rem;height:100dvh;bottom:auto}
+  .full .fclips{grid-area:2/1}
+  .ftabs{display:flex}.fbar{gap:.6rem!important}.fbar h2{display:none}
+  .full #fun[data-view=game] .fclips,.full #fun[data-view=clips] .fgame{display:none}
+  .full .vid{border-width:4px}
+}
 @media print{.top,.find,.acts{display:none}body{background:#fff}.item{break-inside:avoid}}
 </style>
 </head>
@@ -383,6 +417,7 @@ body{overflow-x:clip}
   <nav class="tabs">
     <button data-mode="study" data-i="study"></button><button data-mode="exam" data-i="exam"></button><button data-mode="all" data-i="all"></button><button data-mode="word" data-i="word"></button>
   </nav>
+  <button class="btn bgopen" id="bgOpen">Brainrot Games</button>
   <div class="seek" id="seek" role="search"><label class="sr" for="sk" data-i="find"></label><input type="search" id="sk" autocomplete="off"><div class="hits" id="hits" hidden></div></div>
   <div class="score"><span id="scoreT"></span><div class="bar" aria-hidden="true"><i class="a" id="barA"></i><i class="b" id="barB"></i></div></div>
 </div></header>
@@ -463,7 +498,7 @@ pl:{title:'AI2: nauka do zaliczenia',h1:'Aplikacje internetowe 2',mode:'Tryb',la
  wH:'Odgadnij słowo',wLead:'Masz 6 prób. Wszystkie słowa pochodzą z pytań i wyjaśnień na tej stronie.',wLen:'Liczba liter',wEx:'Przykładowe słowa',wExLead:'Kliknij słowo, żeby je wpisać. Hasło może być jednym z nich. Słowa, które już nie pasują, są przekreślone.',wMore:'Pokaż inne słowa',
  wHintH:'Podpowiedź',wHint:'Pokaż zdanie z tym słowem',wHint2:'Pokaż inne zdanie',ok:'dobre miejsce',near:'inne miejsce',no:'nie ma tej litery',wShort:n=>`Za mało liter. Słowo ma ich ${n}.`,wWin:w=>`Brawo, to ${w}`,wLose:w=>`Tym razem się nie udało. Hasło to ${w}`,wSee:n=>`Zobacz pytanie ${n}`,wNew:'Nowe słowo',wStat:(a,b)=>`Odgadnięte: ${a} z ${b}`,enter:'Sprawdź',del:'Usuń literę',
  fun:'Brainrot',tBtn:'Tung Tung, pokaż odpowiedź',tIdle:'Tung tung tung? Kliknij mnie, pokażę odpowiedź.',tGo:'Tung, tung, tung…',tIs:l=>`Sahur! To ${l}.`,tOk:'Tung! Dobrze.',tStreak:n=>`${n} z rzędu! Tung tung taniec!`,tBad:'Oj. Zaraz ci pokażę.',sndOn:'Włącz stukanie',sndOff:'Wyłącz stukanie',
- clip:'Inny klip',rName:'Kaczkino Debuggino',rHow:'Strzałki zmieniają tor, ↑ skok, ↓ ślizg. Zbieraj średniki i wbiegaj w bramkę z dobrą odpowiedzią.',rPlay:'Zagraj',rDemo:'Gra sama',rOver:'Deadline cię dopadł!',rChase:'Deadlinozauro cię dogania!',rStamp:'2.0',rFix:'Do powtórzenia:',find:'Znajdź pytanie',findPh:'Wpisz fragment pytania lub odpowiedzi',findNo:'Nie ma takiego pytania. Spróbuj krótszego fragmentu.',ansL:'Odpowiedź',rScore:n=>`Wynik: ${n}`,rBest:n=>`Rekord: ${n}`,rAgain:'Zagraj jeszcze raz',rPause:'Pauza',rPauseT:'Gra czeka, aż wrócisz.',rResume:'Graj dalej',rGood:'Dobrze! +100',rBad:a=>`Źle. Poprawnie: ${a}`,rLife:'Zapisano! +1 życie',rLives:n=>`Życia: ${n} z 3`,rNoGl:'Gra potrzebuje WebGL, a ta przeglądarka go nie udostępnia.',
+ clip:'Inny klip',full:'Pełny ekran',shut:'Zamknij',vGame:'Gra',vClips:'Klipy',rHowT:'Przesuń palcem w bok, żeby zmienić tor, w górę, żeby skoczyć, i w dół, żeby się ślizgnąć. Wbiegaj w bramkę z dobrą odpowiedzią.',rName:'Kaczkino Debuggino',rHow:'Strzałki zmieniają tor, ↑ skok, ↓ ślizg. Zbieraj średniki i wbiegaj w bramkę z dobrą odpowiedzią.',rPlay:'Zagraj',rDemo:'Gra sama',rOver:'Deadline cię dopadł!',rChase:'Deadlinozauro cię dogania!',rStamp:'2.0',rFix:'Do powtórzenia:',find:'Znajdź pytanie',findPh:'Wpisz fragment pytania lub odpowiedzi',findNo:'Nie ma takiego pytania. Spróbuj krótszego fragmentu.',ansL:'Odpowiedź',rScore:n=>`Wynik: ${n}`,rBest:n=>`Rekord: ${n}`,rAgain:'Zagraj jeszcze raz',rPause:'Pauza',rPauseT:'Gra czeka, aż wrócisz.',rResume:'Graj dalej',rGood:'Dobrze! +100',rBad:a=>`Źle. Poprawnie: ${a}`,rLife:'Zapisano! +1 życie',rLives:n=>`Życia: ${n} z 3`,rNoGl:'Gra potrzebuje WebGL, a ta przeglądarka go nie udostępnia.',
  vFile:'Filmy z YouTube nie działają w pliku otwartym z dysku. Otwórz stronę plikiem „Uruchom strone.bat”.'},
 sk:{title:'AI2: príprava na zápočet',h1:'Internetové aplikácie 2',mode:'Režim',lang:'Jazyk',study:'Učenie',exam:'Skúška',all:'Zoznam',word:'Wordle',anim:'Animácie',
  topic:'Téma',topics:'Všetky témy',which:'Ktoré otázky',sAll:'Všetky',sNew:'Ešte nezodpovedané',sRep:'Na zopakovanie',s2025:'Z roku 2025',sMulti:'Opakujúce sa v zdrojoch',rnd:'Náhodné poradie',
@@ -483,7 +518,7 @@ sk:{title:'AI2: príprava na zápočet',h1:'Internetové aplikácie 2',mode:'Re�
  wH:'Uhádnite slovo',wLead:'Máte 6 pokusov. Všetky slová pochádzajú z otázok a vysvetlení na tejto stránke.',wLen:'Počet písmen',wEx:'Príklady slov',wExLead:'Kliknutím slovo vpíšete. Hľadané slovo môže byť jedným z nich. Slová, ktoré už nevyhovujú, sú prečiarknuté.',wMore:'Ukázať iné slová',
  wHintH:'Nápoveda',wHint:'Ukázať vetu s týmto slovom',wHint2:'Ukázať inú vetu',ok:'správne miesto',near:'iné miesto',no:'písmeno v slove nie je',wShort:n=>`Málo písmen. Slovo ich má ${n}.`,wWin:w=>`Výborne, je to ${w}`,wLose:w=>`Tentoraz to nevyšlo. Slovo je ${w}`,wSee:n=>`Pozrieť otázku ${n}`,wNew:'Nové slovo',wStat:(a,b)=>`Uhádnuté: ${a} z ${b}`,enter:'Overiť',del:'Vymazať písmeno',
  fun:'Brainrot',tBtn:'Tung Tung, ukáž odpoveď',tIdle:'Tung tung tung? Kliknite na mňa, ukážem odpoveď.',tGo:'Tung, tung, tung…',tIs:l=>`Sahur! Je to ${l}.`,tOk:'Tung! Správne.',tStreak:n=>`${n} za sebou! Tung tung tanec!`,tBad:'Ojoj. Hneď vám to ukážem.',sndOn:'Zapnúť klopanie',sndOff:'Vypnúť klopanie',
- clip:'Iný klip',rName:'Kaczkino Debuggino',rHow:'Šípky menia dráhu, ↑ skok, ↓ sklz. Zbierajte bodkočiarky a vbehnite do brány so správnou odpoveďou.',rPlay:'Hrať',rDemo:'Hrá sama',rOver:'Deadline vás dobehol!',rChase:'Deadlinozauro vás dobieha!',rStamp:'FX',rFix:'Na zopakovanie:',find:'Nájsť otázku',findPh:'Napíšte časť otázky alebo odpovede',findNo:'Taká otázka tu nie je. Skúste kratšiu časť.',ansL:'Odpoveď',rScore:n=>`Skóre: ${n}`,rBest:n=>`Rekord: ${n}`,rAgain:'Hrať znova',rPause:'Pauza',rPauseT:'Hra čaká, kým sa vrátite.',rResume:'Pokračovať',rGood:'Správne! +100',rBad:a=>`Zle. Správne: ${a}`,rLife:'Uložené! +1 život',rLives:n=>`Životy: ${n} z 3`,rNoGl:'Hra potrebuje WebGL, ktorý tento prehliadač neponúka.',
+ clip:'Iný klip',full:'Celá obrazovka',shut:'Zavrieť',vGame:'Hra',vClips:'Klipy',rHowT:'Potiahnutím do strany zmeníte dráhu, nahor skočíte a nadol sa skĺznete. Vbehnite do brány so správnou odpoveďou.',rName:'Kaczkino Debuggino',rHow:'Šípky menia dráhu, ↑ skok, ↓ sklz. Zbierajte bodkočiarky a vbehnite do brány so správnou odpoveďou.',rPlay:'Hrať',rDemo:'Hrá sama',rOver:'Deadline vás dobehol!',rChase:'Deadlinozauro vás dobieha!',rStamp:'FX',rFix:'Na zopakovanie:',find:'Nájsť otázku',findPh:'Napíšte časť otázky alebo odpovede',findNo:'Taká otázka tu nie je. Skúste kratšiu časť.',ansL:'Odpoveď',rScore:n=>`Skóre: ${n}`,rBest:n=>`Rekord: ${n}`,rAgain:'Hrať znova',rPause:'Pauza',rPauseT:'Hra čaká, kým sa vrátite.',rResume:'Pokračovať',rGood:'Správne! +100',rBad:a=>`Zle. Správne: ${a}`,rLife:'Uložené! +1 život',rLives:n=>`Životy: ${n} z 3`,rNoGl:'Hra potrebuje WebGL, ktorý tento prehliadač neponúka.',
  vFile:'Videá z YouTube nefungujú v súbore otvorenom z disku. Otvorte stránku súborom „Uruchom strone.bat“.'},
 mt:{title:'AI2: tħejjija għall-eżami',h1:'Applikazzjonijiet tal-Web 2',mode:'Modalità',lang:'Lingwa',study:'Tagħlim',exam:'Eżami',all:'Lista',word:'Wordle',anim:'Animazzjonijiet',
  topic:'Suġġett',topics:'Is-suġġetti kollha',which:'Liema mistoqsijiet',sAll:'Kollha',sNew:'Għadhom mhux magħmula',sRep:'Għar-reviżjoni',s2025:'Mill-2025',sMulti:'Ripetuti f\'diversi sorsi',rnd:'Ordni każwali',
@@ -503,7 +538,7 @@ mt:{title:'AI2: tħejjija għall-eżami',h1:'Applikazzjonijiet tal-Web 2',mode:'
  wH:'Aqta\' l-kelma',wLead:'Għandek 6 tentattivi. Il-kliem kollu ġej mill-mistoqsijiet u l-ispjegazzjonijiet ta\' din il-paġna.',wLen:'Numru ta\' ittri',wEx:'Eżempji ta\' kliem',wExLead:'Agħfas fuq kelma biex tiktibha. Il-kelma moħbija tista\' tkun waħda minnhom. Il-kliem li ma jaqbilx aktar huwa maqtugħ b\'linja.',wMore:'Uri kliem ieħor',
  wHintH:'Għajnuna',wHint:'Uri sentenza b\'din il-kelma',wHint2:'Uri sentenza oħra',ok:'post tajjeb',near:'post ieħor',no:'l-ittra mhix fil-kelma',wShort:n=>`Ftit ittri. Il-kelma għandha ${n}.`,wWin:w=>`Prosit, hija ${w}`,wLose:w=>`Din id-darba ma rnexxietx. Il-kelma hija ${w}`,wSee:n=>`Ara l-mistoqsija ${n}`,wNew:'Kelma ġdida',wStat:(a,b)=>`Maqtugħa: ${a} minn ${b}`,enter:'Iċċekkja',del:'Ħassar ittra',
  fun:'Brainrot',tBtn:'Tung Tung, uri r-risposta',tIdle:'Tung tung tung? Agħfas fuqi u nurik ir-risposta.',tGo:'Tung, tung, tung…',tIs:l=>`Sahur! Hija ${l}.`,tOk:'Tung! Tajjeb.',tStreak:n=>`${n} wara xulxin! Iż-żifna ta' Tung Tung!`,tBad:'Ajma. Issa nurik.',sndOn:'Ixgħel il-ħoss',sndOff:'Itfi l-ħoss',
- clip:'Klipp ieħor',rName:'Kaczkino Debuggino',rHow:'Il-vleġeġ ibiddlu l-korsija, ↑ aqbeż, ↓ iżżerżaq. Iġbor il-punti u virgoli u idħol fil-bieb bir-risposta tajba.',rPlay:'Ilgħab',rDemo:'Tilgħab waħedha',rOver:'Id-deadline laħqek!',rChase:'Deadlinozauro qed jilħqek!',rStamp:'F',rFix:'Għar-reviżjoni:',find:'Sib mistoqsija',findPh:'Ikteb parti mill-mistoqsija jew mir-risposta',findNo:'M\'hemmx mistoqsija bħal din. Ipprova parti iqsar.',ansL:'Risposta',rScore:n=>`Punti: ${n}`,rBest:n=>`Rekord: ${n}`,rAgain:'Erġa\' lgħab',rPause:'Pawża',rPauseT:'Il-logħba qed tistenniek.',rResume:'Kompli',rGood:'Tajjeb! +100',rBad:a=>`Ħażin. Tajba: ${a}`,rLife:'Issejvjat! +1 ħajja',rLives:n=>`Ħajjiet: ${n} minn 3`,rNoGl:'Il-logħba teħtieġ WebGL, li dan il-browser ma joffrix.',
+ clip:'Klipp ieħor',full:'Skrin sħiħ',shut:'Agħlaq',vGame:'Logħba',vClips:'Klipps',rHowT:'Iżżerżaq b\'sebgħek lejn il-ġenb biex tbiddel il-korsija, \'il fuq biex taqbeż u \'l isfel biex tiżżerżaq. Idħol fil-bieb bir-risposta tajba.',rName:'Kaczkino Debuggino',rHow:'Il-vleġeġ ibiddlu l-korsija, ↑ aqbeż, ↓ iżżerżaq. Iġbor il-punti u virgoli u idħol fil-bieb bir-risposta tajba.',rPlay:'Ilgħab',rDemo:'Tilgħab waħedha',rOver:'Id-deadline laħqek!',rChase:'Deadlinozauro qed jilħqek!',rStamp:'F',rFix:'Għar-reviżjoni:',find:'Sib mistoqsija',findPh:'Ikteb parti mill-mistoqsija jew mir-risposta',findNo:'M\'hemmx mistoqsija bħal din. Ipprova parti iqsar.',ansL:'Risposta',rScore:n=>`Punti: ${n}`,rBest:n=>`Rekord: ${n}`,rAgain:'Erġa\' lgħab',rPause:'Pawża',rPauseT:'Il-logħba qed tistenniek.',rResume:'Kompli',rGood:'Tajjeb! +100',rBad:a=>`Ħażin. Tajba: ${a}`,rLife:'Issejvjat! +1 ħajja',rLives:n=>`Ħajjiet: ${n} minn 3`,rNoGl:'Il-logħba teħtieġ WebGL, li dan il-browser ma joffrix.',
  vFile:'Il-vidjows ta\' YouTube ma jaħdmux f\'fajl miftuħ mid-diska. Iftaħ il-paġna bil-fajl "Uruchom strone.bat".'}
 };
 
@@ -1025,7 +1060,7 @@ const Run=(()=>{
     glow(x-Math.sin(ry)*.0,3.75+b,z,.9,[1,.35,.3],.35+.25*Math.sin(G.t*18));
   }
   function scene(){
-    const w=cv.width,h=cv.height,asp=w/h,fx=asp<1?2.1:2.1/asp,fy=fx*asp,t=G.t,M=P.main,u=M.u;
+    const w=cv.width,h=cv.height,asp=w/h,fy=Math.min(2.1*asp,1.35),fx=fy/asp,t=G.t,M=P.main,u=M.u;
     const zo=G.d/520,k0=Math.floor(zo)%3,kf=ease(clamp((zo%1-.86)/.14,0,1)),pal=PAL[k0].map((c,i)=>c.map((v,j)=>mix(v,PAL[(k0+1)%3][i][j],kf)));
     const dying=G.mode==='die'||G.mode==='over',dt=G.mode==='over'?9:G.die,cz=dying?ease(clamp(dt/1.1,0,1)):0,sk=calm()?0:G.shake*.5;
     let cx=mix(G.x*.62,G.ox||0,cz),cy=mix(5.2+G.ch*.8,3.5,cz),cd=mix(6.6+G.ch*3.1,7.4,cz),pi=mix(.22,.13,cz);
@@ -1073,33 +1108,34 @@ const Run=(()=>{
   }
 
   /* --- napisy i sterowanie --- */
+  const how=()=>matchMedia('(pointer:coarse)').matches||innerWidth<861?U.rHowT:U.rHow;
   function hud(){const p=G.mode!=='demo',n=Math.max(0,G.life);$('#rs').textContent=p?score():U.rDemo;$('#rl').textContent=p?'●'.repeat(n)+'○'.repeat(3-n):'';$('#rl').setAttribute('aria-label',U.rLives(n))}
   function quiz(){const q=G.q;w=Q[q.i],b=$('#rq'),os=q.js.map(j=>w.o[j]),col=os.every(o=>o.replace(/`/g,'').length<15);b.className='rq'+(col?'':' rows');
     b.innerHTML=`<p><small>${U.q(q.i+1)}</small>${md(w.q)}</p>${code(w)}<div>${os.map((o,i)=>`<span><b>${L[q.js[i]]}<i aria-hidden="true">${[0,1,2].map(n=>n===i?'▮':'▯').join('')}</i></b><em>${md(o)}</em></span>`).join('')}</div><u></u>`;
-    for(let f=15;f>10;f-=.5){b.style.fontSize=f+'px';if(b.offsetHeight<=el.clientHeight*.62)break}}
+    for(let f=el.clientWidth>520?19:15;f>10;f-=.5){b.style.fontSize=f+'px';if(b.offsetHeight<=el.clientHeight*.62)break}}
   let ft=0;function flash(s,g,ms=1700){const m=$('#rm');m.textContent=s;m.className='rm on'+(g?' g':'');clearTimeout(ft);ft=setTimeout(()=>m.className='rm',ms)}
   function ov(a,b,c){const o=$('#ro');o.hidden=false;o.className='ro'+(G.mode==='pause'?'':' low');$('#rt').textContent=a;$('#rd').textContent=b;$('#rf').innerHTML=G.mode==='over'&&G.bad.length?`<span>${U.rFix}</span>`+[...new Set(G.bad)].map(i=>`<button data-q="${i}" aria-label="${U.q(i+1)}">${i+1}</button>`).join(''):'';$('#rb').textContent=c}
   function clean(mode){fresh(mode);$('#rm').className='rm';$('#rst').hidden=true;el.dataset.q='';$('#rq').hidden=true}
-  function demo(){clean('demo');ov(U.rName,U.rHow,U.rPlay);hud();wake()}
+  function demo(){clean('demo');ov(U.rName,how(),U.rPlay);hud();wake()}
   function play(){if(G.mode==='pause')G.mode='play';else clean('play');$('#ro').hidden=true;hud();el.focus({preventScroll:true});wake()}
   function pause(){if(!playing())return;G.mode='pause';ov(U.rPause,U.rPauseT,U.rResume)}
-  const active=()=>ok&&!$('#fun').hidden&&!document.hidden&&(playing()||G.mode==='die'||(G.mode==='demo'||G.mode==='over')&&!calm());
+  const active=()=>ok&&cv.clientWidth>0&&!$('#fun').hidden&&!document.hidden&&(playing()||G.mode==='die'||(G.mode==='demo'||G.mode==='over')&&!calm());
   function frame(n){raf=0;if(!active())return;const dt=Math.min(.05,Math.max(.001,(n-last)/1000));last=n;step(dt);scene();if(active())raf=requestAnimationFrame(frame)}
-  function wake(){if(!ok)return;size();scene();if(!raf&&active()){last=performance.now();raf=requestAnimationFrame(frame)}}
+  function wake(){if(!ok||!cv.clientWidth)return;size();scene();if(!raf&&active()){last=performance.now();raf=requestAnimationFrame(frame)}}
   function size(){const r=Math.min(2,devicePixelRatio||1),w=Math.max(1,cv.clientWidth*r|0),h=Math.max(1,cv.clientHeight*r|0);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}}
   function mount(box){
     box.innerHTML=`<div class="run" id="run" tabindex="0" role="group"><canvas></canvas><div class="rh"><span id="rs"></span><span id="rl" role="img"></span></div><div class="rq" id="rq" hidden></div><b class="rst" id="rst" aria-hidden="true" hidden></b><p class="rm" id="rm"></p><div class="ro" id="ro"><h3 id="rt"></h3><p id="rd"></p><div class="rf" id="rf"></div><button class="btn main" id="rb"></button></div></div>`;
     el=$('#run');cv=el.querySelector('canvas');fresh('demo');
     try{ok=init()}catch(e){console.error(e)}
     if(!ok){el.innerHTML=`<p class="vfile">${U.rNoGl}</p>`;return}
-    $('#rb').onclick=play;$('#rf').onclick=e=>{const i=e.target.dataset.q;if(i){mode('study');if(M==='study')goTo(+i)}};
+    $('#rb').onclick=play;$('#rf').onclick=e=>{const i=e.target.dataset.q;if(i){bigShut();mode('study');if(M==='study')goTo(+i)}};
     el.addEventListener('keydown',e=>{
       if(G.mode==='die'){if(e.key!=='Tab'){e.preventDefault();e.stopPropagation()}return}
       if(!playing()||e.key==='Tab')return;e.stopPropagation();
       const k={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',' ':'u',ArrowDown:'d'}[e.key];if(k){e.preventDefault();if(!e.repeat)go(k)}else if(e.key==='Escape')pause()});
     el.addEventListener('focusout',e=>{if(!el.contains(e.relatedTarget))pause()});
-    let p0=null;el.onpointerdown=e=>{if(playing())p0=[e.clientX,e.clientY]};
-    el.onpointermove=e=>{if(!p0||!playing())return;const x=e.clientX-p0[0],y=e.clientY-p0[1];if(Math.max(Math.abs(x),Math.abs(y))>26){go(Math.abs(x)>Math.abs(y)?x<0?'l':'r':y<0?'u':'d');p0=null}};
+    el.onpointercancel=()=>p0=null;let p0=null;el.onpointerdown=e=>{if(playing())p0=[e.clientX,e.clientY]};
+    el.onpointermove=e=>{if(!p0||!playing())return;const x=e.clientX-p0[0],y=e.clientY-p0[1];if(Math.max(Math.abs(x),Math.abs(y))>26){go(Math.abs(x)>Math.abs(y)?x<0?'l':'r':y<0?'u':'d');p0=[e.clientX,e.clientY]}};
     el.onpointerup=()=>p0=null;
     cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ok=false});
     cv.addEventListener('webglcontextrestored',()=>{try{ok=init()}catch(x){console.error(x)}wake()});
@@ -1108,28 +1144,53 @@ const Run=(()=>{
     demo();
   }
   function text(){if(!ok)return;el.setAttribute('aria-label',U.rName);hud();if(G.q&&!$('#rq').hidden)quiz();$('#rst').textContent=U.rStamp;
-    if(G.mode==='demo')ov(U.rName,U.rHow,U.rPlay);if(G.mode==='pause')ov(U.rPause,U.rPauseT,U.rResume);if(G.mode==='over')ov(U.rOver,`${U.rScore(score())}\n${U.rBest(+get(BK)||0)}`,U.rAgain)}
+    if(G.mode==='demo')ov(U.rName,how(),U.rPlay);if(G.mode==='pause')ov(U.rPause,U.rPauseT,U.rResume);if(G.mode==='over')ov(U.rOver,`${U.rScore(score())}\n${U.rBest(+get(BK)||0)}`,U.rAgain)}
   return{mount,wake,text,pause,step:d=>step(d),scene:()=>{size();scene()},go,play,demo,get G(){return G},get ok(){return ok},get el(){return el}};
 })();
 
 /* ---------- panel z boku: klipy z oficjalnych kanałów na YouTube i gra ---------- */
-const FG=shuf(['uSlB4eznXoA','sv9UZHKg9o0','k0vagFYWwJM','JL04i4IMInw','LB6oQPy1N9c','4In8wOZreGQ','fUnHaccF8f4','NsusQClwfgU','W7E90eMM8Qg']),wide=matchMedia('(min-width:1200px)'),local=location.protocol==='file:';
-let fg=0;
+const FG=shuf([['uSlB4eznXoA','The Bird\'s The Word'],['sv9UZHKg9o0','Road To The Multiverse'],['k0vagFYWwJM','Pirate Fight'],['JL04i4IMInw','Intro Gone Wrong'],['LB6oQPy1N9c','Street Fighter'],['4In8wOZreGQ','Pie'],['fUnHaccF8f4','Peter Needs To Wash His Hand'],['NsusQClwfgU','BINGO!'],['W7E90eMM8Qg','Catch Up: Gymnastics']]),wide=matchMedia('(min-width:1200px)'),local=location.protocol==='file:';
+let fg=0,view='game';
+const full=()=>root.classList.contains('full');
 function clip(){
-  const f=document.createElement('iframe'),ids=FG.map((_,i)=>FG[(i+fg)%FG.length]);f.title='Family Guy';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';
-  f.src=`https://www.youtube-nocookie.com/embed/${ids[0]}?autoplay=${calm()?0:1}&mute=1&loop=1&playsinline=1&rel=0&playlist=${[...ids.slice(1),ids[0]].join()}`;$('#fun .fg').replaceChildren(f);
+  const f=document.createElement('iframe'),ids=FG.map((_,i)=>FG[(i+fg)%FG.length][0]);f.title='Family Guy';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';
+  f.src=`https://www.youtube-nocookie.com/embed/${ids[0]}?autoplay=${calm()?0:1}&mute=1&loop=1&playsinline=1&rel=0&playlist=${[...ids.slice(1),ids[0]].join()}`;$('#fun .fg').replaceChildren(f);clist();
 }
+function clist(){$('#clist').innerHTML=FG.map((c,i)=>`<button data-c="${i}" aria-current="${i===fg%FG.length}">${esc(c[1])}</button>`).join('')}
 function funDraw(){
-  const p=$('#fun'),on=fun()&&wide.matches;
+  const p=$('#fun'),on=fun()&&(wide.matches||full());
   if(!on){Run.pause();p.hidden=true;p.querySelector('iframe')?.remove();return}
   p.hidden=false;
   if(!$('#run')){
-    p.innerHTML=`<div class="vrow"><h2>Family Guy</h2><button class="link" id="clip"></button></div>${local?'<p class="vfile" id="vf"></p>':'<div class="vid fg"></div>'}<div class="vrow"><h2 id="runH"></h2></div><div class="vid ss"></div>`;
-    $('#clip').hidden=local;$('#clip').onclick=()=>{fg++;clip()};Run.mount(p.querySelector('.ss'));
+    p.innerHTML=`<div class="fbar"><h2>Brainrot Games</h2><div class="lens ftabs" role="group"><button data-f="game"></button><button data-f="clips"></button></div><button class="btn" id="fShut"></button></div>
+     <div class="fclips"><div class="vrow"><h2>Family Guy</h2><button class="link" id="clip"></button></div>${local?'<p class="vfile" id="vf"></p>':'<div class="vid fg"></div><div class="clist" id="clist"></div>'}</div>
+     <div class="fgame"><div class="vrow"><h2 id="runH"></h2><button class="link" id="fBig"></button></div><div class="vid ss"></div></div>`;
+    $('#clip').hidden=local;$('#clip').onclick=()=>{fg++;clip()};
+    if(!local)$('#clist').onclick=e=>{const c=e.target.dataset.c;if(c){fg=+c;clip()}};
+    $('#fBig').onclick=()=>bigOpen();$('#fShut').onclick=()=>bigShut();
+    p.querySelector('.ftabs').onclick=e=>{const f=e.target.dataset.f;if(f){view=f;if(f==='clips')Run.pause();funDraw()}};
+    Run.mount(p.querySelector('.ss'));
   }
-  if(local)$('#vf').textContent=U.vFile;else if(!p.querySelector('iframe'))clip();
-  $('#clip').textContent=U.clip;$('#runH').textContent=U.rName;Run.text();Run.wake();
+  p.dataset.view=view;p.querySelectorAll('[data-f]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.f===view);b.textContent=b.dataset.f==='game'?U.vGame:U.vClips});
+  /* na telefonie klip wczytuje się dopiero po wejściu w zakładkę Klipy */
+  if(local)$('#vf').textContent=U.vFile;else if(!p.querySelector('iframe')&&(innerWidth>860||view==='clips'))clip();
+  $('#clip').textContent=U.clip;$('#runH').textContent=U.rName;$('#fBig').textContent=U.full;$('#fShut').textContent=U.shut;Run.text();Run.wake();
 }
+let back=null,pushed=false;
+function bigOpen(){
+  if(full())return;back=document.activeElement;root.classList.add('full');view='game';funDraw();
+  const p=$('#fun');p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');p.setAttribute('aria-label','Brainrot Games');['.top','main'].forEach(s=>$(s).inert=true);
+  try{history.pushState({br:1},'');pushed=true}catch(e){}
+  $('#rb').focus({preventScroll:true});
+}
+/* przycisk Wstecz w telefonie też zamyka ten widok */
+function bigShut(pop){
+  if(!full())return;Run.pause();root.classList.remove('full');['.top','main'].forEach(s=>$(s).inert=false);
+  const p=$('#fun');['role','aria-modal','aria-label'].forEach(a=>p.removeAttribute(a));funDraw();pill();
+  if(pushed&&!pop)history.back();pushed=false;(back&&back.offsetParent?back:$('#bgOpen')).focus({preventScroll:true});
+}
+addEventListener('popstate',()=>bigShut(true));
+$('#bgOpen').onclick=()=>bigOpen();
 wide.onchange=funDraw;
 $('#funOn').checked=fun();
 $('#funOn').onchange=e=>{root.classList.toggle('nofun',!e.target.checked);put(FK,e.target.checked?'tak':'nie');tReset();funDraw();pill()};
@@ -1148,6 +1209,7 @@ function mode(m){
 }
 $('.tabs').onclick=e=>{const m=e.target.dataset.mode;if(m){mode(m);if(m==='word'&&M===m)$('#board').focus({preventScroll:true})}};
 document.addEventListener('keydown',e=>{
+  if(full()){if(e.key==='Escape')bigShut();return}
   const t=e.target;if(e.ctrlKey||e.altKey||e.metaKey||/^(SELECT|TEXTAREA)$/.test(t.tagName)||(t.tagName==='INPUT'&&t.type!=='checkbox'))return;
   const one=e.key.length===1;
   if(M==='word'){if(one&&/[a-z]/i.test(e.key))wKey(e.key);else if(e.key==='Backspace')wKey(e.key);else if(e.key==='Enter'&&!/^(BUTTON|INPUT)$/.test(t.tagName)){e.preventDefault();wKey('Enter')}return}
