@@ -638,12 +638,12 @@ button.it:hover{border-color:var(--cobalt);border-bottom-color:var(--r)}button.i
 
 /* ---------- rolki ---------- */
 .reeled{overflow:hidden;scrollbar-gutter:auto!important}
-#reels{position:fixed;inset:0;z-index:40;display:grid;grid-template-rows:auto minmax(0,1fr);background:#10131f;color:#fff;height:100dvh}
+#reels{position:fixed;inset:0;z-index:40;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr);background:#10131f;color:#fff;height:100dvh}
 #reels[hidden]{display:none}
 .rlb{display:flex;align-items:center;gap:.5rem;padding:.45rem .75rem}.rlb h2{font:600 1.2rem/1.2 var(--head);margin:0}.rlt{margin:0 auto 0 .5rem;color:#c3cde4}
 .rlb button,.rln button{display:inline-grid;place-items:center;min-height:2.75rem;min-width:2.75rem;padding:0 .8rem;border:1px solid #566080;border-radius:6px;background:none;color:#fff}.rlb .rlv{padding:0}.rlb button:hover,.rln button:hover:enabled{background:#2a3049}
 #reels :focus-visible{outline:3px solid #ffd24a;outline-offset:2px}#reels .rcard :focus-visible{outline-color:var(--cobalt)}#reels .rsec:focus,#reels .rlf:focus{outline:none}
-.rlw{position:relative;min-height:0;display:flex;justify-content:center}
+.rlw{position:relative;min-height:0;min-width:0;display:flex;justify-content:center}
 .rlf{height:100%;width:min(100%,62dvh);min-width:min(100%,27rem);overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;border-radius:10px}.rlf::-webkit-scrollbar{display:none}
 .rln{position:absolute;top:50%;left:calc(50% + max(13.5rem,31dvh) + 1rem);transform:translateY(-50%);display:grid;gap:.6rem}.rln button{border-radius:50%;min-height:3.2rem;min-width:3.2rem;padding:0}.rln button:disabled{opacity:.35}
 .rsec{position:relative;height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;background:#25456f}
@@ -653,6 +653,7 @@ button.it:hover{border-color:var(--cobalt);border-bottom-color:var(--r)}button.i
 .r-q .rcard{max-height:78%}.rcard .qtext{font-size:1.1rem;line-height:1.35;margin-bottom:.8rem}.rcard pre{margin-bottom:.8rem;padding:.6rem .75rem;font-size:.84rem}.rcard .opts{gap:.4rem}.rcard .opt{padding:.5rem .65rem;gap:.65rem;font-size:.98rem}.rcard .opt:disabled{cursor:default;transform:none;color:inherit}.rcard .opt:disabled:not(.good,.miss):hover{border-color:var(--line);background:none}
 .rk{font-size:.92rem;color:var(--soft);margin-bottom:.3rem}.rmsg:empty{display:none}.rmsg{margin-top:.75rem;font-weight:600}.rmsg.g{color:var(--ok)}.rmsg.m{color:var(--bad)}.rcard .acts{margin-top:.75rem}
 .r-story .rcard .qtext{margin:0;font-size:1rem}.r-story .rk{font:600 1.25rem/1.2 var(--head);color:var(--ink)}
+.rask{max-height:42%}.rask pre{margin:.6rem 0 0}.rq1{font-size:.92rem;color:var(--soft)}
 .rcap{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:0 .55rem;margin:0;padding:0 .25rem;text-align:center;font:700 2.35rem/1.25 var(--head);color:#fff;text-shadow:3px 0 #10131f,-3px 0 #10131f,0 3px #10131f,0 -3px #10131f,2px 2px #10131f,-2px 2px #10131f,2px -2px #10131f,-2px -2px #10131f,0 0 8px #10131f,0 0 8px #10131f}.rcap span{min-width:0;overflow-wrap:anywhere}.rcap[hidden]{display:none}.rcap .on{color:#ffd24a}
 .rfull{flex:0 1 auto;min-height:0;margin:.75rem 0}.rfull p+p{margin-top:.6rem}
 .rbt{display:flex;gap:.5rem;margin-top:auto}.rbt .btn{background:var(--screen);color:var(--ink)}.rbt .btn[aria-pressed=true]{background:#ffd24a;border-color:#ffd24a;color:#2b2000}
@@ -2300,9 +2301,9 @@ function rlNext(){
   const free=()=>Q.map((_,i)=>i).filter(i=>!rl.seen.has(i)&&!rl.told.includes(i)&&!rl.due.some(x=>x.i===i));
   let p=free();if(!p.length){rl.seen.clear();p=free()}const w=p.filter(i=>stOf(i)!=='ok'),i=one(w.length&&Math.random()<.85?w:p);rl.seen.add(i);return{k:'q',i};
 }
+/* wyjaśnienie dotyczy zawsze ostatniego pytania i idzie przed klipem */
 function rlFree(i){
-  const rep=Q.map((_,j)=>j).filter(j=>stOf(j)==='rep'&&!rl.told.includes(j)),story=()=>({k:'story',i:rep.length?rep.splice(Math.random()*rep.length|0,1)[0]:i});
-  const l=!local&&++rl.c%2===0?[{k:'clip'},story()]:[story(),{k:'tung'}];if(Math.random()<.4)l.push(local||l[0].k==='clip'?{k:'tung'}:{k:'clip'});return l;
+  const clip=!local&&++rl.c%2===0,l=[{k:'story',i},{k:clip?'clip':'tung'}];if(Math.random()<.4)l.push({k:clip||local?'tung':'clip'});return l;
 }
 function rlFill(){
   while(!rl.open)rlAdd(rl.todo.shift()||rlNext());
@@ -2321,7 +2322,7 @@ function rlBody(e){
     <ul class="opts">${q.o.map((o,j)=>`<li><button class="opt ${done?j===q.a?'good':j===p?'miss':'':''}" data-rj="${j}" ${done?'disabled':''}><b>${L[j]}</b><span class="t">${md(o)}</span></button></li>`).join('')}</ul>
     <p class="rmsg ${done?ok?'g':'m':''}" role="status">${done?ok?R.good(d.free):R.bad(L[q.a]):''}</p>${done?`<div class="acts"><button class="btn main" data-r="dn">${R.go}</button>${X.crates?`<button class="btn crate" data-r="crate">${BOX}${U.cGo(X.crates)}</button>`:''}</div>`:''}</div>`;
   }else if(d.k==='story'){
-    c.innerHTML=`<div class="rcard"><p class="rk">${R.why(L[q.a])}</p><p class="qtext">${md(q.q)}</p></div><p class="rcap" aria-hidden="true"></p><div class="rcard rfull rsc" hidden><p><b>${md(q.o[q.a])}</b></p><p>${md(q.w[q.a])}</p><p>${md(q.c)}</p></div><div class="rbt"><button class="btn" data-r="rep">${R.rep}</button><button class="btn" data-r="full" aria-pressed="false">${R.full}</button></div>`;
+    c.innerHTML=`<div class="rcard rask rsc"><p class="rq1">${U.q(d.i+1)}</p><p class="rk">${R.why(L[q.a])}</p><p class="qtext">${md(q.q)}</p>${code(q)}</div><p class="rcap" aria-hidden="true"></p><div class="rcard rfull rsc" hidden><p><b>${md(q.o[q.a])}</b></p><p>${md(q.w[q.a])}</p><p>${md(q.c)}</p></div><div class="rbt"><button class="btn" data-r="rep">${R.rep}</button><button class="btn" data-r="full" aria-pressed="false">${R.full}</button></div>`;
     if(calm())rlFull(e,true);
   }else if(d.k==='tung'){
     const s=$('#tung svg').cloneNode(true),t=d.t??=d.hi?R.hi:rlLine();s.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
