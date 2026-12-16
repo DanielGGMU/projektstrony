@@ -944,6 +944,7 @@ function solved(q,pick){
 }
 
 /* ---------- nauka ---------- */
+const RK='ai2-losowo';
 let queue=[],pos=0,picks={};
 function build(keep){
   filL();
@@ -998,7 +999,8 @@ $('#card').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.data
 function goTo(i){boss=null;if(!desk.matches)$('#fil').open=false;const dir=i<(queue[pos]??99)?'go back':'go';
   if(!queue.includes(i)){$('#fT').value='all';$('#fS').value='all';build(i)}else pos=queue.indexOf(i);draw(1,dir)}
 $('#cells').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.b)bossStart(+b.dataset.b);else goTo(+b.dataset.go)};
-['fT','fS','fR'].forEach(x=>$('#'+x).onchange=()=>build());
+['fT','fS'].forEach(x=>$('#'+x).onchange=()=>build());
+$('#fR').onchange=e=>{put(RK,e.target.checked?'tak':'nie');build()};
 $('#wipe').onclick=()=>{if(confirm(U.wipeQ)){st={};try{localStorage.removeItem(KEY)}catch(e){}drawScore();build()}};
 
 /* ---------- egzamin ---------- */
@@ -2455,6 +2457,7 @@ $('#lang').onchange=e=>{put('ai2-jezyk',e.target.value);setLang(e.target.value);
 
 $('#map').open=$('#fil').open=desk.matches;
 {const s=get('ai2-jezyk'),n=(navigator.language||'').slice(0,2);setLang(UI[s]?s:UI[n]?n:'pl');$('#lang').value=lang}
+$('#fR').checked=get(RK)==='tak';
 build();mode('study');
 $('#study').classList.remove('enter');$('#card').className='screen boot';
 $('#anim').checked=!calm();
