@@ -2475,5 +2475,12 @@ $('#anim').onchange=e=>{const on=e.target.checked;root.classList.toggle('still',
   if(on&&M!=='all'&&!(E&&!E.done)&&!cas){const s=$(M==='exam'?'#ex':M==='word'?'#word .screen':'#card');s.className='screen';void s.offsetWidth;s.className='screen boot'}};
 new ResizeObserver(pill).observe($('.tabs'));setTimeout(()=>$('.tabs').classList.add('ready'),80);
 </script>
+
+<!-- Vercel Web Analytics -->
+<script>
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+
 </body>
 </html>
