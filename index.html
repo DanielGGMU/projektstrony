@@ -2474,6 +2474,9 @@ $('#anim').checked=!calm();
 $('#anim').onchange=e=>{const on=e.target.checked;root.classList.toggle('still',!on);put(AK,on?'tak':'nie');Run.wake();Arc.wake();
   if(on&&M!=='all'&&!(E&&!E.done)&&!cas){const s=$(M==='exam'?'#ex':M==='word'?'#word .screen':'#card');s.className='screen';void s.offsetWidth;s.className='screen boot'}};
 new ResizeObserver(pill).observe($('.tabs'));setTimeout(()=>$('.tabs').classList.add('ready'),80);
+/* statystyki odwiedzin Vercel: tylko na stronie w internecie, nie z pliku ani z komputera */
+if(location.protocol==='https:'){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+  const s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.append(s)}
 </script>
 </body>
 </html>
