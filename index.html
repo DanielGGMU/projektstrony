@@ -693,6 +693,7 @@ button.it:hover{border-color:var(--cobalt);border-bottom-color:var(--r)}button.i
         <option value="all" data-i="sAll"></option><option value="new" data-i="sNew"></option><option value="rep" data-i="sRep"></option>
         <option value="2025" data-i="s2025"></option><option value="multi" data-i="sMulti"></option></select></div>
       <label class="check"><input type="checkbox" id="fR"><span data-i="rnd"></span></label>
+      <label class="check"><input type="checkbox" id="fO"><span data-i="rndA"></span></label>
       <details class="map" id="map"><summary data-i="map"></summary><div id="cells"></div>
         <div class="legend"><span class="l1" data-i="lOk"></span><span class="l2" data-i="lRep"></span><span data-i="lNew"></span></div></details>
       </div></details>
@@ -747,7 +748,7 @@ button.it:hover{border-color:var(--cobalt);border-bottom-color:var(--r)}button.i
 <script>
 const UI={
 pl:{title:'AI2: nauka do zaliczenia',h1:'Aplikacje internetowe 2',mode:'Tryb',lang:'Język',study:'Nauka',exam:'Egzamin',all:'Lista',word:'Wordle',anim:'Animacje',
- topic:'Dział',topics:'Wszystkie działy',which:'Które pytania',sAll:'Wszystkie',sNew:'Jeszcze nierozwiązane',sRep:'Do powtórki',s2025:'Z 2025 roku',sMulti:'Powtarzające się w źródłach',rnd:'Losowa kolejność',
+ topic:'Dział',topics:'Wszystkie działy',which:'Które pytania',sAll:'Wszystkie',sNew:'Jeszcze nierozwiązane',sRep:'Do powtórki',s2025:'Z 2025 roku',sMulti:'Powtarzające się w źródłach',rnd:'Losowa kolejność pytań',rndA:'Losowa kolejność odpowiedzi',
  map:'Mapa pytań',lOk:'opanowane',lRep:'do powtórki',lNew:'nierozwiązane',wipe:'Wyczyść postępy',wipeQ:'Usunąć zapisane postępy? Tego nie da się cofnąć.',
  search:'Szukaj w pytaniach i wyjaśnieniach',searchPh:'np. flush, JWT, routing',open:'Rozwiń wszystkie',close:'Zwiń wszystkie',none:'Nic nie znaleziono. Spróbuj krótszego słowa.',
  score:(a,n,b)=>`Opanowane ${a} z ${n}`+(b?`, do powtórki ${b}`:''),of:(a,b)=>`${a} z ${b}`,
@@ -769,7 +770,7 @@ pl:{title:'AI2: nauka do zaliczenia',h1:'Aplikacje internetowe 2',mode:'Tryb',la
  hName:'Żabkino Enterino',hHow:'Strzałki lub WSAD ruszają żabą, spacja skacze. Pomarańczowe klawisze spadają, zielone wybijają w górę. Na żółtym Enterze czeka pytanie.',hHowT:'Przeciągaj palcem, żeby iść, i skacz przyciskiem. Pomarańczowe klawisze spadają, zielone wybijają w górę. Na żółtym Enterze czeka pytanie.',hFall:'Plusk w chmurę!',hJump:'Skok',full:'Pełny ekran',shut:'Zamknij',vGame:'Gra',vClips:'Klipy',rHowT:'Przesuń palcem w bok, żeby zmienić tor, w górę, żeby skoczyć, i w dół, żeby się ślizgnąć. Wbiegaj w bramkę z dobrą odpowiedzią.',rName:'Kaczkino Debuggino',rHow:'Strzałki zmieniają tor, ↑ skok, ↓ ślizg. Zbieraj średniki i wbiegaj w bramkę z dobrą odpowiedzią.',rPlay:'Zagraj',rDemo:'Gra sama',rOver:'Deadline cię dopadł!',rChase:'Deadlinozauro cię dogania!',rStamp:'2.0',rFix:'Do powtórzenia:',find:'Znajdź pytanie',findPh:'Wpisz fragment pytania lub odpowiedzi',findNo:'Nie ma takiego pytania. Spróbuj krótszego fragmentu.',ansL:'Odpowiedź',rScore:n=>`Wynik: ${n}`,rBest:n=>`Rekord: ${n}`,rAgain:'Zagraj jeszcze raz',rPause:'Pauza',rPauseT:'Gra czeka, aż wrócisz.',rResume:'Graj dalej',rGood:'Dobrze! +100',rBad:a=>`Źle. Poprawnie: ${a}`,rLife:'Zapisano! +1 życie',rLives:n=>`Życia: ${n} z 3`,rNoGl:'Gra potrzebuje WebGL, a ta przeglądarka go nie udostępnia.',
  vFile:'Filmy z YouTube nie działają w pliku otwartym z dysku. Otwórz stronę plikiem „Uruchom strone.bat”.'},
 sk:{title:'AI2: príprava na zápočet',h1:'Internetové aplikácie 2',mode:'Režim',lang:'Jazyk',study:'Učenie',exam:'Skúška',all:'Zoznam',word:'Wordle',anim:'Animácie',
- topic:'Téma',topics:'Všetky témy',which:'Ktoré otázky',sAll:'Všetky',sNew:'Ešte nezodpovedané',sRep:'Na zopakovanie',s2025:'Z roku 2025',sMulti:'Opakujúce sa v zdrojoch',rnd:'Náhodné poradie',
+ topic:'Téma',topics:'Všetky témy',which:'Ktoré otázky',sAll:'Všetky',sNew:'Ešte nezodpovedané',sRep:'Na zopakovanie',s2025:'Z roku 2025',sMulti:'Opakujúce sa v zdrojoch',rnd:'Náhodné poradie otázok',rndA:'Náhodné poradie odpovedí',
  map:'Mapa otázok',lOk:'zvládnuté',lRep:'na zopakovanie',lNew:'nezodpovedané',wipe:'Vymazať pokrok',wipeQ:'Vymazať uložený pokrok? Nedá sa to vrátiť späť.',
  search:'Hľadať v otázkach a vysvetleniach',searchPh:'napr. flush, JWT, routing',open:'Rozbaliť všetky',close:'Zbaliť všetky',none:'Nič sa nenašlo. Skúste kratšie slovo.',
  score:(a,n,b)=>`Zvládnuté ${a} z ${n}`+(b?`, na zopakovanie ${b}`:''),of:(a,b)=>`${a} z ${b}`,
@@ -791,7 +792,7 @@ sk:{title:'AI2: príprava na zápočet',h1:'Internetové aplikácie 2',mode:'Re�
  hName:'Żabkino Enterino',hHow:'Šípky alebo WSAD hýbu žabou, medzerník skáče. Oranžové klávesy padajú, zelené vás vymrštia. Na žltom Enteri čaká otázka.',hHowT:'Ťahaním prsta kráčate, tlačidlom skáčete. Oranžové klávesy padajú, zelené vás vymrštia. Na žltom Enteri čaká otázka.',hFall:'Čľup do oblaku!',hJump:'Skok',full:'Celá obrazovka',shut:'Zavrieť',vGame:'Hra',vClips:'Klipy',rHowT:'Potiahnutím do strany zmeníte dráhu, nahor skočíte a nadol sa skĺznete. Vbehnite do brány so správnou odpoveďou.',rName:'Kaczkino Debuggino',rHow:'Šípky menia dráhu, ↑ skok, ↓ sklz. Zbierajte bodkočiarky a vbehnite do brány so správnou odpoveďou.',rPlay:'Hrať',rDemo:'Hrá sama',rOver:'Deadline vás dobehol!',rChase:'Deadlinozauro vás dobieha!',rStamp:'FX',rFix:'Na zopakovanie:',find:'Nájsť otázku',findPh:'Napíšte časť otázky alebo odpovede',findNo:'Taká otázka tu nie je. Skúste kratšiu časť.',ansL:'Odpoveď',rScore:n=>`Skóre: ${n}`,rBest:n=>`Rekord: ${n}`,rAgain:'Hrať znova',rPause:'Pauza',rPauseT:'Hra čaká, kým sa vrátite.',rResume:'Pokračovať',rGood:'Správne! +100',rBad:a=>`Zle. Správne: ${a}`,rLife:'Uložené! +1 život',rLives:n=>`Životy: ${n} z 3`,rNoGl:'Hra potrebuje WebGL, ktorý tento prehliadač neponúka.',
  vFile:'Videá z YouTube nefungujú v súbore otvorenom z disku. Otvorte stránku súborom „Uruchom strone.bat“.'},
 mt:{title:'AI2: tħejjija għall-eżami',h1:'Applikazzjonijiet tal-Web 2',mode:'Modalità',lang:'Lingwa',study:'Tagħlim',exam:'Eżami',all:'Lista',word:'Wordle',anim:'Animazzjonijiet',
- topic:'Suġġett',topics:'Is-suġġetti kollha',which:'Liema mistoqsijiet',sAll:'Kollha',sNew:'Għadhom mhux magħmula',sRep:'Għar-reviżjoni',s2025:'Mill-2025',sMulti:'Ripetuti f\'diversi sorsi',rnd:'Ordni każwali',
+ topic:'Suġġett',topics:'Is-suġġetti kollha',which:'Liema mistoqsijiet',sAll:'Kollha',sNew:'Għadhom mhux magħmula',sRep:'Għar-reviżjoni',s2025:'Mill-2025',sMulti:'Ripetuti f\'diversi sorsi',rnd:'Ordni każwali tal-mistoqsijiet',rndA:'Ordni każwali tar-risposti',
  map:'Mappa tal-mistoqsijiet',lOk:'mgħallma',lRep:'għar-reviżjoni',lNew:'mhux magħmula',wipe:'Ħassar il-progress',wipeQ:'Tħassar il-progress maħżun? Dan ma jistax jitreġġa\' lura.',
  search:'Fittex fil-mistoqsijiet u l-ispjegazzjonijiet',searchPh:'eż. flush, JWT, routing',open:'Iftaħ kollox',close:'Agħlaq kollox',none:'Ma nstab xejn. Ipprova kelma iqsar.',
  score:(a,n,b)=>`Mgħallma ${a} minn ${n}`+(b?`, għar-reviżjoni ${b}`:''),of:(a,b)=>`${a} minn ${b}`,
@@ -934,25 +935,32 @@ function drawScore(){
 
 /* wspólny widok odpowiedzi z wyjaśnieniami */
 const code=q=>q.k?`<pre>${q.k.map(esc).join('\n')}</pre>`:'';
-function solved(q,pick){
-  return `<ul class="opts">${q.o.map((o,j)=>{
+/* kolejność odpowiedzi: numery z bazy w takim układzie, jaki widać na ekranie.
+   Wybory i wyniki zawsze trzymają numer z bazy; „żadne/wszystkie z powyższych” zostaje na końcu */
+const RO='ai2-odpowiedzi';let mixA=get(RO)==='tak';
+const ansB=q=>q.o.map((_,j)=>j),ltr=(od,j)=>L[od.indexOf(j)];
+function ansO(i){const a=ansB(Q[i]);if(!mixA)return a;const z=/powyższ/i.test(DATA.x.pl[i].o.at(-1))?[a.pop()]:[];return[...shuf(a),...z]}
+/* uwagi powołują się na litery odpowiedzi */
+const notA=(q,od)=>q.u.replace(/(?<![\p{L}`])[A-D](?![\p{L}`+])/gu,c=>ltr(od,L.indexOf(c))||c);
+function solved(q,pick,od=ansB(q)){
+  return `<ul class="opts">${od.map((j,n)=>{const o=q.o[j];
     const g=j===q.a,m=j===pick&&!g;
     const tag=g?(pick===j?U.good:U.right):m?U.wrong:'';
-    return `<li class="opt ${g?(pick===j?'good hit':'good'):m?'miss':''}"><b>${L[j]}</b><div class="t">${md(o)}<span class="w"><span>${tag?`<span class="tag">${tag}</span>`:''}${md(q.w[j])}</span></span></div></li>`}).join('')}</ul>
+    return `<li class="opt ${g?(pick===j?'good hit':'good'):m?'miss':''}"><b>${L[n]}</b><div class="t">${md(o)}<span class="w"><span>${tag?`<span class="tag">${tag}</span>`:''}${md(q.w[j])}</span></span></div></li>`}).join('')}</ul>
   <div class="about"><h3>${U.about}</h3><p>${md(q.c)}</p></div>
-  ${q.u?`<div class="note"><h3>${U.note}</h3><p>${md(q.u)}</p></div>`:''}`;
+  ${q.u?`<div class="note"><h3>${U.note}</h3><p>${md(notA(q,od))}</p></div>`:''}`;
 }
 
 /* ---------- nauka ---------- */
-const RK='ai2-losowo';
-let queue=[],pos=0,picks={};
+let queue=[],pos=0,picks={},ords={};
+const sOrd=i=>ords[i]??=ansO(i);
 function build(keep){
   filL();
   boss=null;
   const t=$('#fT').value,s=$('#fS').value;
   queue=Q.map((_,i)=>i).filter(i=>(t==='all'||Q[i].t==t)&&(s==='all'||(s==='new'&&!stOf(i))||(s==='rep'&&stOf(i)==='rep')||(s==='2025'&&Q[i].s.includes('2025'))||(s==='multi'&&Q[i].s.length>1)));
   if($('#fR').checked)queue=shuf(queue);
-  pos=0;picks={};if(keep!==undefined){const p=queue.indexOf(keep);if(p>=0)pos=p}
+  pos=0;picks={};ords={};if(keep!==undefined){const p=queue.indexOf(keep);if(p>=0)pos=p}
   draw(0,'go');
 }
 function drawMap(){
@@ -972,11 +980,11 @@ function draw(focus,anim=''){
     c.innerHTML=`<h2 tabindex="-1">${U.endH}</h2><p class="result">${U.endN(ok,queue.length)}</p><p class="lead">${bad.length?U.endBad(bad.length):ok===queue.length?U.endOk:U.endSkip}</p>
     <div class="acts">${bad.length?`<button class="btn main" data-act="redo">${U.redo}</button>`:''}<button class="btn" data-act="again">${U.again}</button>${$('#fT').value!=='all'?`<button class="btn main" data-act="boss">${U.bFight}</button>`:''}</div>`;
     if(focus){c.querySelector('h2').focus();if(ok===queue.length&&ok>4)party()}return}
-  const i=queue[pos],q=Q[i],done=i in picks,p=picks[i];
+  const i=queue[pos],q=Q[i],done=i in picks,p=picks[i],od=sOrd(i);
   c.innerHTML=`<div class="qhead"><h2 tabindex="-1">${U.q(i+1)}</h2><span class="src">${q.s.map(x=>U.src[x]||x).join(', ')}</span></div>
    <p class="qtext">${md(q.q)}</p>${code(q)}
-   ${done?`<p class="verdict ${p===q.a?'g':'m'}">${p===q.a?U.vOk:p<0?U.vAns(L[q.a]):U.vBad(L[q.a])}</p>`+solved(q,p)
-     :`<ul class="opts">${q.o.map((o,j)=>`<li><button class="opt" data-pick="${j}"><b>${L[j]}</b><span class="t">${md(o)}</span></button></li>`).join('')}</ul>`}
+   ${done?`<p class="verdict ${p===q.a?'g':'m'}">${p===q.a?U.vOk:p<0?U.vAns(ltr(od,q.a)):U.vBad(ltr(od,q.a))}</p>`+solved(q,p,od)
+     :`<ul class="opts">${od.map((j,n)=>`<li><button class="opt" data-pick="${j}"><b>${L[n]}</b><span class="t">${md(q.o[j])}</span></button></li>`).join('')}</ul>`}
    ${done?`<div class="acts">${stOf(i)==='rep'?`<button class="btn" data-act="known">${U.known}</button>`:`<button class="btn" data-act="rep">${U.mark}</button>`}<button class="btn" data-act="retry">${U.retry}</button>${X.crates?`<button class="btn crate" data-act="crate">${BOX}${U.cGo(X.crates)}</button>`:''}</div>`
      :`<div class="acts"><button class="btn" data-act="show">${U.show}</button><button class="btn" data-act="next">${U.skip}</button><button class="btn" data-act="prev" ${pos?'':'disabled'}>${U.prev}</button></div>`}
    <p class="hint">${U.pos(pos+1,queue.length)} <span class="keys">${U.keys(L[q.o.length-1])}</span></p>
@@ -989,18 +997,18 @@ function pick(j,byTung){
   const i=queue[pos];if(i===undefined||i in picks||j>=Q[i].o.length)return;
   picks[i]=j;const a=Q[i].a;setSt(i,j===a?'ok':'rep');onAns(i,j,j===a);draw('next','rev');
   if(!byTung)tReact(j===a);
-  say(j===a?U.vOk:j<0?U.vAns(L[a]):U.vBad(L[a]));
+  const l=ltr(sOrd(i),a);say(j===a?U.vOk:j<0?U.vAns(l):U.vBad(l));
 }
 const acts={crate(){crateOpen()},boss(){bossStart(+$('#fT').value)},next(){if(pos<queue.length){pos++;draw(1,'go')}},prev(){if(pos){pos--;draw(1,'go back')}},show(){tShow()},
-  retry(){delete picks[queue[pos]];draw(1,'go back')},rep(){setSt(queue[pos],'rep');draw(1)},known(){setSt(queue[pos],'ok');draw(1)},
-  reset(){$('#fT').value='all';$('#fS').value='all';build();draw(1,'go')},again(){pos=0;picks={};draw(1,'go')},
-  redo(){queue=queue.filter(i=>i in picks&&picks[i]!==Q[i].a);pos=0;picks={};draw(1,'go')}};
+  retry(){delete picks[queue[pos]];delete ords[queue[pos]];draw(1,'go back')},rep(){setSt(queue[pos],'rep');draw(1)},known(){setSt(queue[pos],'ok');draw(1)},
+  reset(){$('#fT').value='all';$('#fS').value='all';build();draw(1,'go')},again(){pos=0;picks={};ords={};draw(1,'go')},
+  redo(){queue=queue.filter(i=>i in picks&&picks[i]!==Q[i].a);pos=0;picks={};ords={};draw(1,'go')}};
 $('#card').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pick)pick(+b.dataset.pick);else acts[b.dataset.act]?.()};
 function goTo(i){boss=null;if(!desk.matches)$('#fil').open=false;const dir=i<(queue[pos]??99)?'go back':'go';
   if(!queue.includes(i)){$('#fT').value='all';$('#fS').value='all';build(i)}else pos=queue.indexOf(i);draw(1,dir)}
 $('#cells').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.b)bossStart(+b.dataset.b);else goTo(+b.dataset.go)};
-['fT','fS'].forEach(x=>$('#'+x).onchange=()=>build());
-$('#fR').onchange=e=>{put(RK,e.target.checked?'tak':'nie');build()};
+['fT','fS','fR'].forEach(x=>$('#'+x).onchange=()=>build());
+$('#fO').checked=mixA;$('#fO').onchange=e=>{mixA=e.target.checked;put(RO,mixA?'tak':'nie');ords={};seek();draw(0,'go')};
 $('#wipe').onclick=()=>{if(confirm(U.wipeQ)){st={};try{localStorage.removeItem(KEY)}catch(e){}drawScore();build()}};
 
 /* ---------- egzamin ---------- */
@@ -1011,13 +1019,13 @@ function exStart(){
   <label class="check"><input type="checkbox" id="noT">${U.noT}</label><div class="acts"><button class="btn main" data-e="go">${U.exGo}</button></div>
   <div class="csbox"><h3>${U.G.h}</h3><p>${U.G.lead}</p><small>${U.G.fake}</small><button class="btn" data-cb="10">${U.G.go(10)}</button><button class="btn" data-cb="${EXAM}">${U.G.go(EXAM)}</button></div>`;
 }
-function exGo(){E={q:shuf(Q.map((_,i)=>i)).slice(0,EXAM),n:0,p:[],p2:[],lim:!$('#noT').checked};exDraw()}
+function exGo(){E={q:shuf(Q.map((_,i)=>i)).slice(0,EXAM),n:0,p:[],p2:[],lim:!$('#noT').checked};E.od=E.q.map(i=>ansO(i));exDraw()}
 /* keep: to samo pytanie w innym języku, czas biegnie dalej */
 function exDraw(keep){
   clearInterval(tick);const i=E.q[E.n],q=Q[i],R=27,C=2*Math.PI*R;
   $('#ex').className=keep?'screen':'screen go';
   $('#ex').innerHTML=`<div class="qhead"><h2 tabindex="-1">${U.exQ(E.n+1,EXAM)}</h2>${E.lim?`<div class="ring" role="timer" aria-label="${U.left}">${U.time}<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="${R}"/><circle class="fg" cx="32" cy="32" r="${R}" stroke-dasharray="${C}"/><text x="32" y="33">${SEC}</text></svg></div>`:''}</div>
-  <p class="qtext">${md(q.q)}</p>${code(q)}<ul class="opts">${q.o.map((o,j)=>`<li><button class="opt" aria-pressed="${E.p[E.n]===j}" data-ep="${j}"><b>${L[j]}</b><span class="t">${md(o)}</span></button></li>`).join('')}</ul>
+  <p class="qtext">${md(q.q)}</p>${code(q)}<ul class="opts">${E.od[E.n].map((j,n)=>`<li><button class="opt" aria-pressed="${E.p[E.n]===j}" data-ep="${j}"><b>${L[n]}</b><span class="t">${md(q.o[j])}</span></button></li>`).join('')}</ul>
   <div class="acts"><button class="btn main" data-e="next">${E.n+1<EXAM?U.next:U.exFin}</button><button class="btn" data-e="stop">${U.stop}</button></div>${dTrack()}`;dMove();
   if(!keep){E.end=Date.now()+SEC*1000;$('#ex h2').focus({preventScroll:true});if($('#ex').getBoundingClientRect().top<0)$('#ex').scrollIntoView()}
   if(E.lim){const fg=$('#ex .fg'),tx=$('#ex text'),rg=$('#ex .ring');
@@ -1034,7 +1042,7 @@ function exEnd(keep){
   <p>${bad.length?U.resBad(bad.length):U.resOk} ${dPos()>=100?U.dGot:U.dSafe}</p>
   <table class="byd"><tbody>${Object.keys(by).map(t=>`<tr><th scope="row">${T[t]}<i style="--p:${by[t][0]/by[t][1]*100}%"></i></th><td>${U.of(by[t][0],by[t][1])}</td></tr>`).join('')}</tbody></table>
   <div class="acts"><button class="btn main" data-e="new">${U.exNew}</button>${bad.length?`<button class="btn" data-e="rep">${U.toRep}</button>`:''}</div>`;
-  $('#exList').innerHTML=bad.length?`<h2 class="group">${U.fix}</h2>`+bad.map(n=>item(E.q[n],E.p[n]??-1)).join(''):'';
+  $('#exList').innerHTML=bad.length?`<h2 class="group">${U.fix}</h2>`+bad.map(n=>item(E.q[n],E.p[n]??-1,E.od[n])).join(''):'';
   if(keep){$('#num').textContent=pct(ok);return}
   $('#ex h2').focus();window.scrollTo(0,0);count(ok);if(ok/EXAM>=.75)party();if(ok*2>=EXAM)grant('ex50');if(ok===EXAM)grant('ex100');if(dPos()>=100)grant('eaten');checkAll();kom(ok*2>EXAM?'good':'poor');
 }
@@ -1058,7 +1066,7 @@ $('#ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.datase
     rep(){$('#fT').value='all';$('#fS').value='rep';mode('study');build()}})[b.dataset.e]?.()};
 
 /* ---------- lista pytań ---------- */
-const item=(i,p)=>`<details class="item" data-i-q="${i}"><summary><span>${i+1}</span><span>${md(Q[i].q)}</span></summary><div>${code(Q[i])}${p===-1?`<p class="verdict m">${U.noAns}</p>`:''}${solved(Q[i],p)}</div></details>`;
+const item=(i,p,od)=>`<details class="item" data-i-q="${i}"><summary><span>${i+1}</span><span>${md(Q[i].q)}</span></summary><div>${code(Q[i])}${p===-1?`<p class="verdict m">${U.noAns}</p>`:''}${solved(Q[i],p,od)}</div></details>`;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').replace(/ħ/g,'h').replace(/`/g,'');
 let opened=false;
 const btnAll=o=>{opened=o;$('#openAll').textContent=o?U.close:U.open};
@@ -1173,7 +1181,7 @@ async function tHit(el,n,word){
 const tMoves=()=>fun()&&!calm()&&!document.hidden;
 async function tShow(){
   const i=queue[pos];if(boss||i===undefined||i in picks||tBusy)return;
-  const l=L[Q[i].a];
+  const l=ltr(sOrd(i),Q[i].a);
   if(!tMoves()){pick(-1,true);if(fun())tSay(()=>U.tIs(l));return}
   const me=++tk;tBusy=true;streak=0;tSay(()=>U.tGo);
   const li=$(`#card [data-pick="${Q[i].a}"]`);li.scrollIntoView({block:'nearest',behavior:'smooth'});
@@ -1192,7 +1200,7 @@ async function tPoint(me,ms){
 async function tReact(ok){
   if(!fun())return;const me=++tk;tBusy=false;
   if(ok){streak++;const n=streak,d=n%3===0;tSay(()=>d?U.tStreak(n):U.tOk);if(!calm())tAct(d?'dance':'jump',d?2500:600);if(tx||ty)tMove(0,0,400);return}
-  streak=0;const l=L[Q[queue[pos]].a];
+  streak=0;const l=ltr(sOrd(queue[pos]),Q[queue[pos]].a);
   if(!tMoves()){tSay(()=>U.tIs(l));return}
   tSay(()=>U.tBad);await nap(800);const g=$('#card .good');if(me!==tk||!g)return;
   await tTo(g,700);if(me!==tk)return;await tHit(g,0,'Tung!');if(me!==tk)return;await tHit(g,1,'Sahur!');if(me!==tk)return;
@@ -1355,18 +1363,18 @@ const Run=(()=>{
   function fresh(mode){G={mode,d:0,t:0,v:12.5,lane:1,x:0,y:0,vy:0,sl:0,inv:0,life:3,semi:0,bonus:0,o:[],p:[],next:40,gate:mode==='demo'?60:110,q:null,seen:[],bad:[],ve:12.5,think:0,tilt:0,ch:mode==='play'?1:0,chT:mode==='play'?2.4:0,side:1,dx:1.6,shake:0,die:0,land:0}}
   const score=()=>Math.floor(G.d)+G.semi*10+G.bonus;
   function burst(x,y,d,n,c,sp=4,size=.3){if(G.p.length>170)return;for(let i=0;i<n;i++){const a=Math.random()*6.28,b=Math.random()*sp;G.p.push({x,y,d,vx:Math.cos(a)*b,vy:Math.random()*sp,vd:Math.sin(a)*b,l:.3+Math.random()*.45,m:.75,s:size*(.5+Math.random()),c})}}
-  /* pytanie z bazy: oryginalna treść, poprawna odpowiedź i dwie błędne, w kolejności i z literami jak w bazie */
+  /* pytanie z bazy: oryginalna treść, poprawna odpowiedź i dwie błędne, w kolejności i z literami jak w pytaniu */
   function ask(){
     const left=Q.map((_,i)=>i).filter(i=>!G.seen.includes(i)),rep=left.filter(i=>stOf(i)==='rep'),pool=rep.length&&Math.random()<.5?rep:left.length?left:Q.map((_,i)=>i),i=pool[Math.random()*pool.length|0],q=Q[i];
-    G.seen.push(i);const bad=shuf(q.o.map((_,j)=>j).filter(j=>j!==q.a&&q.o[j].length>1)).slice(0,2),js=[q.a,...bad].sort();
-    return{i,js,a:js.indexOf(q.a),time:clamp(3+[q.q,...(q.k||[]),...js.map(j=>q.o[j])].join(' ').length/17,6,26)};
+    G.seen.push(i);const bad=shuf(q.o.map((_,j)=>j).filter(j=>j!==q.a&&q.o[j].length>1)).slice(0,2),od=ansO(i),js=[q.a,...bad].sort((a,b)=>od.indexOf(a)-od.indexOf(b));
+    return{i,js,ls:js.map(j=>ltr(od,j)),a:js.indexOf(q.a),time:clamp(3+[q.q,...(q.k||[]),...js.map(j=>q.o[j])].join(' ').length/17,6,26)};
   }
   function spawn(){
     while(G.next<G.d+100){
       const at=G.next;
       if(!G.q&&at>G.gate){
         const q=ask(),ve=Math.min(G.v,12),len=q.time*ve;Object.assign(q,{len,d:at+8+len});G.q=q;
-        q.js.forEach((k,l)=>G.o.push({t:'g'+L[k],l,d:q.d,gate:1}));
+        q.js.forEach((k,l)=>G.o.push({t:'g'+q.ls[l],l,d:q.d,gate:1}));
         for(let s=at+6;s<q.d-20;s+=13){const l=R3();for(let i=0;i<5;i++)G.o.push({t:'semi',l,d:s+i*1.7,y:.7,s:i})}
         G.next=q.d+20;G.gate=q.d+170;continue;
       }
@@ -1438,7 +1446,7 @@ const Run=(()=>{
     }
     if(G.q){const z=G.q.d-G.d,b=$('#rq');b.hidden=z>G.q.len;
       if(z<=0){const l=clamp(Math.round(G.x/LW)+1,0,2),q=G.q,w=Q[q.i];G.q=null;b.hidden=true;
-        if(l===q.a){G.bonus+=100;flash(U.rGood,1);burst(G.x,1.5,G.d+1,26,MINT,6,.35)}else{G.bad.push(q.i);const s=w.o[w.a].replace(/`/g,'');flash(U.rBad(`${L[w.a]}. ${s.length>70?s.slice(0,67)+'…':s}`),0,3600);hurt(1);if(G.mode==='die')return}hud()}
+        if(l===q.a){G.bonus+=100;flash(U.rGood,1);burst(G.x,1.5,G.d+1,26,MINT,6,.35)}else{G.bad.push(q.i);const s=w.o[w.a].replace(/`/g,'');flash(U.rBad(`${q.ls[q.a]}. ${s.length>70?s.slice(0,67)+'…':s}`),0,3600);hurt(1);if(G.mode==='die')return}hud()}
       else if(!b.hidden){if(el.dataset.q!==G.q.i+lang){el.dataset.q=G.q.i+lang;quiz()}b.style.setProperty('--z',z/G.q.len)}}
     if((G.t*8|0)!==G.h){G.h=G.t*8|0;hud()}
   }
@@ -1509,7 +1517,7 @@ const Run=(()=>{
   const how=()=>matchMedia('(pointer:coarse)').matches||innerWidth<861?U.rHowT:U.rHow;
   function hud(){const p=G.mode!=='demo',n=Math.max(0,G.life);$('#rs').textContent=p?score():U.rDemo;$('#rl').textContent=p?'●'.repeat(n)+'○'.repeat(3-n):'';$('#rl').setAttribute('aria-label',U.rLives(n))}
   function quiz(){const q=G.q;w=Q[q.i],b=$('#rq'),os=q.js.map(j=>w.o[j]),col=os.every(o=>o.replace(/`/g,'').length<15);b.className='rq'+(col?'':' rows');
-    b.innerHTML=`<p><small>${U.q(q.i+1)}</small>${md(w.q)}</p>${code(w)}<div>${os.map((o,i)=>`<span><b>${L[q.js[i]]}<i aria-hidden="true">${[0,1,2].map(n=>n===i?'▮':'▯').join('')}</i></b><em>${md(o)}</em></span>`).join('')}</div><u></u>`;
+    b.innerHTML=`<p><small>${U.q(q.i+1)}</small>${md(w.q)}</p>${code(w)}<div>${os.map((o,i)=>`<span><b>${q.ls[i]}<i aria-hidden="true">${[0,1,2].map(n=>n===i?'▮':'▯').join('')}</i></b><em>${md(o)}</em></span>`).join('')}</div><u></u>`;
     for(let f=el.clientWidth>520?19:15;f>10;f-=.5){b.style.fontSize=f+'px';if(b.offsetHeight<=el.clientHeight*.62)break}}
   let ft=0;function flash(s,g,ms=1700){const m=$('#rm');m.textContent=s;m.className='rm on'+(g?' g':'');clearTimeout(ft);ft=setTimeout(()=>m.className='rm',ms)}
   function ov(a,b,c){const o=$('#ro');o.hidden=false;o.className='ro'+(G.mode==='pause'?'':' low');$('#rt').textContent=a;$('#rd').textContent=b;$('#rf').innerHTML=G.mode==='over'&&G.bad.length?`<span>${U.rFix}</span>`+[...new Set(G.bad)].map(i=>`<button data-q="${i}" aria-label="${U.q(i+1)}">${i+1}</button>`).join(''):'';$('#rb').textContent=c}
@@ -1759,14 +1767,14 @@ const Arc=(()=>{
   /* pytanie z bazy: gra stoi, więc jest czas na wszystkie odpowiedzi i wyjaśnienie */
   function quiz(){
     if(S.mode!=='play')return;const left=Q.map((_,i)=>i).filter(i=>!S.seen.includes(i)),rep=left.filter(i=>stOf(i)==='rep'),pool=rep.length&&Math.random()<.5?rep:left.length?left:Q.map((_,i)=>i);
-    S.q=pool[Math.random()*pool.length|0];S.seen.push(S.q);S.ans=null;S.mode='quiz';Object.keys(K).forEach(k=>K[k]=0);qdraw();$a('.aq').hidden=false;$a('.aq').scrollTop=0;$a('.aq h3').focus({preventScroll:true});
+    S.q=pool[Math.random()*pool.length|0];S.seen.push(S.q);S.od=ansO(S.q);S.ans=null;S.mode='quiz';Object.keys(K).forEach(k=>K[k]=0);qdraw();$a('.aq').hidden=false;$a('.aq').scrollTop=0;$a('.aq h3').focus({preventScroll:true});
   }
   function qdraw(){
     const q=Q[S.q],a=S.ans;
-    $a('.aq').innerHTML=`<h3 tabindex="-1">${U.q(S.q+1)}</h3><p>${md(q.q)}</p>${code(q)}${q.o.map((o,j)=>`<button data-j="${j}" ${a===null?'':'disabled'} class="${a===null?'':j===q.a?'good':j===a?'miss':''}"><b>${L[j]}</b><span>${md(o)}</span></button>`).join('')}${a===null?'':`<p class="aw"><strong>${a===q.a?U.rGood:U.vBad(L[q.a])}</strong> ${md(q.w[q.a])}</p><button class="btn main" data-go="1">${U.rResume}</button>`}`;
+    $a('.aq').innerHTML=`<h3 tabindex="-1">${U.q(S.q+1)}</h3><p>${md(q.q)}</p>${code(q)}${S.od.map((j,n)=>`<button data-j="${j}" ${a===null?'':'disabled'} class="${a===null?'':j===q.a?'good':j===a?'miss':''}"><b>${L[n]}</b><span>${md(q.o[j])}</span></button>`).join('')}${a===null?'':`<p class="aw"><strong>${a===q.a?U.rGood:U.vBad(ltr(S.od,q.a))}</strong> ${md(q.w[q.a])}</p><button class="btn main" data-go="1">${U.rResume}</button>`}`;
   }
   function answer(j){
-    if(S.mode!=='quiz'||S.ans!==null||j>=Q[S.q].o.length)return;const q=Q[S.q];S.ans=j;if(j===q.a)S.bonus+=100;else{S.bad.push(S.q);S.life--}hud();qdraw();say(j===q.a?U.vOk:U.vBad(L[q.a]));const b=$a('[data-go]');b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'});
+    if(S.mode!=='quiz'||S.ans!==null||j>=Q[S.q].o.length)return;const q=Q[S.q];S.ans=j;if(j===q.a)S.bonus+=100;else{S.bad.push(S.q);S.life--}hud();qdraw();say(j===q.a?U.vOk:U.vBad(ltr(S.od,q.a)));const b=$a('[data-go]');b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'});
   }
   function goOn(){$a('.aq').hidden=true;if(S.life<=0)return over();S.mode='play';g.resume();el.focus({preventScroll:true});wake()}
   function step(dt){
@@ -1787,7 +1795,7 @@ const Arc=(()=>{
     $a('.aq').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.go?goOn():answer(+b.dataset.j)};
     const map={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',a:'l',d:'r',w:'u',s:'d'};
     el.addEventListener('keydown',e=>{
-      if(S.mode==='quiz'){if(e.key==='Tab')return;e.stopPropagation();const j='abcd'.indexOf(e.key.toLowerCase()),n=e.key.length===1?(j>=0?j:'1234'.indexOf(e.key)):-1;if(n>=0)answer(n);return}
+      if(S.mode==='quiz'){if(e.key==='Tab')return;e.stopPropagation();const j='abcd'.indexOf(e.key.toLowerCase()),n=e.key.length===1?(j>=0?j:'1234'.indexOf(e.key)):-1;if(n>=0)answer(S.od[n]??9);return}
       if(!playing()||e.key==='Tab')return;e.stopPropagation();const k=map[e.key.length===1?e.key.toLowerCase():e.key];if(k){e.preventDefault();K[k]=1}else if(e.key===' '){e.preventDefault();if(!e.repeat)K.j=1}else if(e.key==='Escape')pause()});
     el.addEventListener('keyup',e=>{const k=map[e.key.length===1?e.key.toLowerCase():e.key];if(k)K[k]=0});
     el.addEventListener('focusout',e=>{if(!el.contains(e.relatedTarget))pause()});
@@ -1906,9 +1914,10 @@ document.addEventListener('keydown',e=>{
   const one=e.key.length===1;
   if(M==='word'){if(one&&/[a-z]/i.test(e.key))wKey(e.key);else if(e.key==='Backspace')wKey(e.key);else if(e.key==='Enter'&&!/^(BUTTON|INPUT)$/.test(t.tagName)){e.preventDefault();wKey('Enter')}return}
   const j='abcd'.indexOf(e.key.toLowerCase()),n=one?(j>=0?j:'1234'.indexOf(e.key)):-1;
-  if(M==='study'&&boss){if(n>=0)bossPick(n);else if(e.key==='ArrowRight')bossNext();return}
-  if(M==='study'){if(n>=0)pick(n);else if(e.key==='ArrowRight')acts.next();else if(e.key==='ArrowLeft')acts.prev()}
-  else if(M==='exam'&&n>=0)cas?cPlace(n):exPick(n);
+  const at=od=>od?.[n]??9;
+  if(M==='study'&&boss){if(n>=0)bossPick(at(boss.od));else if(e.key==='ArrowRight')bossNext();return}
+  if(M==='study'){if(n>=0)pick(at(queue[pos]===undefined?null:sOrd(queue[pos])));else if(e.key==='ArrowRight')acts.next();else if(e.key==='ArrowLeft')acts.prev()}
+  else if(M==='exam'&&n>=0)cas?cPlace(at(cas.od[cas.n])):exPick(at(E?.od?.[E.n]));
 });
 
 /* ---------- wspólne statystyki dodatków ---------- */
@@ -1996,7 +2005,7 @@ const CSEC=60,LEND=300,OWE=400,num=n=>Math.round(n).toLocaleString({pl:'pl-PL',s
 const cSum=()=>cas.st.reduce((a,b)=>a+b,0),cFee=()=>Math.min(20,cas.bal);
 /* pięć nominałów dopasowanych do stanu konta */
 function cChips(){const b=cas.bal,r=x=>{const p=10**Math.max(1,Math.floor(Math.log10(Math.max(10,x)))-1);return Math.max(10,Math.round(x/p)*p)};return[...new Set([.05,.1,.25,.5].map(k=>Math.min(b,r(b*k)))),b].filter((x,i,a)=>a.indexOf(x)===i)}
-function cStart(n){E=null;cas={q:shuf(Q.map((_,i)=>i)).slice(0,n),n:0,bal:1000,top:1000,loans:0,st:[0,0,0,0],ch:1,rev:null,log:[],lim:!$('#noT')?.checked,done:false};$('#exList').innerHTML='';cNew()}
+function cStart(n){E=null;cas={q:shuf(Q.map((_,i)=>i)).slice(0,n),n:0,bal:1000,top:1000,loans:0,st:[0,0,0,0],ch:1,rev:null,log:[],lim:!$('#noT')?.checked,done:false};cas.od=cas.q.map(i=>ansO(i));$('#exList').innerHTML='';cNew()}
 function cNew(){Object.assign(cas,{st:[0,0,0,0],rev:null,end:Date.now()+CSEC*1000});cas.chips=cChips();cas.ch=Math.min(cas.ch,cas.chips.length-1);shownAt=Date.now();cDraw()}
 function cDraw(keep){
   clearInterval(tick);const G=U.G,c=cas,x=$('#ex');x.classList.remove('stomp');
@@ -2006,7 +2015,7 @@ function cDraw(keep){
   const i=c.q[c.n],q=Q[i],v=c.rev,R=27,P=2*Math.PI*R,last=c.n+1>=c.q.length;
   x.innerHTML=`<div class="qhead"><h2 tabindex="-1">${U.exQ(c.n+1,c.q.length)}</h2><p class="cbal">${G.bal}: <b>${num(c.bal)}</b></p>${c.lim&&!v?`<div class="ring" role="timer" aria-label="${U.left}">${U.time}<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="${R}"/><circle class="fg" cx="32" cy="32" r="${R}" stroke-dasharray="${P}"/><text x="32" y="33">${CSEC}</text></svg></div>`:''}</div>
   <p class="qtext">${md(q.q)}</p>${code(q)}${v?`<p class="verdict ${v.d>0?'g':v.d<0?'m':''}">${v.pass?G.passed(num(-v.d)):v.d>0?G.win(num(v.d)):v.d<0?G.lose(num(-v.d)):G.even}</p>`:''}
-  <ul class="opts">${q.o.map((o,j)=>{const s=c.st[j],b=`<b>${L[j]}</b><span class="t">${md(o)}${v&&j===q.a?`<span class="w"><span>${md(q.w[j])}</span></span>`:''}</span><span class="stk" ${s?`aria-label="${G.stake(num(s))}"`:''}>${s?num(s):''}</span>`;return v?`<li class="opt ${j===q.a?'good'+(s?' hit':''):s?'miss':''}">${b}</li>`:`<li><button class="opt" data-cp="${j}" aria-pressed="${s>0}">${b}</button></li>`}).join('')}</ul>
+  <ul class="opts">${c.od[c.n].map((j,n)=>{const o=q.o[j],s=c.st[j],b=`<b>${L[n]}</b><span class="t">${md(o)}${v&&j===q.a?`<span class="w"><span>${md(q.w[j])}</span></span>`:''}</span><span class="stk" ${s?`aria-label="${G.stake(num(s))}"`:''}>${s?num(s):''}</span>`;return v?`<li class="opt ${j===q.a?'good'+(s?' hit':''):s?'miss':''}">${b}</li>`:`<li><button class="opt" data-cp="${j}" aria-pressed="${s>0}">${b}</button></li>`}).join('')}</ul>
   ${v?`<div class="nextbar"><button class="btn main" data-cx="next">${last?G.end:G.next}</button></div>`:`<div class="chips" role="group" aria-label="${G.bal}">${c.chips.map((n,k)=>`<button class="chip" style="--cc:${k===c.chips.length-1?CCOL[4]:CCOL[k]}" data-ch="${k}" aria-pressed="${k===c.ch}">${k===c.chips.length-1?`<small>${G.all}</small>`:n<1e4?num(n):`<small>${n.toLocaleString({pl:'pl-PL',sk:'sk-SK',mt:'mt-MT'}[lang],{notation:'compact',maximumFractionDigits:1})}</small>`}</button>`).join('')}</div><p class="chow">${G.how}</p>
   <div class="acts"><button class="btn main" data-cx="bet" ${cSum()?'':'disabled'}>${G.bet(cSum()?num(cSum()):0)}</button><button class="btn" data-cx="clr" ${cSum()?'':'disabled'}>${G.clr}</button><button class="btn" data-cx="pass">${G.pass(num(cFee()))}</button><button class="btn" data-e="stop">${U.stop}</button></div>`}`;
   if(!keep){x.querySelector(v?'[data-cx=next]':'h2').focus({preventScroll:true});if(!v&&x.getBoundingClientRect().top<0)x.scrollIntoView();if(v)x.querySelector('.verdict').scrollIntoView({block:'nearest'})}
@@ -2015,11 +2024,11 @@ function cDraw(keep){
 /* dokłada wybrany żeton, najwyżej tyle, ile zostało */
 function cPlace(j){
   const c=cas;if(!c||c.done||c.rev||c.bal<1||j>=Q[c.q[c.n]].o.length)return;const add=Math.min(c.chips[c.ch],c.bal-cSum());if(add<=0)return;
-  c.st[j]+=add;knock(j%3);const f=document.activeElement?.dataset?.cp;cDraw(true);const b=$(`#ex [data-cp="${j}"]`);b.querySelector('.stk').classList.add('new');if(f!==undefined)b.focus({preventScroll:true});say(`${L[j]}: ${U.G.stake(num(c.st[j]))}`);
+  c.st[j]+=add;knock(j%3);const f=document.activeElement?.dataset?.cp;cDraw(true);const b=$(`#ex [data-cp="${j}"]`);b.querySelector('.stk').classList.add('new');if(f!==undefined)b.focus({preventScroll:true});say(`${ltr(c.od[c.n],j)}: ${U.G.stake(num(c.st[j]))}`);
 }
 function cDone(d,pass){
   const c=cas,i=c.q[c.n],a=Q[i].a,s=cSum(),all=s===c.bal&&s>0,top=c.st.indexOf(Math.max(...c.st)),ok=!pass&&c.st[a]*2>s;c.bal+=d;c.top=Math.max(c.top,c.bal);c.rev={d,pass};
-  c.log.push({i,ok,pass,d,s,hit:c.st[a],all,j:pass?-1:ok?a:top});setSt(i,ok?'ok':'rep');if(!pass)onAns(i,ok?a:top,ok);if(all&&d>0&&c.st[a]===s)grant('allin');cDraw();say($('#ex .verdict').textContent);
+  c.log.push({i,od:c.od[c.n],ok,pass,d,s,hit:c.st[a],all,j:pass?-1:ok?a:top});setSt(i,ok?'ok':'rep');if(!pass)onAns(i,ok?a:top,ok);if(all&&d>0&&c.st[a]===s)grant('allin');cDraw();say($('#ex .verdict').textContent);
 }
 function cBet(){const c=cas;if(!c||c.rev||!cSum())return;const h=c.st[Q[c.q[c.n]].a];cDone(h-(cSum()-h),false)}
 function cPass(){if(!cas||cas.rev)return;cas.st=[0,0,0,0];cDone(-cFee(),true)}
@@ -2036,7 +2045,7 @@ function cEnd(keep){
   x.innerHTML=`<h2 tabindex="-1">${G.fin}</h2><p class="result">${num(c.bal)}</p>${c.loans?`<p class="lead">${G.debt(num(f))}</p>`:''}<div class="ctitle"><small>${G.rT}</small><h3>${t}</h3><p>${d}</p></div>
   <table class="byd"><tbody>${[[G.st.ok,U.of(c.log.filter(y=>y.ok).length,c.q.length)],[G.st.acc,s?Math.round(h/s*100)+'%':'0%'],[G.st.top,num(c.top)],[G.st.bad,w?G.q(w.i+1,num(-w.d)):G.none],[G.st.loans,c.loans]].map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table><p class="hint">${G.best(num(+get('ai2-kasyno')||0))}</p>
   <div class="acts"><button class="btn main" data-cb="${c.q.length}">${G.again}</button><button class="btn" data-e="new">${G.back}</button>${bad.length?`<button class="btn" data-e="rep">${U.toRep}</button>`:''}</div>`;
-  $('#exList').innerHTML=bad.length?`<h2 class="group">${U.fix}</h2>`+bad.map(y=>item(y.i,y.j)).join(''):'';
+  $('#exList').innerHTML=bad.length?`<h2 class="group">${U.fix}</h2>`+bad.map(y=>item(y.i,y.j,y.od)).join(''):'';
   if(!keep){x.querySelector('h2').focus();window.scrollTo(0,0);say(`${G.rT}: ${t}`);if(f>=5000)party();kom(f>1000?'good':'poor')}
 }
 $('#ex').addEventListener('click',e=>{
@@ -2057,25 +2066,25 @@ function bossSvg(t){
 function bossStart(t){
   if(!desk.matches)$('#fil').open=false;
   if(M!=='study'){mode('study');if(M!=='study')return}
-  const l=shuf(Q.map((_,i)=>i).filter(i=>Q[i].t===t)),n=Math.min(l.length,8);tReset();boss={t,hp:n,max:n,life:3,q:l,pick:null,end:0};shownAt=Date.now();bossDraw('go');$('#card h2').focus({preventScroll:true});if($('#card').getBoundingClientRect().top<0)$('#card').scrollIntoView();
+  const l=shuf(Q.map((_,i)=>i).filter(i=>Q[i].t===t)),n=Math.min(l.length,8);tReset();boss={t,hp:n,max:n,life:3,q:l,od:ansO(l[0]),pick:null,end:0};shownAt=Date.now();bossDraw('go');$('#card h2').focus({preventScroll:true});if($('#card').getBoundingClientRect().top<0)$('#card').scrollIntoView();
 }
 function bossDraw(anim=''){
   drawMap();const c=$('#card'),b=boss,n=U.bN[b.t];c.className='screen bossy '+anim;
   const head=`<div class="bhead ${b.fx||''}"><div class="bart">${bossSvg(b.t)}</div><div><h2 tabindex="-1">${n}</h2><div class="bhp" role="img" aria-label="${U.bH(b.hp,b.max)}"><i style="width:${b.hp/b.max*100}%"></i></div><p class="blife" role="img" aria-label="${U.bL(b.life)}">${'♥'.repeat(b.life)}<s>${'♥'.repeat(3-b.life)}</s></p></div></div>`;
   if(b.end){const w=b.end>0;c.innerHTML=head+`<p class="result">${w?U.bWin(n):U.bLose(n)}</p><p class="lead">${w?U.bWinT:U.bLoseT}</p><div class="acts"><button class="btn main" data-bx="again">${U.bAgain}</button><button class="btn" data-bx="out">${U.bBack}</button></div>`;return}
   const i=b.q[0],q=Q[i],p=b.pick,d=p!==null;
-  c.innerHTML=head+`${b.hp===b.max&&b.life===3&&!d?`<p class="lead">${U.bIn}</p>`:''}<p class="qtext">${md(q.q)}</p>${code(q)}${d?`<p class="verdict ${p===q.a?'g':'m'}">${p===q.a?U.bHit:`${U.bOuch} ${U.vAns(L[q.a])}`}</p>`+solved(q,p):`<ul class="opts">${q.o.map((o,j)=>`<li><button class="opt" data-pick="${j}"><b>${L[j]}</b><span class="t">${md(o)}</span></button></li>`).join('')}</ul>`}
+  c.innerHTML=head+`${b.hp===b.max&&b.life===3&&!d?`<p class="lead">${U.bIn}</p>`:''}<p class="qtext">${md(q.q)}</p>${code(q)}${d?`<p class="verdict ${p===q.a?'g':'m'}">${p===q.a?U.bHit:`${U.bOuch} ${U.vAns(ltr(b.od,q.a))}`}</p>`+solved(q,p,b.od):`<ul class="opts">${b.od.map((j,n)=>`<li><button class="opt" data-pick="${j}"><b>${L[n]}</b><span class="t">${md(q.o[j])}</span></button></li>`).join('')}</ul>`}
   <div class="${d?'nextbar':'acts'}"><button class="btn" data-bx="out">${U.bBack}</button>${d?`<button class="btn main" data-bx="next">${b.hp>0&&b.life>0?U.bNext:U.bEnd}</button>`:''}</div>`;
 }
 function bossPick(j){
   const b=boss;if(b.end||b.pick!==null||j<0)return;const i=b.q[0],a=Q[i].a;if(j>=Q[i].o.length)return;const ok=j===a;b.pick=j;setSt(i,ok?'ok':'rep');
-  if(ok)b.hp--;else{b.life--;b.q.push(i)}b.fx=ok?'ow':'bite';bossDraw('rev');b.fx='';knock(ok?1:5);onAns(i,j,ok);say(ok?U.bHit:U.vBad(L[a]));
+  if(ok)b.hp--;else{b.life--;b.q.push(i)}b.fx=ok?'ow':'bite';bossDraw('rev');b.fx='';knock(ok?1:5);onAns(i,j,ok);say(ok?U.bHit:U.vBad(ltr(b.od,a)));
   const x=$('[data-bx=next]');x.focus({preventScroll:true});$('#card .verdict').scrollIntoView({block:'nearest'});
 }
 function bossNext(){
   const b=boss;if(b.pick===null)return;
   if(b.hp<=0||b.life<=0){b.end=b.hp<=0?1:-1;bossDraw('go');$('#card h2').focus({preventScroll:true});if(b.end>0){X.boss[b.t]=1;keepX();grant('boss');if(T.every((_,t)=>X.boss[t]))grant('bosses');party();kom('win')}else kom('lose');drawMap();return}
-  b.q.shift();b.pick=null;shownAt=Date.now();bossDraw('go');$('#card h2').focus({preventScroll:true});if($('#card').getBoundingClientRect().top<0)$('#card').scrollIntoView();
+  b.q.shift();b.od=ansO(b.q[0]);b.pick=null;shownAt=Date.now();bossDraw('go');$('#card h2').focus({preventScroll:true});if($('#card').getBoundingClientRect().top<0)$('#card').scrollIntoView();
 }
 $('#card').addEventListener('click',e=>{const x=e.target.closest('[data-bx]')?.dataset.bx;if(!x||!boss)return;if(x==='next')bossNext();if(x==='again')bossStart(boss.t);if(x==='out'){boss=null;draw(1,'go back')}});
 
@@ -2237,7 +2246,7 @@ function find(s){
 }
 function seek(){
   const h=$('#hits'),r=find($('#sk').value);h.hidden=!r;if(!r){h.innerHTML='';return}
-  h.innerHTML=r.res.length?r.res.map(x=>{const t=DATA.x[x.l][x.i];return `<button data-q="${x.i}"><b>${x.i+1}</b><span>${hl(t.q,r.ws)}${x.j>=0?`<small>${U.ansL} ${L[x.j]}: ${hl(t.o[x.j],r.ws)}</small>`:''}</span></button>`}).join(''):`<p>${U.findNo}</p>`;
+  h.innerHTML=r.res.length?r.res.map(x=>{const t=DATA.x[x.l][x.i];return `<button data-q="${x.i}"><b>${x.i+1}</b><span>${hl(t.q,r.ws)}${x.j>=0?`<small>${U.ansL}${mixA?'':' '+L[x.j]}: ${hl(t.o[x.j],r.ws)}</small>`:''}</span></button>`}).join(''):`<p>${U.findNo}</p>`;
 }
 const unseek=()=>{$('#sk').value='';seek()};
 function found(i){mode('study');if(M!=='study')return;unseek();goTo(i)}
@@ -2328,13 +2337,14 @@ function rlAdd(d){
 }
 function rlBody(e){
   const d=e.d,c=e.querySelector('.rct'),q=Q[d.i],R=U.RL;
+  if(d.k==='q'||d.k==='story')d.od??=ansO(d.i);
   if(d.k==='q'){
     const p=d.p,done=p!==undefined,ok=p===q.a;
     c.innerHTML=`<div class="rcard rsc"><p class="rk">${d.again&&!done?R.again:`${U.q(d.i+1)}, ${T[q.t]}`}</p><p class="qtext">${md(q.q)}</p>${code(q)}
-    <ul class="opts">${q.o.map((o,j)=>`<li><button class="opt ${done?j===q.a?'good':j===p?'miss':'':''}" data-rj="${j}" ${done?'disabled':''}><b>${L[j]}</b><span class="t">${md(o)}</span></button></li>`).join('')}</ul>
-    <p class="rmsg ${done?ok?'g':'m':''}" role="status">${done?ok?R.good(d.free):R.bad(L[q.a]):''}</p>${done?`<div class="acts"><button class="btn main" data-r="dn">${R.go}</button>${X.crates?`<button class="btn crate" data-r="crate">${BOX}${U.cGo(X.crates)}</button>`:''}</div>`:''}</div>`;
+    <ul class="opts">${d.od.map((j,n)=>`<li><button class="opt ${done?j===q.a?'good':j===p?'miss':'':''}" data-rj="${j}" ${done?'disabled':''}><b>${L[n]}</b><span class="t">${md(q.o[j])}</span></button></li>`).join('')}</ul>
+    <p class="rmsg ${done?ok?'g':'m':''}" role="status">${done?ok?R.good(d.free):R.bad(ltr(d.od,q.a)):''}</p>${done?`<div class="acts"><button class="btn main" data-r="dn">${R.go}</button>${X.crates?`<button class="btn crate" data-r="crate">${BOX}${U.cGo(X.crates)}</button>`:''}</div>`:''}</div>`;
   }else if(d.k==='story'){
-    c.innerHTML=`<div class="rcard rask rsc"><p class="rq1">${U.q(d.i+1)}</p><p class="rk">${R.why(L[q.a])}</p><p class="qtext">${md(q.q)}</p>${code(q)}</div><p class="rcap" aria-hidden="true"></p><div class="rcard rfull rsc" hidden><p><b>${md(q.o[q.a])}</b></p><p>${md(q.w[q.a])}</p><p>${md(q.c)}</p></div><div class="rbt"><button class="btn" data-r="rep">${R.rep}</button><button class="btn" data-r="full" aria-pressed="false">${R.full}</button></div>`;
+    c.innerHTML=`<div class="rcard rask rsc"><p class="rq1">${U.q(d.i+1)}</p><p class="rk">${R.why(ltr(d.od,q.a))}</p><p class="qtext">${md(q.q)}</p>${code(q)}</div><p class="rcap" aria-hidden="true"></p><div class="rcard rfull rsc" hidden><p><b>${md(q.o[q.a])}</b></p><p>${md(q.w[q.a])}</p><p>${md(q.c)}</p></div><div class="rbt"><button class="btn" data-r="rep">${R.rep}</button><button class="btn" data-r="full" aria-pressed="false">${R.full}</button></div>`;
     if(calm())rlFull(e,true);
   }else if(d.k==='tung'){
     const s=$('#tung svg').cloneNode(true),t=d.t??=d.hi?R.hi:rlLine();s.querySelector('#tHat').classList.add('hat2');s.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
@@ -2355,7 +2365,7 @@ function rlClip(){
 function rlPick(j){
   const e=rAt(rl.at),d=e?.d;if(!d||d.k!=='q'||d.p!==undefined||j>=Q[d.i].o.length)return;
   const q=Q[d.i],ok=j===q.a;d.p=j;setSt(d.i,ok?'ok':'rep');onAns(d.i,j,ok);rl.all++;X.rl=(X.rl||0)+1;keepX();if(X.rl>=25)grant('reel');
-  if(ok){rl.ok++;rl.todo=rlFree(d.i);d.free=rl.todo.length;knock(0)}else{rl.todo=[{k:'story',i:d.i}];rl.due.push({i:d.i,at:rl.q+2})}
+  if(ok){rl.ok++;rl.todo=rlFree(d.i);d.free=rl.todo.length;knock(0)}else{rl.todo=[{k:'story',i:d.i}];rl.due.push({i:d.i,at:rl.q+2})}rl.todo[0].od=d.od;
   rl.open=false;rlBody(e);rlLens(e);rEng(d.g).wake();rlTally();rlFill();rlReady();const b=e.querySelector('[data-r=dn]');b.focus({preventScroll:true});rlSee(e,b);
 }
 /* przewija tylko kartę, nigdy całą taśmę */
@@ -2442,7 +2452,7 @@ $('#reels').onclick=e=>{
 $('#dlg').addEventListener('close',()=>{const e=rl&&rAt(rl.at);if(e?.d.k==='q'&&e.d.p!==undefined){rlBody(e);const b=e.querySelector('[data-r=dn]');b.focus({preventScroll:true});rlSee(e,b)}});
 function rlKey(e){
   if(e.ctrlKey||e.altKey||e.metaKey)return;const k=e.key,n=k.length===1?('abcd'.indexOf(k.toLowerCase())+1||'1234'.indexOf(k)+1)-1:-1;
-  if(k==='Escape')return rlShut();if(n>=0)return rlPick(n);const b=/^(BUTTON|IFRAME)$/.test(e.target.tagName),g={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[k]||(k===' '&&!b?1:0);if(g){e.preventDefault();if(!e.repeat)rlGo(g)}
+  if(k==='Escape')return rlShut();if(n>=0)return rlPick(rAt(rl.at)?.d.od?.[n]??9);const b=/^(BUTTON|IFRAME)$/.test(e.target.tagName),g={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[k]||(k===' '&&!b?1:0);if(g){e.preventDefault();if(!e.repeat)rlGo(g)}
 }
 document.addEventListener('visibilitychange',()=>{if(rl&&!plan)document.hidden?rlStop():rlShow(rl.at)});
 addEventListener('resize',()=>{if(rl)requestAnimationFrame(()=>{if(rl){const f=rFeed();f.scrollTo({top:rl.at*f.clientHeight,behavior:'instant'});rlLens(rAt(rl.at),true);rlLens(rAt(rl.at+1),true);Run.wake();Arc.wake()}})});
@@ -2457,7 +2467,6 @@ $('#lang').onchange=e=>{put('ai2-jezyk',e.target.value);setLang(e.target.value);
 
 $('#map').open=$('#fil').open=desk.matches;
 {const s=get('ai2-jezyk'),n=(navigator.language||'').slice(0,2);setLang(UI[s]?s:UI[n]?n:'pl');$('#lang').value=lang}
-$('#fR').checked=get(RK)==='tak';
 build();mode('study');
 $('#study').classList.remove('enter');$('#card').className='screen boot';
 $('#anim').checked=!calm();
