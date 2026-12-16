@@ -939,7 +939,8 @@ const code=q=>q.k?`<pre>${q.k.map(esc).join('\n')}</pre>`:'';
    Wybory i wyniki zawsze trzymają numer z bazy; „żadne/wszystkie z powyższych” zostaje na końcu */
 const RO='ai2-odpowiedzi';let mixA=get(RO)==='tak';
 const ansB=q=>q.o.map((_,j)=>j),ltr=(od,j)=>L[od.indexOf(j)];
-function ansO(i){const a=ansB(Q[i]);if(!mixA)return a;const z=/powyższ/i.test(DATA.x.pl[i].o.at(-1))?[a.pop()]:[];return[...shuf(a),...z]}
+/* egzamin i obstawianie losują zawsze, reszta według przełącznika */
+function ansO(i,on=mixA){const a=ansB(Q[i]);if(!on)return a;const z=/powyższ/i.test(DATA.x.pl[i].o.at(-1))?[a.pop()]:[];return[...shuf(a),...z]}
 /* uwagi powołują się na litery odpowiedzi */
 const notA=(q,od)=>q.u.replace(/(?<![\p{L}`])[A-D](?![\p{L}`+])/gu,c=>ltr(od,L.indexOf(c))||c);
 function solved(q,pick,od=ansB(q)){
@@ -1019,7 +1020,7 @@ function exStart(){
   <label class="check"><input type="checkbox" id="noT">${U.noT}</label><div class="acts"><button class="btn main" data-e="go">${U.exGo}</button></div>
   <div class="csbox"><h3>${U.G.h}</h3><p>${U.G.lead}</p><small>${U.G.fake}</small><button class="btn" data-cb="10">${U.G.go(10)}</button><button class="btn" data-cb="${EXAM}">${U.G.go(EXAM)}</button></div>`;
 }
-function exGo(){E={q:shuf(Q.map((_,i)=>i)).slice(0,EXAM),n:0,p:[],p2:[],lim:!$('#noT').checked};E.od=E.q.map(i=>ansO(i));exDraw()}
+function exGo(){E={q:shuf(Q.map((_,i)=>i)).slice(0,EXAM),n:0,p:[],p2:[],lim:!$('#noT').checked};E.od=E.q.map(i=>ansO(i,true));exDraw()}
 /* keep: to samo pytanie w innym języku, czas biegnie dalej */
 function exDraw(keep){
   clearInterval(tick);const i=E.q[E.n],q=Q[i],R=27,C=2*Math.PI*R;
@@ -2005,7 +2006,7 @@ const CSEC=60,LEND=300,OWE=400,num=n=>Math.round(n).toLocaleString({pl:'pl-PL',s
 const cSum=()=>cas.st.reduce((a,b)=>a+b,0),cFee=()=>Math.min(20,cas.bal);
 /* pięć nominałów dopasowanych do stanu konta */
 function cChips(){const b=cas.bal,r=x=>{const p=10**Math.max(1,Math.floor(Math.log10(Math.max(10,x)))-1);return Math.max(10,Math.round(x/p)*p)};return[...new Set([.05,.1,.25,.5].map(k=>Math.min(b,r(b*k)))),b].filter((x,i,a)=>a.indexOf(x)===i)}
-function cStart(n){E=null;cas={q:shuf(Q.map((_,i)=>i)).slice(0,n),n:0,bal:1000,top:1000,loans:0,st:[0,0,0,0],ch:1,rev:null,log:[],lim:!$('#noT')?.checked,done:false};cas.od=cas.q.map(i=>ansO(i));$('#exList').innerHTML='';cNew()}
+function cStart(n){E=null;cas={q:shuf(Q.map((_,i)=>i)).slice(0,n),n:0,bal:1000,top:1000,loans:0,st:[0,0,0,0],ch:1,rev:null,log:[],lim:!$('#noT')?.checked,done:false};cas.od=cas.q.map(i=>ansO(i,true));$('#exList').innerHTML='';cNew()}
 function cNew(){Object.assign(cas,{st:[0,0,0,0],rev:null,end:Date.now()+CSEC*1000});cas.chips=cChips();cas.ch=Math.min(cas.ch,cas.chips.length-1);shownAt=Date.now();cDraw()}
 function cDraw(keep){
   clearInterval(tick);const G=U.G,c=cas,x=$('#ex');x.classList.remove('stomp');
