@@ -666,6 +666,7 @@ button.it:hover{border-color:var(--cobalt);border-bottom-color:var(--r)}button.i
 .reeled #komT{z-index:45}
 @media (max-width:860px){.rlf{width:100%;border-radius:0}.rln{display:none}.rlb{padding:.35rem .5rem;gap:.35rem}.rlb h2{font-size:1.05rem}.rlt{font-size:.88rem;margin-left:.15rem}.rlb button{padding:0 .6rem;font-size:.92rem}.rcap{font-size:2.1rem}.rct{padding:.6rem}.tabs button{padding-inline:.15rem!important;font-size:.95rem}}
 @media (max-height:640px){.rcap{font-size:1.6rem}.r-q .rcard{max-height:88%}.rtg{width:7rem}}
+#mapN{margin-left:.25rem;font-weight:400;font-size:.9rem;color:var(--soft)}#cells p{margin:.5rem 0;color:var(--soft)}#map .legend[hidden]{display:none}
 @media print{.top,.find,.acts{display:none}body{background:#fff}.item{break-inside:avoid}}
 </style>
 </head>
@@ -694,7 +695,7 @@ button.it:hover{border-color:var(--cobalt);border-bottom-color:var(--r)}button.i
         <option value="2025" data-i="s2025"></option><option value="multi" data-i="sMulti"></option></select></div>
       <label class="check"><input type="checkbox" id="fR"><span data-i="rnd"></span></label>
       <label class="check"><input type="checkbox" id="fO"><span data-i="rndA"></span></label>
-      <details class="map" id="map"><summary data-i="map"></summary><div id="cells"></div>
+      <details class="map" id="map"><summary><span data-i="map"></span> <small id="mapN"></small></summary><div id="cells"></div>
         <div class="legend"><span class="l1" data-i="lOk"></span><span class="l2" data-i="lRep"></span><span data-i="lNew"></span></div></details>
       </div></details>
       <div class="uslot" id="u2"></div>
@@ -964,9 +965,10 @@ function build(keep){
   pos=0;picks={};ords={};if(keep!==undefined){const p=queue.indexOf(keep);if(p>=0)pos=p}
   draw(0,'go');
 }
+/* mapa pokazuje tylko wybrany zestaw; działy bez pytań znikają */
 function drawMap(){
-  const cur=queue[pos];
-  $('#cells').innerHTML=T.map((n,t)=>`<h3>${n}<button class="bb${X.boss[t]?' won':''}" data-b="${t}" aria-label="${U.bFight}: ${n}">${U.bGo}</button></h3><div class="cells">${Q.map((q,i)=>q.t===t?`<button data-go="${i}" class="${stOf(i)}${i===bump?' bump':''}" aria-current="${i===cur}" aria-label="${U.q(i+1)}${stOf(i)==='ok'?', '+U.lOk:stOf(i)==='rep'?', '+U.lRep:''}">${i+1}</button>`:'').join('')}</div>`).join('');
+  const cur=queue[pos],on=new Set(queue);$('#mapN').textContent=U.of(on.size,Q.length);$('#map .legend').hidden=!on.size;
+  $('#cells').innerHTML=!on.size?`<p>${$('#fS').value==='rep'?U.noRepH:U.noQH}</p>`:T.map((n,t)=>!queue.some(i=>Q[i].t===t)?'':`<h3>${n}<button class="bb${X.boss[t]?' won':''}" data-b="${t}" aria-label="${U.bFight}: ${n}">${U.bGo}</button></h3><div class="cells">${Q.map((q,i)=>q.t===t&&on.has(i)?`<button data-go="${i}" class="${stOf(i)}${i===bump?' bump':''}" aria-current="${i===cur}" aria-label="${U.q(i+1)}${stOf(i)==='ok'?', '+U.lOk:stOf(i)==='rep'?', '+U.lRep:''}">${i+1}</button>`:'').join('')}</div>`).join('');
   bump=-1;
 }
 function draw(focus,anim=''){
